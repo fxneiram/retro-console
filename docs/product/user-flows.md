@@ -8,7 +8,7 @@ This document says what the user experiences and where each path ends. It does n
 
 ## Application states
 
-At any moment the app is in exactly one of these states. *Settings*, *Credits* and *Erase confirmation* are drawn over the state that opened them, which stays unchanged underneath.
+At any moment the app is in exactly one of these states. *Settings*, *Credits*, *Erase confirmation* and *Notice* are drawn over the state that opened them, which stays unchanged underneath.
 
 | State | Meaning | Run in progress |
 | --- | --- | --- |
@@ -25,6 +25,7 @@ At any moment the app is in exactly one of these states. *Settings*, *Credits* a
 | **Credits** | Opened from Settings | As underneath |
 | **Erase confirmation** | Opened from Settings | As underneath |
 | **Error message** | A game could not be opened or failed | No |
+| **Notice** | A message that does not change the state (ES-06, ES-08, ES-09) | As underneath |
 
 External surfaces: the consent form, the web browser and Android itself. While one covers the app, the app keeps its state.
 
@@ -50,13 +51,14 @@ stateDiagram-v2
     Result --> Ad: Play again or Library, ad allowed
     Result --> Playing: Play again, no ad
     Result --> Library: Library or Back, no ad
-    Ad --> Playing: closed or failed, was Play again
+    Ad --> Countdown: closed, was Play again
+    Ad --> Playing: failed to open, was Play again
     Ad --> Library: closed or failed, was Library
     ErrorMessage --> Library: OK or Back
     Library --> [*]: Back leaves the app
 ```
 
-*Settings*, *Credits* and *Erase confirmation* are omitted from the diagram; see UF-08 and UF-09.
+*Settings*, *Credits*, *Erase confirmation* and *Notice* are omitted from the diagram; see UF-08, UF-09 and *Error and empty states*.
 
 ## Rules for every flow
 
@@ -160,7 +162,7 @@ FR-SET-001, FR-SET-002, FR-SET-003, FR-LOC-003, FR-AUD-001, NFR-ACC-006, FR-PRIV
 
 FR-REC-005
 
-1. In *Settings* the user taps *Erase records*. *Erase confirmation* explains that it cannot be undone.
+1. In *Settings* the user taps *Erase records*. *Erase confirmation* says that it cannot be undone.
 2. Confirming erases all records and diagnostics and keeps the settings. Cancel or Back changes nothing.
 
 If *Settings* was opened from *Paused*, the run continues unaffected. When it ends, it is compared with the empty record.
@@ -202,6 +204,7 @@ Each state has exactly one outcome (FR-NAV-002). The gesture and the button are 
 | Credits | *Settings* | No |
 | Erase confirmation | Cancels | No |
 | Error message | *Library* | No |
+| Notice | Closes it | No |
 | During any other transition | Nothing | No |
 | Ad, consent form, browser | Handled by that surface, not by the app | Not applicable |
 
@@ -216,7 +219,7 @@ FR-LIFE-001, FR-LIFE-002, FR-LIFE-003, FR-LIFE-005, FR-AUD-002, FR-ADS-001
 | State when the foreground is lost | On return, if the process lives | If Android ended the process |
 | --- | --- | --- |
 | Starting | Start-up continues | Cold start, UF-02 |
-| Library, Settings, Credits, Erase confirmation, Error message | Same state | Cold start; saved settings are kept |
+| Library, Settings, Credits, Erase confirmation, Error message, Notice | Same state | Cold start; saved settings are kept |
 | Loading | Loading continues, then *Ready* | Cold start |
 | Ready | Same state | Cold start |
 | Playing or Countdown | *Paused*. Never resumes by itself | Cold start; the run is lost without a message |
@@ -251,7 +254,7 @@ FR-ERR-001, FR-ERR-002, FR-ERR-003, FR-LIB-005, FR-GAME-010
 | ES-08 | No browser for the privacy policy | The address as text | Close | Settings |
 | ES-09 | The privacy options form cannot open | "Privacy options are not available now" | Close | Settings |
 
-ES-06 is a notice that does not cover the controls. It waits for *Library*, *Ready*, *Paused* or *Result*, and never appears during *Playing* or *Countdown*. The wording here is a draft in English; final texts in three languages belong to #6.
+ES-06 waits for *Library*, *Ready*, *Paused*, *Settings* or *Result* after its guard, and never appears during *Playing* or *Countdown*. The wording here is indicative; the texts in three languages are in [screens](../design/screens.md#texts).
 
 A crash of the whole process is not a flow: Android closes the app and the next launch is UF-02.
 

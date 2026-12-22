@@ -7,6 +7,7 @@ Only documents that exist are linked. Planned documents are listed with the issu
 | Agent rules | [Charter](specification/agent-charter.md), [Operating notes](specification/operating-notes.md) |
 | Progress | [State](specification/state.md), [Completeness checklist](specification/completeness-checklist.md) |
 | Product | [Vision](product/vision.md), [Requirements catalogue](product/requirements.md), [User flows and lifecycle](product/user-flows.md) |
+| Design | [Screens and responsive layout](design/screens.md) |
 | Architecture | [Component responsibilities](architecture/component-responsibilities.md) (partial) |
 | Owner decisions | [Unresolved questions](specification/unresolved-questions.md) |
 | Architecture decisions | [ADR index](adr/README.md) |
