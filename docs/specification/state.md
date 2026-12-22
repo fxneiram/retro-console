@@ -2,7 +2,7 @@
 
 Snapshot rewritten at the end of every run. History is in #1.
 
-- **Last run:** 2026-12-22 23:15 UTC
+- **Last run:** 2026-12-22 23:06 UTC
 - **Progress:** 21 of 37 work issues done (excludes the log and two epics)
 - **Done:** #2, #4, #5, #6, #7, #9, #11, #12, #13, #14, #15, #16, #18, #20, #21, #22, #23, #26, #32, #33, #37
 - **In progress:** none
