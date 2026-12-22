@@ -15,3 +15,4 @@ Statuses: **Proposed** (not yet binding), **Accepted**, **Superseded**. New reco
 | [ADR-0009](ADR-0009-ad-placement-and-abstraction.md) | One ad position before the result, behind a replaceable provider | Accepted |
 | [ADR-0010](ADR-0010-deterministic-rules.md) | Fixed step and integer rules in every game | Accepted |
 | [ADR-0011](ADR-0011-test-framework.md) | GUT for automated tests, with hand-written fakes | Accepted; first-run checks pending |
+| [ADR-0012](ADR-0012-android-build.md) | Four export presets, a generated Gradle project and an exact permission list | Accepted; first export pending in #3 |

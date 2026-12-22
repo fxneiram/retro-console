@@ -302,7 +302,7 @@ The consent page of the plugin mentions only `OBTAINED` as the value that permit
 | Android, release without the feature `live_ads` | `AdMobProvider` | The same test unit |
 | Android, release with the feature `live_ads` | `AdMobProvider` | The live unit |
 
-- `App` decides once, in step 7. The live unit needs **both** `OS.has_feature("live_ads")` and a build that is not debug. Only the export preset for the store has this custom feature (#32). Forgetting it costs revenue, never the account (FR-ADS-007).
+- `App` decides once, in step 7. The live unit needs **both** `OS.has_feature("live_ads")` and a build that is not debug. Only the [preset `store`](../android/configuration.md#environments) has this custom feature. Forgetting it costs revenue, never the account (FR-ADS-007).
 - Both identifiers are constants in `services/ads/ad_units.gd`. They are not secret. Until the owner has an AdMob account the live one is empty, and an empty identifier means that no provider is contacted.
 - Google may suspend an account that tests with live ads ([Google](https://developers.google.com/admob/android/next-gen/interstitial)).
 

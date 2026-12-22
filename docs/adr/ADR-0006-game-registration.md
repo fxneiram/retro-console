@@ -49,7 +49,7 @@ It is the only option in which a broken game stays isolated, the order is explic
 
 ## Consequences
 
-- The path is a string, so the exporter does not see it as a dependency. The export preset must use *Export all resources in the project* (#32).
+- The path is a string, so the exporter does not see it as a dependency. The export preset must use *Export all resources in the project* ([configuration](../android/configuration.md#common-values)).
 - Definitions and icons of all games stay in memory. Five small files are acceptable; anything heavier belongs in the scene.
 - Tests pass their own list to `GameRegistry`.
 

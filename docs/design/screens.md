@@ -66,7 +66,7 @@ Controls, text and the playfield stay inside the safe area; only backgrounds lea
 
 The function returns a rectangle of size zero while Android has not yet delivered its insets. In that case use zero margins and read again in the next frame, for at most 30 frames (H). Read it again when the root window emits `size_changed` and when the app regains the foreground.
 
-**System bars.** The app hides them (`screen/immersive_mode`, the engine's default), subject to #32. The layout also works with visible bars, because it depends only on the safe area.
+**System bars.** The app hides them (`screen/immersive_mode`) and also sets `screen/edge_to_edge` ([decision](../android/configuration.md#system-bars-and-safe-area)). The layout also works with visible bars, because it depends only on the safe area.
 
 **Minimum safe height.** Every screen fits in **720 × 1120 u**. That covers a 16:9 phone of 360 dp width with a 24 dp status bar and a 48 dp navigation bar (1136 u). If the safe area is ever smaller, middle regions scroll and the playfield shrinks as defined below; actions stay visible.
 

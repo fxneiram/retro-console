@@ -21,7 +21,7 @@ The Godot project root is the repository root.
 ```text
 res://
 ├── project.godot
-├── export_presets.cfg          no secrets; values by #32
+├── export_presets.cfg          no secrets; values in android/configuration.md
 ├── .gitignore  .gitattributes
 ├── app/                        app.tscn, app.gd
 ├── shell/                      shell.tscn, shell.gd, game_loader.gd
@@ -47,7 +47,7 @@ res://
 │   ├── game_list.gd
 │   ├── reflex_grid/  memory_grid/  pixel_runner/  number_merge/  neon_dodge/
 ├── texts/                      texts.csv
-├── addons/                     third-party code, unmodified
+├── addons/                     third-party code, unmodified; app_export/ is our own
 ├── tests/                      only in the test app (#33)
 │   ├── gut_config.json, pre_run.gd, post_run.gd, support.gd
 │   ├── unit/  scene/  contract/  checks/  fakes/  device/
@@ -77,6 +77,7 @@ res://
 | `app/` | Composition root and Android notifications | `shell/`, `services/`, `contract/`, `games/game_list.gd` |
 | `texts/` | All translated text | Nothing; used through text keys |
 | `addons/` | Third-party code. Never edited; the version is recorded by #34 | Itself |
+| `addons/app_export/` | Our export plugin, used only by the editor ([ADR-0012](../adr/ADR-0012-android-build.md)). Nothing may use it | Nothing |
 | `tests/` | Tests, fakes and automated checks | Everything |
 | `source_assets/`, `docs/` | Not part of the project for the engine | |
 
@@ -198,13 +199,13 @@ English and Brazilian Portuguese drafts are in [screens](../design/screens.md#te
 | --- | --- | --- |
 | Scripts, scenes, resources, imported assets | Yes, with their `.uid` and `.import` files | Yes |
 | `.godot/`, `*.translation` | No; generated | The needed parts, by the engine |
-| `android/` | No; generated from the installed template. #32 and #34 decide how to repeat it | No |
+| `android/` | No; generated from the installed template ([how](../android/configuration.md#the-gradle-project)); #34 defines the steps | No |
 | `docs/`, `source_assets/` | Yes, with an empty `.gdignore` | No |
 | `tests/` and `addons/gut/` | Yes | **No**: exclusion filter. Only the test app contains them |
 | Keystores, passwords, `.godot/export_credentials.cfg` | **Never** (#35) | No |
 
-- Every preset uses *Export all resources in the project* (ADR-0006) and, except the [test app](../testing/strategy.md#test-app), the exclusion filter `tests/*, addons/gut/*`.
-- The list of files in the exported package is read to confirm that neither folder is present.
+- Every preset uses *Export all resources in the project* (ADR-0006) and the exclusion filter `tests/*, addons/gut/*, addons/app_export/*`. The [test app](../testing/strategy.md#test-app) excludes only the last one.
+- The list of files in the exported package is read to confirm that the excluded folders are absent.
 - Files are moved or renamed in the editor, so that references are updated. The paths in `game_list.gd` and `scene_path` are plain text and must be changed by hand; the registry test detects an omission.
 
 ## Adding a game

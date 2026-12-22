@@ -63,7 +63,7 @@ Outside the app, Google Play supplies crash and installation statistics, and a u
 
 1. The app's own code makes no network request (FR-DIAG-002).
 2. No game, record, setting or diagnostic value is passed to the ad SDK.
-3. The app requests no location permission. **Fact:** from SDK 1.7.0 coarse location collection is on by default, and the SDK uses the Android location only if the user has allowed it. ([Targeting](https://developers.google.com/admob/android/next-gen/targeting)) The chosen plugin contains 1.4.0. #32 removes any location permission from the merged manifest, so an update cannot change this silently.
+3. The app requests no location permission. **Fact:** from SDK 1.7.0 coarse location collection is on by default, and the SDK uses the Android location only if the user has allowed it. ([Targeting](https://developers.google.com/admob/android/next-gen/targeting)) The chosen plugin contains 1.4.0. The build [removes any location permission](../android/permissions.md#removed) from the merged manifest, so an update cannot change this silently.
 4. The app takes no part in Android backup.
 5. A new SDK, or a new version of the ad SDK, requires this inventory and the store declarations to be checked again.
 
@@ -203,7 +203,7 @@ Provisional answers for the release in #35. They are checked again with the ship
 | --- | --- |
 | Contains ads | Yes |
 | Target age groups | 13–15, 16–17, 18 and over |
-| Advertising ID | Used, for advertising and fraud prevention, while the permission is in the merged manifest (#32). The current form was not read |
+| Advertising ID | Used, for advertising and fraud prevention, while the permission is in the [merged manifest](../android/permissions.md#allowed). The current form was not read |
 | Content rating | Questionnaire answered by the owner; ads, no purchases, no user interaction |
 | Privacy policy | The address of PD-7 |
 
@@ -266,7 +266,7 @@ They do not block development: every answer that we can foresee changes a consta
 | The policy opens, or its address is shown | Device, DV-17 | FR-PRIV-001 |
 | No network class in the app's own code | Automated search | FR-DIAG-002 |
 | Stored fields equal the inventory | Review of the three schemas | NFR-SEC-002 |
-| No location permission in the merged manifest | Review, #32 | NFR-SEC-001 |
+| No location permission in the merged manifest | Review, [permissions](../android/permissions.md#validation) | NFR-SEC-001 |
 | Declarations equal the disclosure of the shipped SDK version | Review at each release, #35 | FR-PRIV-001 |
 
 ## Evidence

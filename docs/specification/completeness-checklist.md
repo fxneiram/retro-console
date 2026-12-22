@@ -35,7 +35,7 @@ Mirrors section 11 of the [charter](agent-charter.md). Tick an item only with a 
 - [x] Advertising: [advertising](../services/advertising.md)
 - [ ] Audio
 - [x] Diagnostics: [diagnostics](../services/diagnostics.md)
-- [ ] Android integration
+- [x] Android integration: [configuration](../android/configuration.md), [permissions](../android/permissions.md); signing and release are under *Build and CI/CD* (#35)
 
 ## Quality
 - [x] Test strategy: [testing strategy](../testing/strategy.md)

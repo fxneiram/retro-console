@@ -20,7 +20,7 @@ Each may have two companions: `<name>.json.tmp`, the copy being written, and `<n
 - On Android `user://` is the internal storage of the app. It needs no permission, other apps cannot read it, and Android deletes it with *Clear storage* or on uninstall.
 - Encoding is UTF-8. Text is made with `JSON.stringify(data, "\t")`.
 - A file over 64 KiB is treated as damaged without being parsed. No document may approach that size; `diagnostics` stays [below 40 KiB](diagnostics.md#stored-document).
-- **The app takes no part in Android backup:** the export option `user_data_backup/allow` stays false (#32), in line with "no cloud persistence". Some manufacturers still copy app data directly to a new phone. That is harmless: the data stays with the user and is validated like any other.
+- **The app takes no part in Android backup:** the export option `user_data_backup/allow` stays [false](../android/configuration.md#common-values), in line with "no cloud persistence". Some manufacturers still copy app data directly to a new phone. That is harmless: the data stays with the user and is validated like any other.
 
 ### Sample data
 
