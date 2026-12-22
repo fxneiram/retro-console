@@ -31,7 +31,7 @@ Mirrors section 11 of the [charter](agent-charter.md). Tick an item only with a 
 - [ ] Contracts consistent across all five
 
 ## Services
-- [ ] Persistence
+- [x] Persistence: [local persistence](../services/persistence.md)
 - [ ] Advertising
 - [ ] Audio
 - [ ] Diagnostics

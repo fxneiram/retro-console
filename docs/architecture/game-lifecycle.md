@@ -257,7 +257,7 @@ A failure is **recoverable** when the user can continue in the same process. Eve
 | Game cannot be opened | Scene fails to load; wrong root; `failed` before the first run | `GameLoader`, `GameSession`, the game | `Shell`, N4 and N7: record, return to the library | ES-04 | `load_failed`, `contract`, `game_…` |
 | Run cannot continue | `failed` during a run; invalid result; next instance cannot be prepared | `GameSession`, the game | **latch**, **conclude**; then `Shell`, N7 | ES-05 | `game_…`, `invalid_result`, `contract` |
 | Registry | Damaged or incomplete definition | `GameRegistry` | `App` records; the entry is excluded | ES-03, or ES-02 if none remain | `registry_entry` |
-| Storage | File unreadable; write fails | `LocalStore` | `App` records; the owner of the data continues in memory; `Shell` shows the notice, N16 | ES-06, once per process; TX-09 after *Erase records* | `storage_read`, `storage_write` |
+| Storage | Document damaged or of a newer version; write or erase fails | `LocalStore` | `App` records; the owner of the data continues in memory; `Shell` shows the notice, N16 | ES-06, once per process, only if settings or records are [at risk](../services/persistence.md#localstore); TX-09 after *Erase records* | `storage_read`, `storage_write` |
 | Stored value | Wrong type or range | `Settings`, `Records` | The same component: default value, or entry dropped | Nothing | none |
 | Advertising | No ad, no network, no consent, ad does not open | `AdsService` | `AdsService`; the session continues | ES-07: nothing | none; counted by #23 |
 | External surface | No browser; privacy form does not open | `OS.shell_open` result; `AdsService` | `Shell`, N13 and N14 | ES-08, ES-09 | none |
@@ -269,7 +269,7 @@ Rules:
 
 1. **One recorder.** The component in *Handled by* that says "records" calls `Diagnostics.record_error` once. `GameError` objects travel upward by signal; intermediate components do not record them.
 2. **No retry.** A failed operation is repeated only if the user repeats the action. Advertising has its own rule (#22).
-3. **No error during an error.** `Diagnostics` never reports its own failure except through `LocalStore`, and a failure to write it does not produce another recorded error in the same write (#20, #23).
+3. **No error during an error.** `Diagnostics` never reports its own failure except through `LocalStore`, and a failure to write it does not produce another recorded error, because `LocalStore` reports each document and code once per process ([persistence](../services/persistence.md#who-hears-about-a-failure)).
 4. The text shown never contains `code` or `message` (FR-ERR-001).
 5. The first failure decides. Once CLOSED or ENDING is reached, later reports change nothing.
 

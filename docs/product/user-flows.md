@@ -92,7 +92,7 @@ FR-LIFE-003, FR-LIB-002, FR-SET-003, FR-SET-004, FR-ERR-002
 
 As UF-01, with the stored records and settings. A cold start always ends in *Library*, never inside a game.
 
-**End state:** *Library*. **On failure:** unreadable data takes default values. The user sees "Progress may not be saved" once per process, only if storage does not work; a repaired single value is not announced.
+**End state:** *Library*. **On failure:** unreadable data takes default values. The user sees "Progress may not be saved" once per process, only if storage does not work or stored settings or records could not be recovered; a repaired single value or a recovered file is not announced ([details](../services/persistence.md#reading)).
 
 ### UF-03 Open and start a game
 

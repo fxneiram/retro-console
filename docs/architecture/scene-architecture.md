@@ -119,7 +119,7 @@ It translates notifications into `Shell.handle_back()`, `Shell.foreground_lost()
 | Root and script | `Control`, `shell.gd` |
 | Dependencies | `setup(services: AppServices)` |
 | Emits | `leave_requested()` |
-| Consumes | All signals of the scenes it creates; storage failure from `LocalStore`; `loaded` and `failed` of [`GameLoader`](game-loading.md#loading); pending consent from `AdsService` (#22) |
+| Consumes | All signals of the scenes it creates; storage failure from `LocalStore`, also checked once at creation ([persistence](../services/persistence.md#who-hears-about-a-failure)); `loaded` and `failed` of [`GameLoader`](game-loading.md#loading); pending consent from `AdsService` (#22) |
 | State | `base`, `covers`, `modal`, last played game ID, one pending storage notice |
 | Entry, exit | Step 8 of the [initialization order](component-responsibilities.md#initialization-order); process end |
 

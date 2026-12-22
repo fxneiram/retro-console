@@ -2,7 +2,7 @@
 
 - **Issue:** #14
 - **Depends on:** [contracts](contracts.md), [game lifecycle](game-lifecycle.md), [component responsibilities](component-responsibilities.md)
-- **Used by:** [game loading](game-loading.md), #20 (file format), #22 (ads), #23 (diagnostics), #26 (seeds)
+- **Used by:** [game loading](game-loading.md), [persistence](../services/persistence.md) (files), #22 (ads), #23 (diagnostics), #26 (seeds)
 
 This document defines every structure that crosses a component boundary and the single owner of each piece of state. Code blocks are contract illustrations, not product code. **(H)** marks a project hypothesis.
 
@@ -15,7 +15,7 @@ This document defines every structure that crosses a component boundary and the 
 | Enumeration or plain value | A single choice or number | No object is needed |
 | `Dictionary` | Only at the file boundary, inside `LocalStore`, `Settings`, `Records` and `Diagnostics`; and `debug_snapshot()` in tests | A misspelt key is not detected, so no `Dictionary` crosses any other boundary |
 
-User data is never stored as a `Resource`. #20 compares the file formats.
+User data is never stored as a `Resource` ([ADR-0008](../adr/ADR-0008-persistence-format.md)).
 
 ### General rules
 
@@ -116,7 +116,7 @@ These codes are recorded only and never reach the user as an error of a game:
 | --- | --- | --- |
 | `illegal_event` | `GameSession` | An *illegal* cell of the [state table](game-lifecycle.md#state-and-event-table) |
 | `registry_entry` | `App`, from the list kept by `GameRegistry` | An entry was excluded |
-| `storage_read`, `storage_write` | `LocalStore` reports; `App` records | Reading or writing a file failed. ES-06 is shown separately |
+| `storage_read`, `storage_write` | `LocalStore` reports; `App` records | A stored document was damaged, locked, or could not be written or erased ([when](../services/persistence.md#reading)). ES-06 is shown separately |
 
 Errors are values, never exceptions, because GDScript has none. The recorder always calls `Diagnostics.record_error(code, message)`. Advertising failures are outcomes of `AdsService`, not errors (#22). The handling of each category is in [game lifecycle](game-lifecycle.md#errors).
 
@@ -195,11 +195,11 @@ func erase_all() -> bool            # false: erased in memory only
 | `records` | `Records` | 1 | `best` |
 | `diagnostics` | `Diagnostics` | 1 | #23 |
 
-- Each document has a top-level integer `version`. Its owner defines the contents and the migration; `LocalStore` knows only names, files and the success of writing.
+- Each document has a top-level integer `version`. Its owner defines the contents and the migration; `LocalStore` knows only names, files, the version number and the success of writing.
 - They are separate so that a damaged file costs only its own data, and erasing records cannot touch settings (FR-REC-005).
 - The version rises only when an older app version would misread the document. Adding an optional field does not raise it.
-- **Integers:** a stored number is accepted as an integer when it has no fractional part. Godot's JSON parser returns every number as `float`, so a check for `TYPE_INT` alone would reject valid data. All integers here are far below the limit where a `float` loses precision.
-- File names, format, safe writing and recovery belong to #20.
+- **Integers:** a stored number is accepted as an integer when it has no fractional part. Godot's JSON parser returns every number as `float`, so a check for `TYPE_INT` alone would reject valid data. `LocalStore.is_integer` is the one place that does this check. All integers here are far below the limit where a `float` loses precision.
+- File names, format, safe writing, recovery and migration are in [persistence](../services/persistence.md).
 
 ## State ownership
 
@@ -213,7 +213,7 @@ Exactly one component may change each item. "Read by" lists everyone else who se
 | Current locale of the engine | `App` | Process | Engine |
 | Best scores | `Records` | Stored | `LibraryScreen`, `GameSession` |
 | Counters and recent errors | `Diagnostics` | Stored | None in the app; #23 |
-| Write status and "storage failed" | `LocalStore` | Process | `Shell`, `App` |
+| Which documents are damaged, locked or at risk; failures already reported | `LocalStore` | Process | `Shell`, `App` |
 | Storage notice already shown | `Shell` | Process | None |
 | Bus levels, current music | `AudioService` | Process | None |
 | Ad readiness, frequency history, consent status | `AdsService` | Process; #22 decides whether history is stored | `Shell` learns that a form is pending and whether the privacy entry is needed |

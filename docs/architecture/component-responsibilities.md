@@ -13,9 +13,9 @@ None. The process-lifetime components below belong to `App`, the main scene.
 
 | Component | Type | Why it lives for the whole process | State it owns | Depends on | API | Detail |
 | --- | --- | --- | --- | --- | --- | --- |
-| `LocalStore` | RefCounted | One owner of file access prevents conflicting writes | File paths and write status; no domain data | none | read document, write document, report failure | #20 |
-| `Settings` | RefCounted | Used by every screen and by audio | The current setting values | `LocalStore` | read value, change value, signal when changed | [Data models](data-models.md#settings), #20 |
-| `Records` | RefCounted | Shown in the library and compared after every run | Best score per game | `LocalStore` | get record, submit score, erase all | [Data models](data-models.md#records), #20 |
+| `LocalStore` | RefCounted | One owner of file access prevents conflicting writes | File paths and the condition of each document; no domain data | none | read, write and erase a document; report failure | [Persistence](../services/persistence.md#localstore) |
+| `Settings` | RefCounted | Used by every screen and by audio | The current setting values | `LocalStore` | read value, change value, signal when changed | [Data models](data-models.md#settings), [persistence](../services/persistence.md) |
+| `Records` | RefCounted | Shown in the library and compared after every run | Best score per game | `LocalStore` | get record, submit score, erase all | [Data models](data-models.md#records), [persistence](../services/persistence.md) |
 | `Diagnostics` | RefCounted | Counts across screens and runs | Bounded counters and recent errors | `LocalStore` | record event, record error, erase all | #23 |
 | `AudioService` | Node | Music continues across screens; owns bus levels | Current music and bus levels | `Settings` | play music, play effect, stop, suspend, restore | #19 |
 | `AdsService` | Node | Loading and frequency history span many runs | Provider, readiness, frequency history, consent status | `Diagnostics`, ad provider, clock | initialize, may show, show, open privacy options, signal when closed | #22 |
@@ -51,7 +51,7 @@ Each step finishes before the next one begins. No failure stops the start.
 | 1 | Create `LocalStore` | Continue in memory only (FR-ERR-002) |
 | 2 | Create `Settings` and load values | Use defaults for the affected fields (FR-SET-004) |
 | 3 | Apply the language (FR-LOC-002) | Use English |
-| 4 | Create `Records` and `Diagnostics` and load them | Start empty, following the recovery rules of #20 |
+| 4 | Create `Records` and `Diagnostics` and load them; record the storage failures reported so far and connect `LocalStore.failed` | Start empty, following the [recovery rules](../services/persistence.md#reading) |
 | 5 | Create `GameRegistry` from `GameList`; record its rejected entries in `Diagnostics` | Skip invalid entries (FR-LIB-005); if none remain, show the empty library (FR-ERR-003) |
 | 6 | Create `AudioService` and apply levels | Continue without sound |
 | 7 | Create `AdsService` without contacting the provider | Continue without ads |
@@ -62,7 +62,7 @@ Step 9 comes last so that network and SDK work cannot delay the first screen (NF
 
 ### Shutdown
 
-Android may end the process without notice, so nothing relies on a shutdown step. Data is written when it changes (#20).
+Android may end the process without notice, so nothing relies on a shutdown step. Data is written when it changes ([save triggers](../services/persistence.md#save-triggers)).
 
 ## How a component obtains a dependency
 
