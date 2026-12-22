@@ -17,4 +17,9 @@ Snapshot rewritten at the end of every run. History is in #1.
 ## Main risks
 
 - Ad plugin on Godot 4.7.2 is documented but untested (#3). The test needs an Android SDK and preferably a device.
-- Target audience is undecided (Q-001) and could change advertising and privacy requirements.
+- The only test device is a Galaxy S21 FE, so low-end performance stays unvalidated.
+- A new personal Google Play account adds at least 14 days of closed testing with 12 testers before production.
+
+## Owner input
+
+Q-001, Q-002, Q-004, Q-005 and Q-006 were answered on 2026-12-22. Q-003 and Q-007 are open with working defaults.
