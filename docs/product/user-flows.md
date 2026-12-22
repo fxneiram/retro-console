@@ -39,12 +39,14 @@ stateDiagram-v2
     Loading --> ErrorMessage: load failed
     Ready --> Playing: Play
     Ready --> Library: Library or Back
+    Ready --> ErrorMessage: game error
     Playing --> Paused: pause, Back or foreground lost
     Playing --> Result: run ends
     Playing --> ErrorMessage: game error
     Paused --> Countdown: Resume or Back
     Paused --> Playing: Restart, new run
     Paused --> Library: Exit
+    Paused --> ErrorMessage: game error
     Countdown --> Playing: 2 s elapsed
     Countdown --> Paused: pause, Back or foreground lost
     Countdown --> ErrorMessage: game error

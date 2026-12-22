@@ -61,7 +61,7 @@ Controls, text and the playfield stay inside the safe area; only backgrounds lea
 1. Read `DisplayServer.get_display_safe_area()`, in window pixels.
 2. The margins in pixels are: left = `position.x`, top = `position.y`, right = window width − `end.x`, bottom = window height − `end.y`. Negative values become 0.
 3. Convert to units: multiply by the visible width in units divided by the window width in pixels.
-4. Apply them to one container that holds all screens and overlays, so no screen handles them itself. #12 places it.
+4. Apply them in `SafeColumn`, the one component that positions screens and dialogs, so no screen handles them itself. See [scene architecture](../architecture/scene-architecture.md#safecolumn).
 5. The left and right margins are absorbed by the space beside the content column when there is any. The column narrows only if they are larger than that space.
 
 The function returns a rectangle of size zero while Android has not yet delivered its insets. In that case use zero margins and read again in the next frame, for at most 30 frames (H). Read it again when the root window emits `size_changed` and when the app regains the foreground.
@@ -195,7 +195,7 @@ Five entries need 904 u, and the middle region has at least 1008 u, so the MVP l
 | Element | Size and position | Owner |
 | --- | --- | --- |
 | Score, with its label | HUD (top bar), left, 40 u, up to 7 digits | Shell |
-| Game slot | HUD, centre, at most 240 × 112 u | Game; optional, for example time left |
+| Status | HUD, centre, at most 240 × 112 u: a label of 32 u and a value of 40 u | Shell; the game supplies the text; optional, for example time left ([contract](../architecture/contracts.md#signals)) |
 | Pause button | HUD, right, 112 × 112 u | Shell |
 | Playfield | 672 × 960 u, see above | Game |
 
@@ -234,7 +234,7 @@ The record is not shown during play, to keep the HUD simple. The game receives n
 | *Play again* button | Actions, 144 u |
 | *Library* button | Actions, 112 u |
 
-Details hold secondary measurements such as accuracy. They are not stored. #13 and #14 define how a game supplies them.
+Details hold secondary measurements such as accuracy. They are not stored. The game supplies them in its [result](../architecture/contracts.md#values).
 
 - **States:** *guard*, the first 0.5 s (H), when buttons look disabled and ignore touches; *normal*; *new record*.
 - **Entry:** SC-05 when the run ends. **Exit:** SC-05 or SC-07 by *Play again*, SC-02 by *Library* or Back. An ad may come between them.

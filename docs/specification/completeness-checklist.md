@@ -11,10 +11,10 @@ Mirrors section 11 of the [charter](agent-charter.md). Tick an item only with a 
 
 ## Architecture
 - [ ] Project structure
-- [ ] Scene hierarchy
+- [x] Scene hierarchy: [scene architecture](../architecture/scene-architecture.md)
 - [x] Autoload responsibilities: [ADR-0003](../adr/ADR-0003-autoload-strategy.md)
 - [ ] Component ownership
-- [ ] Game lifecycle
+- [x] Game lifecycle: [game lifecycle](../architecture/game-lifecycle.md)
 - [ ] Game loading and unloading
 - [ ] Cross-component contracts
 - [ ] Data models
