@@ -175,7 +175,7 @@ Argentina, Chile, Colombia, Peru and the other countries were **not examined**. 
 
 **Decision (provisional, Q-010): not integrated in the MVP.** Every player gets the same content, which suits the youngest declared group, and the most protective ads we can choose without becoming an app for children. A signal would therefore change nothing inside the app. It would also need another native plugin, and could reveal a user under 13, which starts COPPA duties.
 
-A law may nevertheless demand that the signal be *requested*, whatever the app does with it. If the legal answer is yes, a new issue specifies a component beside `AdsService`, with its own provider interface; games and the session stay unchanged. **Condition:** there is no production release in Brazil, Texas or California before LQ-1 and LQ-6 are answered.
+A law may nevertheless demand that the signal be *requested*, whatever the app does with it. If the legal answer is yes, a new issue specifies a component beside `AdsService`, with its own provider interface; games and the session stay unchanged. **Condition:** there is no production release in Brazil or the United States before LQ-1 and LQ-6 are settled, see [without a lawyer](#without-a-lawyer). Texas and California cannot be excluded alone: Google Play documents availability by country or region of the user's account and mentions no option for US states. ([Google](https://support.google.com/googleplay/android-developer/answer/7550024?hl=en))
 
 ## Store declarations
 
@@ -226,7 +226,7 @@ The text must contain:
 9. The audience: 13 and over, not directed at children, and what a parent can do.
 10. How changes are announced.
 
-#38 writes the draft texts. A lawyer reviews them before publication.
+#38 writes the draft texts. A lawyer's review is desirable but not available for now ([without a lawyer](#without-a-lawyer)).
 
 ### Handling requests
 
@@ -243,7 +243,16 @@ None is answered by assumption. "Until answered" is the behaviour that the speci
 | LQ-3 | Which LGPD legal basis covers the ad SDK, is prior consent needed although ads are not personalized, and who is the data protection contact? | No consent form in Brazil; policy link in *Settings* | Release in Brazil |
 | LQ-4 | Which US state privacy laws reach this publisher, and is restricted data processing advisable for everyone? | Google's US message; its opt-out signal | Production release in the US |
 | LQ-5 | What do Mexico and the other Latin American countries demand, in particular a notice before the first collection? | Policy in *Settings* and in the store listing | Release in each country |
-| LQ-6 | Do the laws of Texas, California and other states oblige a developer to request the age signal even if it changes nothing? | Not requested | Release in those states |
+| LQ-6 | Do the laws of Texas, California and other states oblige a developer to request the age signal even if it changes nothing? | Not requested | Release in the United States |
+
+### Without a lawyer
+
+The owner has no budget for legal advice (2026-12-22). The questions stay open; the lack of advice does not answer them. Until that changes:
+
+1. **Development is not affected.**
+2. **Free official help first.** The FTC invites questions about COPPA at CoppaHotLine@ftc.gov ([FAQ](https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions)), which suits LQ-2. For LQ-1 and LQ-3 the ANPD, and for LQ-5 each national authority, are asked through their public channels; which ones answer such questions was not checked. An answer from staff is guidance, not a guarantee.
+3. **Smaller first release (provisional, Q-010).** Countries whose questions are open are left out and added later. This lowers the exposure and the income. LQ-5 remains for the countries that are included.
+4. **The owner may accept a remaining risk**, by country, in a chat with Claude. It is then recorded as accepted, not as resolved.
 
 They do not block development: every answer that we can foresee changes a constant, a console setting, the list of countries or adds one component.
 

@@ -23,7 +23,7 @@ Snapshot rewritten at the end of every run. History is in #1.
 - ADR-0010 (Accepted): 60 fixed ticks per second and integer rules in every game; no engine physics; one seed per run ([common rules](../games/common-rules.md))
 - ADR-0011 (Accepted, first-run checks pending): GUT 9.7.1 with hand-written fakes; the test runner is `ALWAYS`; a separate test app for the phone ([testing strategy](../testing/strategy.md))
 - [Diagnostics](../services/diagnostics.md): local counters only, one write at the end of a run, no analytics SDK and no screen; local data cannot measure retention
-- [Privacy](../product/privacy-and-compliance.md): no age question; **provisional**: non-personalized ads for everyone (`TEEN`), no age signal SDK, no production release in Brazil, Texas or California before the legal answers
+- [Privacy](../product/privacy-and-compliance.md): no age question; **provisional**: non-personalized ads for everyone (`TEEN`), no age signal SDK, first release without Brazil and the United States until their legal questions are settled or the owner accepts the risk; there is no budget for a lawyer
 - [Visual system](../design/visual-system.md): colour tokens, one font (Share Tech Mono), square flat shapes, and an effect budget that #8 must respect
 - [Data models](../architecture/data-models.md): typed objects between components, one owner for each piece of state, one `GameError` type
 - [Game lifecycle](../architecture/game-lifecycle.md): `App` reacts only to `FOCUS_OUT`, `FOCUS_IN` and Back; Back in the library moves the app to the background; one recorder per error category; leak check with pass criteria
@@ -57,4 +57,4 @@ Snapshot rewritten at the end of every run. History is in #1.
 
 ## Owner input
 
-Q-001 to Q-008 were answered on 2026-12-22. **Open:** Q-009 (non-personalized ads), Q-010 (legal advice and markets), Q-011 (responsible person, contact and address of the privacy policy). Provisional values are in [unresolved questions](unresolved-questions.md); nothing waits for them.
+Q-001 to Q-008 were answered on 2026-12-22. **Open:** Q-009 (non-personalized ads), Q-010 (countries of the first release, without a lawyer), Q-011 (responsible person, contact and address of the privacy policy). Provisional values are in [unresolved questions](unresolved-questions.md); nothing waits for them.
