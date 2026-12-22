@@ -289,7 +289,7 @@ Default values are in [data models](../architecture/data-models.md#settings).
 
 ## Texts
 
-Terms already in the [glossary](../product/requirements.md#user-facing-terms) are not repeated. All are drafts, subject to the same proofreading. Key names follow the convention of #18. Game goals, controls, genres and detail labels belong to the game specifications.
+Terms already in the [glossary](../product/requirements.md#user-facing-terms) are not repeated. All are drafts, subject to the same proofreading. Their keys are in [project structure](../architecture/project-structure.md#text-keys). Game goals, controls, genres and detail labels belong to the game specifications.
 
 | ID | Use | English | Spanish | Brazilian Portuguese |
 | --- | --- | --- | --- | --- |

@@ -10,7 +10,7 @@ Mirrors section 11 of the [charter](agent-charter.md). Tick an item only with a 
 - [x] Out-of-scope functionality explicit: [requirements](../product/requirements.md#out-of-scope-for-the-mvp)
 
 ## Architecture
-- [ ] Project structure
+- [x] Project structure: [project structure](../architecture/project-structure.md)
 - [x] Scene hierarchy: [scene architecture](../architecture/scene-architecture.md)
 - [x] Autoload responsibilities: [ADR-0003](../adr/ADR-0003-autoload-strategy.md)
 - [ ] Component ownership

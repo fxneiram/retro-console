@@ -4,7 +4,7 @@
 - **Decisions:** [ADR-0006](../adr/ADR-0006-game-registration.md), [ADR-0007](../adr/ADR-0007-game-loading.md)
 - **Depends on:** [data models](data-models.md), [scene architecture](scene-architecture.md), [game lifecycle](game-lifecycle.md)
 
-Code blocks are contract illustrations, not product code. File locations are fixed by #18; the paths here are examples.
+Code blocks are contract illustrations, not product code. File locations are in [project structure](project-structure.md).
 
 ## Registration
 
@@ -130,10 +130,10 @@ After any of these, the other games still work and the same game can be chosen a
 ## Adding a game
 
 1. Create its folder with the scene, scripts, assets and `definition.tres`.
-2. Add its texts in three languages (#18).
+2. Add its texts in three languages.
 3. Add one line to `GameList`.
 
-No other file of the app changes (NFR-MAINT-001). The shared tests read `GameList`, so they include the new game by themselves; its driver for the [contract tests](contracts.md#contract-tests) belongs to its own tests.
+The full list of steps is in [project structure](project-structure.md#adding-a-game). No other file of the app changes (NFR-MAINT-001). The shared tests read `GameList`, so they include the new game by themselves; its driver for the [contract tests](contracts.md#contract-tests) belongs to its own tests.
 
 ## Validation
 
