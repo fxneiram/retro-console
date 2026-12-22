@@ -41,7 +41,7 @@ Mirrors section 11 of the [charter](agent-charter.md). Tick an item only with a 
 - [x] Test strategy: [testing strategy](../testing/strategy.md)
 - [ ] Critical requirements mapped to tests
 - [ ] Build and CI/CD
-- [ ] Privacy and compliance questions identified
+- [x] Privacy and compliance questions identified: [privacy](../product/privacy-and-compliance.md#legal-questions)
 - [ ] No critical contradictions
 - [ ] Critical and high-priority issues complete
 - [ ] Remaining issues complete or accepted as out of scope

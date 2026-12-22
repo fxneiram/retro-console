@@ -63,8 +63,8 @@ By documentation, nothing blocks: the consent update calls its failure callback 
 The SDK collects and shares, for advertising, analytics and fraud prevention: the IP address, from which it estimates the location; product interactions such as launches and taps; diagnostics such as crash logs and launch time; and device identifiers, including the advertising ID and the app set ID. Data is encrypted in transit. ([Google, Next-Gen SDK](https://developers.google.com/admob/android/next-gen/privacy/play-data-disclosure))
 
 - It also uses the approximate location if the app has that permission. The app does not request it.
-- Google's page names SDK version 25.6.0 although it belongs to the Next-Gen section. #37 repeats the check for the version that ships.
-- No page of the plugin states whether its own code collects anything. #3 observes the merged manifest; #37 decides what to declare.
+- Google's page names SDK version 25.6.0 although it belongs to the Next-Gen section. The check is repeated for the version that ships (#35).
+- No page of the plugin states whether its own code collects anything. #3 observes the merged manifest; the declarations are in [privacy](../product/privacy-and-compliance.md#store-declarations).
 
 ## Options considered
 
@@ -119,3 +119,4 @@ Left for #3, with Google test ad units only:
 5. In airplane mode, the time until each failure callback.
 6. The permissions and services in the merged manifest, `AD_ID` included.
 7. Whether enabling the plugin adds an Autoload or changes `project.godot`.
+8. Added by #37: whether the plugin exposes the age treatment `TEEN` and the maximum ad content rating, or else the older tag for age of consent ([request configuration](../product/privacy-and-compliance.md#request-configuration)).

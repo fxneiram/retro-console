@@ -2,7 +2,7 @@
 
 - **Issue:** #22
 - **Decisions:** [ADR-0009](../adr/ADR-0009-ad-placement-and-abstraction.md) (placement and abstraction), [ADR-0002](../adr/ADR-0002-ad-provider.md) (provider)
-- **Requirements:** FR-ADS-001 to FR-ADS-007, FR-PRIV-002, NFR-MAINT-002, NFR-OFF-001
+- **Requirements:** FR-ADS-001 to FR-ADS-007, FR-PRIV-002, FR-PRIV-003, NFR-MAINT-002, NFR-OFF-001
 - **Used by:** #19 (sound), #23 (counters), #32 (builds and identifiers), #36 (tests), #37 (privacy)
 
 This document defines when an ad may appear, how the app talks to an ad provider and what happens when anything fails. Code blocks are contract illustrations, not product code. **(H)** marks a project hypothesis.
@@ -265,13 +265,13 @@ Names come from the plugin's [interstitial](https://poingstudios.github.io/godot
 
 | Interface | Plugin |
 | --- | --- |
-| `update_consent` | `UserMessagingPlatform.consent_information.update(request, on_success, on_failure)`. The contents of the request, such as the age tag, belong to #37 |
+| `update_consent` | `UserMessagingPlatform.consent_information.update(request, on_success, on_failure)`. The request sets [no age tag](../product/privacy-and-compliance.md#request-configuration) |
 | `consent_status` | `get_consent_status()`, translated by name; any other value is `UNKNOWN` |
 | `load_consent_form` | `get_is_consent_form_available()`; if true, `UserMessagingPlatform.load_consent_form(on_success, on_failure)`; if false, failure |
 | `show_consent_form` | `ConsentForm.show(on_dismissed)` |
 | `show_privacy_options` | `present_privacy_options_form`; arguments **not verified** |
 | `privacy_options_required` | Method name **not verified**. Until known, true |
-| `initialize` | `MobileAds.initialize()` with its completion callback |
+| `initialize` | First the [request configuration](../product/privacy-and-compliance.md#request-configuration): age treatment `TEEN`, content rating `PG`; plugin names **not verified**. Then `MobileAds.initialize()` with its completion callback. If the configuration cannot be set, `initialized(false)` |
 | `load_ad` | `InterstitialAdLoader.new().load(unit_id, AdRequest.new(), callback)` |
 | `show_ad` | `show()` of the loaded ad, whose `full_screen_content_callback` was set when it was loaded |
 | `ad_opened`, `ad_closed`, `ad_open_failed` | `on_ad_showed_full_screen_content`, `on_ad_dismissed_full_screen_content`, `on_ad_failed_to_show_full_screen_content` |
@@ -284,7 +284,7 @@ The consent page of the plugin mentions only `OBTAINED` as the value that permit
 - The update is requested once at every start, as [Google asks](https://developers.google.com/admob/android/next-gen/privacy). If it fails, the status of the previous session applies.
 - A form opens only over the visible library, and at most once per process. A user who closes it without an answer sees no ads and is not asked again until the next start; *Privacy options* stays available.
 - Until ads are permitted, `load_ad` is never called. That is the point where FR-ADS-005 is enforced, in **fill**.
-- The app does not read or store the content of the choice. Regions, texts and the age tag belong to #37.
+- The app does not read or store the content of the choice. Regions and age treatment are in [privacy](../product/privacy-and-compliance.md#consent).
 
 ## Application lifecycle
 
@@ -312,7 +312,7 @@ The consent page of the plugin mentions only `OBTAINED` as the value that permit
 
 ## Privacy
 
-This service sends nothing by itself and stores nothing. What the SDK collects is listed in [ADR-0002](../adr/ADR-0002-ad-provider.md#data-collected-by-the-sdk); #37 decides what must be declared.
+This service sends nothing by itself and stores nothing. What the SDK collects is listed in [ADR-0002](../adr/ADR-0002-ad-provider.md#data-collected-by-the-sdk); the declarations are in [privacy](../product/privacy-and-compliance.md#store-declarations).
 
 ## Validation
 

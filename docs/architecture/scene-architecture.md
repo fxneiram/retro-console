@@ -222,7 +222,7 @@ These are all transitions that `Shell` performs. An event not listed for a state
 | N10 | Settings | `credits_requested`; later `closed` | Create `CreditsScreen` as cover; free it when closed | Credits; Settings |
 | N11 | Settings | `erase_requested` | Dialog TX-08 with *Cancel* and *Erase records* | Settings with dialog |
 | N12 | Dialog of N11 | `confirmed` | Erase `Records` and `Diagnostics`; if storage fails, dialog TX-09 | Settings |
-| N13 | Settings | `policy_requested` | Open the browser; if that fails, dialog ES-08 | Settings |
+| N13 | Settings | `policy_requested` | Open the browser at the [policy address](../product/privacy-and-compliance.md#privacy-policy), a constant of `Shell`; if that fails, dialog ES-08 | Settings |
 | N14 | Settings | `privacy_options_requested` | `AdsService.open_privacy_options()`; on `privacy_options_finished(false)`, dialog ES-09 if *Settings* is still open | Settings |
 | N15 | Any dialog except N12 | `confirmed` or `cancelled` | Free it; restore input below | State below |
 | N16 | Notice allowed | Storage failure pending | Dialog ES-06; clear the pending notice for the rest of the process | Same, with dialog |

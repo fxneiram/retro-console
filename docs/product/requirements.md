@@ -11,6 +11,7 @@
 - **Verify:** *Unit*, *Scene* (automated with the scene tree), *Device* (manual or profiled on a device), *Review* (inspection of a document or build).
 - **Detail** names the issue that specifies how. That document may refine a requirement but not contradict it.
 - **Revised on 2026-12-22 by [ADR-0009](../adr/ADR-0009-ad-placement-and-abstraction.md):** FR-ADS-002, FR-ADS-003 and FR-GAME-007. The only ad position moved from after the result buttons to before the result, to follow the store and AdMob rules.
+- **Added on 2026-12-22 by #37:** FR-PRIV-003.
 - *Reference device* means the Samsung Galaxy S21 FE (Q-006). *Active play* means that a game is accepting play input or advancing its simulation; the ready, paused and result states are not active play.
 
 ## Functional requirements
@@ -115,6 +116,7 @@
 | --- | --- | --- | --- | --- | --- |
 | FR-PRIV-001 | Critical | The privacy policy is reachable inside the app. | Settings has a link that opens it in the browser; without a browser, the address is shown as text. | Device | #37 |
 | FR-PRIV-002 | Critical | Where consent applies, the user can revisit the choice. | *Privacy options* reopens the provider's form. | Device | #37 |
+| FR-PRIV-003 | Critical | Ads are not personalized for any user. *Provisional, Q-009.* | Every ad request carries the age treatment of [privacy](privacy-and-compliance.md#request-configuration) or a stricter one. A build that cannot set it uses no live ads. | Review, Device | #37 |
 
 ### DIAG: local diagnostics
 

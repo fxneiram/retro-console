@@ -194,7 +194,7 @@ These cannot be replaced by a test on a computer. They are done by a person with
 | DV-13 | Screen timeout of 15 s on each screen | FR-LIFE-005 |
 | DV-14 | Full session in airplane mode from the first start | NFR-OFF-001 |
 | DV-15 | Test ad: opens, closes, sound silent, Back, Home during the ad | FR-ADS-003, FR-AUD-003 |
-| DV-16 | Consent with the provider's test settings: required, refused, not required; *Privacy options* | FR-ADS-005, FR-PRIV-002 |
+| DV-16 | Consent with the provider's test settings: required, refused, not required; *Privacy options*; ad requests carry the age treatment, by the method found in #3 | FR-ADS-005, FR-PRIV-002, FR-PRIV-003 |
 | DV-17 | Privacy policy opens; with the browser disabled, the address is shown | FR-PRIV-001 |
 | DV-18 | Screens with cutout and both kinds of system navigation | NFR-COMPAT-002 |
 | DV-19 | All of the above without a crash or an ANR | NFR-STAB-001 |

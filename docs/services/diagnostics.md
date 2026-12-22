@@ -151,7 +151,7 @@ If testers of the closed test report faults that cannot be reproduced, a *Copy r
 
 ## Privacy
 
-The document contains no name, account, identifier of the device or the advertising SDK, location, score history or text entered by the user. Error messages contain paths inside the app, codes and seeds only. `time` is stored only for errors. #37 lists it among the stored data. Nothing is transmitted, and nothing is included in Android backup.
+The document contains no name, account, identifier of the device or the advertising SDK, location, score history or text entered by the user. Error messages contain paths inside the app, codes and seeds only. `time` is stored only for errors. It is part of the [data inventory](../product/privacy-and-compliance.md#data-inventory). Nothing is transmitted, and nothing is included in Android backup.
 
 FR-DIAG-002 is checked by a search: `HTTPRequest`, `HTTPClient`, `StreamPeer`, `PacketPeer`, `WebSocket` and other network classes do not appear outside `addons/`.
 
