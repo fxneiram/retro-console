@@ -36,7 +36,7 @@ In this order when two requirements compete:
 
 ## Success hypotheses
 
-None is validated, and none can be measured from local data alone; #23 defines the measurement limits.
+None is validated, and none can be measured from local data alone; see the [measurement limits](../services/diagnostics.md#purpose-and-limits).
 
 - Players start more than one game per session.
 - Players return because of the console presentation, not one particular game.

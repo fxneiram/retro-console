@@ -120,7 +120,7 @@
 
 | ID | Priority | Requirement | Acceptance criterion | Verify | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FR-DIAG-001 | Medium | The app keeps bounded local counters of runs, ads and errors. | Counters match a scripted session and storage stays under the limit in #23. | Unit | #23 |
+| FR-DIAG-001 | Medium | The app keeps bounded local counters of runs, ads and errors. | Counters match a scripted session and storage stays under 40 KiB. | Unit | #23 |
 | FR-DIAG-002 | Critical | Diagnostics never leave the device. | No component other than the ad SDK performs network requests. | Review | #23 |
 
 ### ERR: error and empty states

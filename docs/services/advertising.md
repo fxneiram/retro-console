@@ -308,7 +308,7 @@ The consent page of the plugin mentions only `OBTAINED` as the value that permit
 
 ## Diagnostics
 
-`AdsService` reports these events: `requested`, `loaded`, `load_failed`, `shown` (on `ad_opened`), `open_failed`, `open_timeout`, `closed`. #23 defines the method, decides which are counted and whether decisions are counted too. Advertising never calls `record_error`.
+`AdsService` reports these events: `requested`, `loaded`, `load_failed`, `shown` (on `ad_opened`), `open_failed`, `open_timeout`, `closed`. It calls [`Diagnostics.ad_event`](diagnostics.md#interface). Decisions are not counted. Advertising never calls `record_error`.
 
 ## Privacy
 

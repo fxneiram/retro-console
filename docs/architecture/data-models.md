@@ -193,7 +193,7 @@ func erase_all() -> bool            # false: erased in memory only
 | --- | --- | --- | --- |
 | `settings` | `Settings` | 1 | The four keys above |
 | `records` | `Records` | 1 | `best` |
-| `diagnostics` | `Diagnostics` | 1 | #23 |
+| `diagnostics` | `Diagnostics` | 1 | [Diagnostics](../services/diagnostics.md#stored-document) |
 
 - Each document has a top-level integer `version`. Its owner defines the contents and the migration; `LocalStore` knows only names, files, the version number and the success of writing.
 - They are separate so that a damaged file costs only its own data, and erasing records cannot touch settings (FR-REC-005).
@@ -212,7 +212,7 @@ Exactly one component may change each item. "Read by" lists everyone else who se
 | Setting values | `Settings` | Stored | Screens, `App`, `AudioService`, `GameSession`, effects (#8) |
 | Current locale of the engine | `App` | Process | Engine |
 | Best scores | `Records` | Stored | `LibraryScreen`, `GameSession` |
-| Counters and recent errors | `Diagnostics` | Stored | None in the app; #23 |
+| Counters and recent errors | `Diagnostics` | Stored | None in the app |
 | Which documents are damaged, locked or at risk; failures already reported | `LocalStore` | Process | `Shell`, `App` |
 | Storage notice already shown | `Shell` | Process | None |
 | Bus levels, current music | `AudioService` | Process | None |

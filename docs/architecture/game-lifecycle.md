@@ -59,11 +59,12 @@ The state table refers to these. Each runs without waiting. If a **latch** happe
 | **prepare** | 1. Remove and free the previous instance, if any. 2. Set `run_started` to false and the HUD to score 0 and empty status. 3. Instantiate the scene. 4. If the root is not a `MiniGame`, free it and **latch** a failure with code `contract`. 5. Connect its signals. 6. Create a `GameContext` with a new seed from `SeedSource` and call `setup`. 7. Add it to `Playfield`. |
 | **go** | 1. Free the session screen and show `PlayView` alone. 2. If `run_started`, update the context and call `on_resume`; otherwise set `run_started` and call `start`. 3. If no end was reported meanwhile, unpause the tree and enter PLAYING. |
 | **freeze** | 1. Pause the tree. 2. If `run_started` and the state was PLAYING, call `on_pause`. |
-| **discard** | Remove and free the instance. Nothing is reported to `Records`. |
+| **discard** | Remove and free the instance. Nothing is reported to `Records`. From PAUSED, `Diagnostics.run_ended` with `EXITED`. |
 | **latch** | 1. Enter ENDING. 2. Pause the tree. 3. Keep the result or error. 4. Schedule **conclude** with a deferred call. |
-| **conclude** | 1. Free the instance. 2. With a valid result: submit its score to `Records` and keep the answer, record the run in `Diagnostics`, call `AdsService.run_finished()`. If it returns true and the app has the foreground, show `RunOverView`, enter RUN_OVER; otherwise **show result** in the same frame. 3. Otherwise: enter CLOSED and emit `failed(error, before_first_run)`. |
+| **conclude** | 1. Free the instance. 2. With a valid result: submit its score to `Records` and keep the answer, call `Diagnostics.run_ended` with `FINISHED`, call `AdsService.run_finished()`. If it returns true and the app has the foreground, show `RunOverView`, enter RUN_OVER; otherwise **show result** in the same frame. 3. Otherwise: if `run_started`, call `Diagnostics.run_ended` with `FAILED`; enter CLOSED and emit `failed(error, before_first_run)`. |
 | **show result** | Cancel `RunOverView`; create `ResultScreen` from the result and the `RecordView`; release both; enter RESULT. |
 
+- *Restart* calls `Diagnostics.run_ended` with `RESTARTED` before **prepare**; *Play again* calls `Diagnostics.replay_chosen` before it. [Diagnostics](../services/diagnostics.md) defines what is counted.
 - `before_first_run` is true until **go** runs for the first time in the session. It selects between ES-04 and ES-05.
 - Entering CLOSED sets `SceneTree.paused` to false, so that nothing outside a session depends on it.
 - When the session enters the tree it pauses the tree, does **prepare** and shows `ReadyScreen`, all in the same frame.
@@ -197,8 +198,8 @@ A game therefore needs `_exit_tree` only for something outside this table. None 
 
 | Notification | Android cause | What `App` does |
 | --- | --- | --- |
-| `NOTIFICATION_APPLICATION_FOCUS_OUT` | Activity `onPause` | If the app had the foreground: 1. `Shell.foreground_lost()`; 2. suspend `AudioService` |
-| `NOTIFICATION_APPLICATION_FOCUS_IN` | Activity `onResume` | If the app did not have the foreground: 1. `Shell.refresh_safe_area()`; 2. restore `AudioService`; 3. `Shell.foreground_gained()` |
+| `NOTIFICATION_APPLICATION_FOCUS_OUT` | Activity `onPause` | If the app had the foreground: 1. `Shell.foreground_lost()`; 2. suspend `AudioService`; 3. `Diagnostics.set_foreground(false)` |
+| `NOTIFICATION_APPLICATION_FOCUS_IN` | Activity `onResume` | If the app did not have the foreground: 1. `Shell.refresh_safe_area()`; 2. restore `AudioService`; 3. `Shell.foreground_gained()`; 4. `Diagnostics.set_foreground(true)` |
 | `NOTIFICATION_WM_GO_BACK_REQUEST` | Back gesture or button | `Shell.handle_back()` |
 | `NOTIFICATION_APPLICATION_PAUSED`, `..._RESUMED` | Same callbacks | Nothing. They repeat the first pair, and the order on return depends on the renderer |
 | `NOTIFICATION_WM_WINDOW_FOCUS_OUT`, `..._IN` | Same callbacks | Nothing |
@@ -258,7 +259,7 @@ A failure is **recoverable** when the user can continue in the same process. Eve
 | Registry | Damaged or incomplete definition | `GameRegistry` | `App` records; the entry is excluded | ES-03, or ES-02 if none remain | `registry_entry` |
 | Storage | Document damaged or of a newer version; write or erase fails | `LocalStore` | `App` records; the owner of the data continues in memory; `Shell` shows the notice, N16 | ES-06, once per process, only if settings or records are [at risk](../services/persistence.md#localstore); TX-09 after *Erase records* | `storage_read`, `storage_write` |
 | Stored value | Wrong type or range | `Settings`, `Records` | The same component: default value, or entry dropped | Nothing | none |
-| Advertising | No ad, no network, no consent, ad does not open | `AdsService` | `AdsService`; the session continues | ES-07: nothing | none; counted by #23 |
+| Advertising | No ad, no network, no consent, ad does not open | `AdsService` | `AdsService`; the session continues | ES-07: nothing | none; [counted](../services/diagnostics.md#metrics) |
 | External surface | No browser; privacy form does not open | `OS.shell_open` result; `AdsService` | `Shell`, N13 and N14 | ES-08, ES-09 | none |
 | Programming fault that is detected | *Illegal* event; missing `setup`; invalid setting value | The component that receives it | Ignored; an assertion stops a debug build | Nothing | `illegal_event` for the state table, otherwise none |
 | Programming fault that is not detected | Error inside a GDScript function | The engine: it leaves the function and prints an error | Nobody; not catchable in GDScript | Unpredictable. A run can still be left through *Pause* | none |

@@ -104,7 +104,7 @@ Final signatures belong to the issue shown. These are the minimum semantics that
 | `Records` | `submit(game_id, score) -> RecordView`; `best(game_id) -> int` ([data models](data-models.md#records)) | #14, #20 |
 | `AdsService` | `run_finished() -> bool`, `show_ad() -> bool`, signal `ad_finished()` ([advertising](../services/advertising.md#adsservice)) | #22 |
 | `AudioService` | Play a cue; learn that a run is frozen, resumed or over | #19 |
-| `Diagnostics` | Record a run that was started, finished or abandoned, and an error | #23 |
+| `Diagnostics` | `run_ended(game_id, outcome)`, `replay_chosen(game_id)`, `record_error(code, message)` ([diagnostics](../services/diagnostics.md#interface)) | #23 |
 | `Settings` | `reduced_motion() -> bool` ([data models](data-models.md#settings)) | #14 |
 | `SeedSource` | `next_seed() -> int`, once for each run; replaceable in tests ([common rules](../games/common-rules.md#source-of-seeds)) | #26 |
 
