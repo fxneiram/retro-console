@@ -2,22 +2,23 @@
 
 Snapshot rewritten at the end of every run. History is in #1.
 
-- **Last run:** 2026-12-22 17:59 UTC
-- **Progress:** 11 of 37 work issues done (excludes the log and two epics)
-- **Done:** #2, #4, #5, #6, #11, #12, #13, #14, #15, #16, #18
+- **Last run:** 2026-12-22 19:03 UTC
+- **Progress:** 13 of 37 work issues done (excludes the log and two epics)
+- **Done:** #2, #4, #5, #6, #11, #12, #13, #14, #15, #16, #18, #20, #21
 - **In progress:** none
 - **Blocked:** none
-- **Next:** #20 persistence, then #21 advertising provider. #26 shared game rules, #33 test framework and #7 visual system are also ready; #3 is ready but needs an Android SDK.
+- **Next:** #22 advertising abstraction and policy, then #26 shared game rules. #32 Android configuration, #33 test framework, #37 privacy, #7 visual system, #23 diagnostics are also ready; #3 is ready but needs an Android SDK.
 
 ## Decisions in force
 
 - ADR-0001 (Accepted): Godot 4.7.2-stable, minimum SDK 24, target SDK 36
-- ADR-0002 (Proposed): AdMob through the Poing Studios plugin
+- ADR-0002 (Accepted, untested): AdMob through the Poing Studios plugin 5.1.0, which uses the Next-Gen SDK of Google; ads may be requested only with consent status `NOT_REQUIRED` or `OBTAINED`
 - ADR-0003 (Accepted): no application Autoloads; `App` owns and injects the services
 - ADR-0004 (Accepted): `Shell` owns app navigation, `GameSession` owns one open game; the creator of a scene is its only owner
 - ADR-0005 (Accepted): games extend the abstract class `MiniGame`; one instance per run; `SceneTree.paused` freezes the game and only `GameSession` sets it
 - ADR-0006 (Accepted): `GameList` names one definition file per game; broken entries are excluded one by one
 - ADR-0007 (Accepted): threaded loading by `GameLoader`; cancelling drops the result; games may `preload` only scripts
+- ADR-0008 (Accepted): three JSON files, verified after writing and replaced by rename with one backup ([persistence](../services/persistence.md))
 - [Data models](../architecture/data-models.md): typed objects between components, one owner for each piece of state, one `GameError` type
 - [Game lifecycle](../architecture/game-lifecycle.md): `App` reacts only to `FOCUS_OUT`, `FOCUS_IN` and Back; Back in the library moves the app to the background; one recorder per error category; leak check with pass criteria
 - [Project structure](../architecture/project-structure.md): folders by feature with a table of allowed dependencies; one text file for all languages
@@ -27,7 +28,9 @@ Snapshot rewritten at the end of every run. History is in #1.
 
 ## Main risks
 
-- Ad plugin on Godot 4.7.2 is documented but untested (#3). The test needs an Android SDK and preferably a device.
+- Ad plugin on Godot 4.7.2 is documented but untested (#3). The test needs an Android SDK and preferably a device. The plugin has no `can_request_ads`, and part of its privacy interface is undocumented.
+- Google ends support for its legacy Android ad SDK in June 2027; this rules out plugins that still use it.
+- File handling on Android was read from source, not observed (#3 or the first device test).
 - Godot 4.7.2 has no screen reader support on Android; accepted by the owner for the MVP (Q-008).
 - Back on Android 16: Godot 4.7.2 uses the AndroidX callback, which stays supported when targeting API 36. Only the device check in #3 is pending, together with `moveTaskToBack` called from the engine.
 - Changing Android's font size while the app lives may recreate the activity; the effect is unknown (#32).
