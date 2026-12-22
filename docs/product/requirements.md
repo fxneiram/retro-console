@@ -44,7 +44,7 @@
 | FR-GAME-004 | Critical | The pause screen offers resume, restart, settings and exit to library. | Each action works. Restart and exit discard the current score with no second dialog, and the screen says so. | Scene | #6 |
 | FR-GAME-005 | High | Resuming gives the player time to react. | A visible countdown of 2 s (H) runs before input and simulation restart, in every game. Pausing during it returns to the pause screen. | Scene | #13 |
 | FR-GAME-006 | Critical | A game that ends shows a result. | The result shows the score, the record, whether it is new, and the actions *play again* and *library*. | Scene | #6 |
-| FR-GAME-007 | High | *Play again* starts a new run directly. | Active play starts with one tap, without the ready state. An ad may come first if policy allows it. | Scene | #13 |
+| FR-GAME-007 | High | *Play again* starts a new run directly. | A new run starts with one tap, without the ready state. If policy allows an ad, it comes first and the countdown of FR-GAME-005 follows it. | Scene | #13 |
 | FR-GAME-008 | Critical | All games use one shared contract. | The same contract test suite passes for all five without per-game exceptions. | Scene | #13 |
 | FR-GAME-009 | High | A run can be reproduced for testing. | The same seed and the same timed inputs give the same score, within the limits stated in #26. | Unit | #26 |
 | FR-GAME-010 | Critical | A game failure does not end the app. | When a load failure or a reported game error occurs, the user returns to the library with a message, and the other games still work. | Scene | #16 |
@@ -93,10 +93,11 @@
 
 | ID | Priority | Requirement | Acceptance criterion | Verify | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FR-LIFE-001 | Critical | Losing the foreground during active play or the countdown pauses the game. | After Home, screen lock or a call, the game is on the pause screen on return and never resumes by itself. | Scene, Device | #16 |
+| FR-LIFE-001 | Critical | Losing the foreground during active play or the countdown pauses the game. | After Home, screen lock or a full-screen call, the game is on the pause screen on return and never resumes by itself. | Scene, Device | #16 |
 | FR-LIFE-002 | High | Returning to a live process restores the same screen. | Each screen is unchanged after 1 minute in the background, if Android kept the process. | Device | #16 |
 | FR-LIFE-003 | High | After process death the app starts in the library. | Records and settings are intact and the interrupted run is lost without an error message. | Device | #5 |
 | FR-LIFE-004 | High | First launch needs no setup. | The library is usable without an account, tutorial or permission prompt. Only a consent form that the provider requires may come first. | Device | #5 |
+| FR-LIFE-005 | Medium | The screen stays on while the user plays. | With a 15 s system timeout, the screen does not turn off during active play or the countdown; on every other screen it does. | Device | #16 |
 
 ### LOC: language
 

@@ -4,7 +4,7 @@ Mirrors section 11 of the [charter](agent-charter.md). Tick an item only with a 
 
 ## Product
 - [x] All MVP requirements documented: [requirements](../product/requirements.md)
-- [ ] All user flows defined
+- [x] All user flows defined: [user flows](../product/user-flows.md)
 - [ ] All screens specified
 - [x] All requirements have acceptance criteria: [requirements](../product/requirements.md)
 - [x] Out-of-scope functionality explicit: [requirements](../product/requirements.md#out-of-scope-for-the-mvp)
