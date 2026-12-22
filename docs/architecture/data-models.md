@@ -52,7 +52,7 @@ One file per game. Read-only at run time. Written by the game's developer; valid
 | `genre_key` | `StringName` | Yes | Text key; text at most 16 characters | none |
 | `goal_key` | `StringName` | Yes | Text key; one sentence, at most 90 characters | none |
 | `controls_key` | `StringName` | Yes | As `goal_key` | none |
-| `icon` | `Texture2D` | Yes | Not null; pixel size set by #7 | none |
+| `icon` | `Texture2D` | Yes | Not null; [480 × 480 px](../design/visual-system.md#game-icons-and-art) | none |
 | `scene_path` | `String` | Yes | `res://` path ending in `.tscn`; the resource exists | none |
 | `sound_cues` | `Array[StringName]` | No | Identifiers, no duplicates, at most 16 (H) | empty |
 

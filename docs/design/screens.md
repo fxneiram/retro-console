@@ -4,7 +4,7 @@
 - **Depends on:** [requirements](../product/requirements.md), [user flows](../product/user-flows.md)
 - **Used by:** #7 (visual system), #8 (CRT), #9 (interactions), #12 (scenes), #26 to #31 (games)
 
-This document fixes what each screen contains, where it goes and how it adapts. Colours, fonts and decoration belong to #7; motion and sound to #9; scene trees to #12. **(H)** marks a project hypothesis. Sizes are in **units** (u), the coordinates of the reference resolution.
+This document fixes what each screen contains, where it goes and how it adapts. Colours, fonts and decoration are in the [visual system](visual-system.md); motion and sound to #9; scene trees to #12. **(H)** marks a project hypothesis. Sizes are in **units** (u), the coordinates of the reference resolution.
 
 ## Layout system
 
@@ -20,7 +20,7 @@ This document fixes what each screen contains, where it goes and how it adapts. 
 
 These are the values that the Godot documentation recommends for a portrait mobile game.
 
-**Alternatives rejected.** `keep` adds black bars on every modern phone. `viewport` mode renders everything at 720 × 1280 and enlarges it, which blurs text; a low-resolution look can be limited to game art (#7, #8). A base of 960 × 1280 favours tablets, but phones would show it at a smaller scale, so text and targets would need larger numbers for no gain. Adapting sizes to screen density at run time is unnecessary, as the next section shows.
+**Alternatives rejected.** `keep` adds black bars on every modern phone. `viewport` mode renders everything at 720 × 1280 and enlarges it, which blurs text; a low-resolution look is limited to [game art](visual-system.md#game-icons-and-art). A base of 960 × 1280 favours tablets, but phones would show it at a smaller scale, so text and targets would need larger numbers for no gain. Adapting sizes to screen density at run time is unnecessary, as the next section shows.
 
 ### Minimum sizes
 
@@ -38,7 +38,7 @@ Fixed sizes therefore satisfy NFR-ACC-003 and NFR-ACC-008 on every supported pho
 - **Body text:** at least **32 u**. Nothing is smaller.
 - **Main action button:** 144 u high.
 
-Godot does not apply Android's font size setting to its text. The app accepts this in the MVP; #7 may choose larger sizes.
+Godot does not apply Android's font size setting to its text. The app accepts this in the MVP; the [type sizes](visual-system.md#sizes) are fixed.
 
 ### Behaviour by aspect ratio
 
@@ -89,7 +89,7 @@ All games play inside one logical rectangle of **672 × 960 u**, whatever the de
 
 ### Text fitting
 
-- Layouts reserve width with this budget: number of characters × 0.6 × text size. #7 must choose fonts whose average advance is at most 0.6 of the size, or revise the tables here.
+- Layouts reserve width with this budget: number of characters × 0.6 × text size. The [chosen font](visual-system.md#font) has a fixed advance of 0.54.
 - A label may wrap to two lines where this document says so. Text is never cut, shrunk or shortened with an ellipsis.
 - Every screen is checked in Spanish, English and Brazilian Portuguese at 720 × 1120 u (FR-LOC-004).
 
@@ -320,7 +320,7 @@ Terms already in the [glossary](../product/requirements.md#user-facing-terms) ar
 | TX-16 | SC-09, SC-10 | Credits | Créditos | Créditos |
 | TX-17 | Dialog buttons | OK / Cancel / Close | Aceptar / Cancelar / Cerrar | OK / Cancelar / Fechar |
 
-Buttons drawn only with a symbol (settings, pause, library, close, previous, next) use a standard shape that #7 defines.
+Buttons drawn only with a symbol (settings, pause, library, close, previous, next) use the [symbols](visual-system.md#symbols) of the visual system.
 
 ## Validation
 
@@ -341,4 +341,4 @@ Buttons drawn only with a symbol (settings, pause, library, close, previous, nex
 - Immersive mode is on by default in the export preset, and edge-to-edge is off. ([export_plugin.cpp](https://github.com/godotengine/godot/blob/4.7.2-stable/platform/android/export/export_plugin.cpp))
 - Android's core quality guidelines ask for targets of 48 dp. See the [requirements](../product/requirements.md#verified-platform-facts-2026-12-22).
 
-**Assumptions:** 320 dp is the narrowest phone supported; rounded screen corners do not hide controls, because every control is at least 24 u from the display edge except top bar buttons, which #7 must check against the reference device.
+**Assumptions:** 320 dp is the narrowest phone supported; rounded screen corners do not hide controls, because every control is at least 24 u from the display edge except top bar buttons, whose [symbols](visual-system.md#symbols) keep 28 u; DV-18 checks it on the reference device.

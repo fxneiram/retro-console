@@ -196,7 +196,7 @@ These cannot be replaced by a test on a computer. They are done by a person with
 | DV-15 | Test ad: opens, closes, sound silent, Back, Home during the ad | FR-ADS-003, FR-AUD-003 |
 | DV-16 | Consent with the provider's test settings: required, refused, not required; *Privacy options*; ad requests carry the age treatment, by the method found in #3 | FR-ADS-005, FR-PRIV-002, FR-PRIV-003 |
 | DV-17 | Privacy policy opens; with the browser disabled, the address is shown | FR-PRIV-001 |
-| DV-18 | Screens with cutout and both kinds of system navigation | NFR-COMPAT-002 |
+| DV-18 | Screens with cutout and both kinds of system navigation; no symbol under a rounded corner | NFR-COMPAT-002 |
 | DV-19 | All of the above without a crash or an ANR | NFR-STAB-001 |
 
 **Not covered by the device:** API 24 to the version before that of the phone, weak processors, small and wide screens. #35 decides whether an emulator with API 24 and the pre-launch report of Google Play are used; until then NFR-COMPAT-001 is proved only by the manifest.

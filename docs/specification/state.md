@@ -2,12 +2,12 @@
 
 Snapshot rewritten at the end of every run. History is in #1.
 
-- **Last run:** 2026-12-22 21:03 UTC
-- **Progress:** 17 of 37 work issues done (excludes the log and two epics)
-- **Done:** #2, #4, #5, #6, #11, #12, #13, #14, #15, #16, #18, #20, #21, #22, #23, #26, #33
+- **Last run:** 2026-12-22 22:05 UTC
+- **Progress:** 19 of 37 work issues done (excludes the log and two epics)
+- **Done:** #2, #4, #5, #6, #7, #11, #12, #13, #14, #15, #16, #18, #20, #21, #22, #23, #26, #33, #37
 - **In progress:** none
 - **Blocked:** none
-- **Next:** #37 privacy, then #32 Android configuration; both need official sources. #34 workflow and #7 visual system are also ready; #7 opens the way to #9, #17 and the games. #3 is ready but needs an Android SDK. The five games (#27 to #31) still wait for #17 and #7.
+- **Next:** #32 Android configuration and #8 CRT effects (both high, both need official sources). #9, #34 and #38 are also ready; #9 opens the way to #17, #19 and, through #17, the five games. #3 is ready but needs an Android SDK.
 
 ## Decisions in force
 
@@ -23,15 +23,20 @@ Snapshot rewritten at the end of every run. History is in #1.
 - ADR-0010 (Accepted): 60 fixed ticks per second and integer rules in every game; no engine physics; one seed per run ([common rules](../games/common-rules.md))
 - ADR-0011 (Accepted, first-run checks pending): GUT 9.7.1 with hand-written fakes; the test runner is `ALWAYS`; a separate test app for the phone ([testing strategy](../testing/strategy.md))
 - [Diagnostics](../services/diagnostics.md): local counters only, one write at the end of a run, no analytics SDK and no screen; local data cannot measure retention
+- [Privacy](../product/privacy-and-compliance.md): no age question; **provisional**: non-personalized ads for everyone (`TEEN`), no age signal SDK, no production release in Brazil, Texas or California before the legal answers
+- [Visual system](../design/visual-system.md): colour tokens, one font (Share Tech Mono), square flat shapes, and an effect budget that #8 must respect
 - [Data models](../architecture/data-models.md): typed objects between components, one owner for each piece of state, one `GameError` type
 - [Game lifecycle](../architecture/game-lifecycle.md): `App` reacts only to `FOCUS_OUT`, `FOCUS_IN` and Back; Back in the library moves the app to the background; one recorder per error category; leak check with pass criteria
 - [Project structure](../architecture/project-structure.md): folders by feature with a table of allowed dependencies; one text file for all languages
 - Back resumes a paused game; the consent form opens only over the library ([user flows](../product/user-flows.md))
 - Layout: 720 × 1280 reference with `canvas_items` and `expand`; every game uses a fixed 672 × 960 playfield ([screens](../design/screens.md))
-- Requirements baseline: 80 requirements, 38 critical, in [requirements.md](../product/requirements.md)
+- Requirements baseline: 81 requirements, 39 critical, in [requirements.md](../product/requirements.md)
 
 ## Main risks
 
+- **Laws on minors in apps** (Brazil's Law 15.211/2025, Texas, California from January 2027) may demand a local representative or the use of age signals. Legal questions LQ-1 to LQ-6 are open.
+- It is unknown whether plugin 5.1.0 exposes the age treatment `TEEN` (#3). Without it or the stricter older tag, live ads are not allowed.
+- Non-personalized ads probably earn less; the amount is unknown.
 - Ad frequency (3 runs first, 2 after, 180 s) is a hypothesis; opening an ad within 1 s and its effect on the foreground are untested on a device (#3).
 - Equal results of the integer rules on Linux and Android are expected but not observed (DV-01 of the testing strategy).
 - Ad plugin on Godot 4.7.2 is documented but untested (#3). The test needs an Android SDK and preferably a device. The plugin has no `can_request_ads`, and part of its privacy interface is undocumented.
@@ -52,4 +57,4 @@ Snapshot rewritten at the end of every run. History is in #1.
 
 ## Owner input
 
-Q-001 to Q-008 were answered on 2026-12-22. No owner question is open.
+Q-001 to Q-008 were answered on 2026-12-22. **Open:** Q-009 (non-personalized ads), Q-010 (legal advice and markets), Q-011 (responsible person, contact and address of the privacy policy). Provisional values are in [unresolved questions](unresolved-questions.md); nothing waits for them.

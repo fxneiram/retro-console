@@ -4,7 +4,7 @@
 - **Decision:** [ADR-0004](../adr/ADR-0004-scene-architecture.md)
 - **Depends on:** [user flows](../product/user-flows.md), [screens](../design/screens.md), [component responsibilities](component-responsibilities.md)
 
-This document defines which scenes exist, what they contain, who owns them and how the app moves between them. What happens inside an open game is in [game lifecycle](game-lifecycle.md). File locations are in [project structure](project-structure.md), colours to #7, animation to #9. Signatures are contract illustrations, not product code.
+This document defines which scenes exist, what they contain, who owns them and how the app moves between them. What happens inside an open game is in [game lifecycle](game-lifecycle.md). File locations are in [project structure](project-structure.md), colours in the [visual system](../design/visual-system.md), animation to #9. Signatures are contract illustrations, not product code.
 
 ## Runtime tree
 
@@ -16,7 +16,7 @@ root (Window)
     ├── Services           Node; holds AudioService and AdsService
     └── Shell              Control, full display
         ├── GameLoader     Node; loads game scenes, see game-loading.md
-        ├── Background     Control, full display (#7)
+        ├── Background     ColorRect, full display, see visual-system.md
         ├── ScreenColumn   SafeColumn
         │   ├── base       [1]    LibraryScreen or GameSession
         │   └── covers     [0..2] SettingsScreen, then CreditsScreen

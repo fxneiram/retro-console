@@ -7,7 +7,7 @@ Only documents that exist are linked. Planned documents are listed with the issu
 | Agent rules | [Charter](specification/agent-charter.md), [Operating notes](specification/operating-notes.md) |
 | Progress | [State](specification/state.md), [Completeness checklist](specification/completeness-checklist.md) |
 | Product | [Vision](product/vision.md), [Requirements catalogue](product/requirements.md), [User flows and lifecycle](product/user-flows.md), [Privacy, consent and audience](product/privacy-and-compliance.md) |
-| Design | [Screens and responsive layout](design/screens.md) |
+| Design | [Screens and responsive layout](design/screens.md), [Visual system](design/visual-system.md) |
 | Architecture | [Component responsibilities](architecture/component-responsibilities.md) (partial), [Scene architecture](architecture/scene-architecture.md), [Game lifecycle](architecture/game-lifecycle.md), [Contracts](architecture/contracts.md), [Data models and state ownership](architecture/data-models.md), [Game registration and loading](architecture/game-loading.md), [Project structure and naming](architecture/project-structure.md) |
 | Games | [Common rules](games/common-rules.md) |
 | Services | [Local persistence](services/persistence.md), [Advertising](services/advertising.md), [Diagnostics](services/diagnostics.md) |
