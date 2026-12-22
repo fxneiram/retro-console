@@ -12,7 +12,7 @@ Mirrors section 11 of the [charter](agent-charter.md). Tick an item only with a 
 ## Architecture
 - [ ] Project structure
 - [ ] Scene hierarchy
-- [ ] Autoload responsibilities
+- [x] Autoload responsibilities: [ADR-0003](../adr/ADR-0003-autoload-strategy.md)
 - [ ] Component ownership
 - [ ] Game lifecycle
 - [ ] Game loading and unloading

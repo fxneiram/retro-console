@@ -1,0 +1,92 @@
+# Component responsibilities
+
+- **Status:** partial. This version covers global lifetime and dependency access (#11). #24 completes it with the remaining components and the full dependency diagram.
+- **Decision:** [ADR-0003](../adr/ADR-0003-autoload-strategy.md)
+
+## Autoloads
+
+None. The process-lifetime components below belong to `App`, the main scene.
+
+## Process-lifetime components
+
+"API" lists the intent of each public operation. Final typed signatures belong to the issue in the last column. A component is a `Node` only when it needs the scene tree; otherwise it is a `RefCounted` object, which `App` keeps alive by holding a reference.
+
+| Component | Type | Why it lives for the whole process | State it owns | Depends on | API | Detail |
+| --- | --- | --- | --- | --- | --- | --- |
+| `LocalStore` | RefCounted | One owner of file access prevents conflicting writes | File paths and write status; no domain data | none | read document, write document, report failure | #20 |
+| `Settings` | RefCounted | Used by every screen and by audio | The current setting values | `LocalStore` | read value, change value, signal when changed | #14, #20 |
+| `Records` | RefCounted | Shown in the library and compared after every run | Best score per game | `LocalStore` | get record, submit result, erase all | #14, #20 |
+| `Diagnostics` | RefCounted | Counts across screens and runs | Bounded counters and recent errors | `LocalStore` | record event, record error, erase all | #23 |
+| `AudioService` | Node | Music continues across screens; owns bus levels | Current music and bus levels | `Settings` | play music, play effect, stop, suspend, restore | #19 |
+| `AdsService` | Node | Loading and frequency history span many runs | Provider, readiness, frequency history, consent status | `Diagnostics`, ad provider, clock | initialize, may show, show, open privacy options, signal when closed | #22 |
+| `GameRegistry` | Resource | Immutable list used by the library and the loader | The ordered game definitions; read-only at run time | none | list games, find by ID | #15 |
+
+The seven dependencies contain no cycle: `LocalStore` and `GameRegistry` depend on nothing, `Settings`, `Records` and `Diagnostics` depend only on `LocalStore`, and the two nodes depend only on those, the ad provider and the clock.
+
+No service holds a reference to `App`, a screen or a game. This also prevents reference cycles, which `RefCounted` objects do not release.
+
+### Test method and growth limit
+
+| Component | Tested with | Must never |
+| --- | --- | --- |
+| `LocalStore` | A temporary directory and damaged files | Know what a setting or a record means |
+| `Settings` | A fake store | Apply a setting to audio, language or effects; consumers react to its signal |
+| `Records` | A fake store and constructed results | Calculate a score or decide navigation |
+| `Diagnostics` | A fake store and a fake clock | Send data anywhere or influence behaviour |
+| `AudioService` | A fake `Settings`, then bus levels are inspected | Decide when a game event deserves a sound |
+| `AdsService` | The mock provider and a fake clock | Navigate, or know about a particular game |
+| `GameRegistry` | A registry with valid and invalid entries | Load or instantiate a game scene |
+
+## `App`, the composition root
+
+- **Does:** create the services in order, apply the initial language, create the first screen, forward Android lifecycle and Back notifications to the component that handles them.
+- **Does not:** hold scores, settings values, ad rules or navigation rules.
+
+### Initialization order
+
+Each step finishes before the next one begins. No failure stops the start.
+
+| Step | Action | If it fails |
+| --- | --- | --- |
+| 1 | Create `LocalStore` | Continue in memory only (FR-ERR-002) |
+| 2 | Create `Settings` and load values | Use defaults for the affected fields (FR-SET-004) |
+| 3 | Apply the language (FR-LOC-002) | Use English |
+| 4 | Create `Records` and `Diagnostics` and load them | Start empty, following the recovery rules of #20 |
+| 5 | Load and validate `GameRegistry` | Skip invalid entries (FR-LIB-005); if none remain, show the empty library (FR-ERR-003) |
+| 6 | Create `AudioService` and apply levels | Continue without sound |
+| 7 | Create `AdsService` without contacting the provider | Continue without ads |
+| 8 | Create the shell, which shows the library | Not recoverable: this is a packaging fault that the start-up test must catch |
+| 9 | After the library's first frame, start consent and ad initialization | Continue without ads (FR-ADS-003, FR-ADS-005) |
+
+Step 9 comes last so that network and SDK work cannot delay the first screen (NFR-PERF-002) or block offline use (NFR-OFF-001).
+
+### Shutdown
+
+Android may end the process without notice, so nothing relies on a shutdown step. Data is written when it changes (#20).
+
+## How a component obtains a dependency
+
+```text
+# Pseudocode: contract illustration, not product code
+screen = SCREEN_SCENE.instantiate()
+screen.setup(records, settings)      # stores references only
+screen.play_requested.connect(...)   # child informs parent through signals
+container.add_child(screen)          # _ready may now use the dependencies
+```
+
+A test does the same with fakes and needs no global preparation.
+
+## Rejected candidates
+
+| Candidate from the charter | Outcome | Reason |
+| --- | --- | --- |
+| Console Shell | Not a service | It is the visible scene tree under `App`; #12 defines it |
+| Game Session Manager, Game Lifecycle Manager | Not process-lifetime | Their state belongs to one open game and must end with it; #12 and #13 define the owner |
+| Game Loader | Not process-lifetime | Loading matters only while a game opens; #15 |
+| Game Result Processor | No component | Processing is one short sequence, submit to `Records` and record in `Diagnostics`, done by the session owner |
+| Local Storage Manager | Kept as `LocalStore` | Reduced to file access so that it holds no domain rules |
+| Audio Manager, Ads Manager | Kept as services | See the table above |
+| Input Manager | Not a service for now | No state needs to outlive a screen; #17 makes the final decision |
+| Configuration Manager | Merged into `Settings` | There is no other runtime configuration, and remote configuration is out of scope |
+| Analytics or diagnostics | Kept as `Diagnostics` | Local only |
+| Event bus | Rejected | It hides who depends on whom; direct signals between parent and child are enough |
