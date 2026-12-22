@@ -2,7 +2,7 @@
 
 These notes adapt the [charter](agent-charter.md) to this repository. The charter prevails on scope and on the development boundary; these notes prevail on scheduling and repository mechanics.
 
-1. **Cadence.** Runs start every 3 hours instead of hourly. The owner may change this.
+1. **Cadence.** Runs start every hour, as set by the owner on 2026-12-22.
 2. **Branch.** Documentation is committed directly to `develop`, the default branch. Never force-push.
 3. **Overlap guard.** A run opens by commenting `RUN START <UTC time>` on the execution log issue (#1) and closes with `RUN END`. If the latest `RUN START` is under 2 hours old and has no `RUN END`, the new run stops without changing anything. An older one is treated as an interrupted run.
 4. **One run, one or two issues.** Finish and push one issue before taking another.
