@@ -60,7 +60,7 @@ Only `GameSession` calls them, except the last. Conditions are in [lifecycle ope
 class_name GameContext
 extends RefCounted
 
-var run_seed: int          # source of all randomness of the run (#26)
+var run_seed: int          # source of all randomness of the rules
 var reduced_motion: bool   # true when screen effects are "reduced" or "off"
 ```
 
@@ -78,12 +78,12 @@ A result is **valid** when it is not null, the score is between 0 and 9,999,999,
 | Allowed | Not allowed | Reason |
 | --- | --- | --- |
 | Its own nodes, scenes and resources; shared read-only assets | Any service, `Shell`, `GameSession`, or a lookup above its own root | FR-REC-004, FR-ADS-006 |
-| `Timer` nodes, `create_tween()` of its own nodes, `delta` | `SceneTree.create_timer`, `SceneTree.create_tween`, the system clock | They ignore the pause or outlive the game |
-| One `RandomNumberGenerator` seeded with `run_seed` | `randi`, `randf`, `randomize`, `Array.shuffle`, `Array.pick_random` | Not reproducible (FR-GAME-009) |
+| Ticks of `_physics_process` for the rules ([common rules](../games/common-rules.md#time)); for decoration also `Timer` nodes, `create_tween()` of its own nodes and `delta` | `SceneTree.create_timer`, `SceneTree.create_tween`, the system clock | They ignore the pause or outlive the game |
+| One `RandomNumberGenerator` seeded with `run_seed` for the rules, and a separate one for decoration ([common rules](../games/common-rules.md#generators)) | `randi`, `randf`, `randomize`, `Array.shuffle`, `Array.pick_random` | Not reproducible (FR-GAME-009) |
 | `preload` of its own scripts; assets named in its scenes and resources | `preload` or `load` of anything else | A preloaded asset stays in memory for the whole process ([ADR-0007](../adr/ADR-0007-game-loading.md)) |
 | Memory only | Threads, files, `user://`, network | Nothing to end when the run is discarded; FR-DIAG-002 |
 | `sound_requested` | Its own audio players, `AudioServer` | Levels and pause belong to `AudioService` (#19) |
-| Physics inside the playfield | `SceneTree.paused`, `process_mode`, `Engine.time_scale`, project or window settings | Owned by the session or fixed |
+| Collisions calculated by its own rules ([common rules](../games/common-rules.md#numbers)) | Physics bodies, areas and queries; `SceneTree.paused`, `process_mode`, `Engine.time_scale`, project or window settings | Not exactly reproducible; owned by the session or fixed |
 | Logical coordinates 672 × 960 | The display size or safe area | Equal conditions on every device |
 | `tr()` and automatic translation of its own keys | Text inside code | FR-LOC-001 |
 
@@ -106,11 +106,11 @@ Final signatures belong to the issue shown. These are the minimum semantics that
 | `AudioService` | Play a cue; learn that a run is frozen, resumed or over | #19 |
 | `Diagnostics` | Record a run that was started, finished or abandoned, and an error | #23 |
 | `Settings` | `reduced_motion() -> bool` ([data models](data-models.md#settings)) | #14 |
-| Random source | One new seed for each run; replaceable in tests | #26 |
+| `SeedSource` | `next_seed() -> int`, once for each run; replaceable in tests ([common rules](../games/common-rules.md#source-of-seeds)) | #26 |
 
 ## Contract tests
 
-One suite receives each `GameDefinition` as a parameter and runs all tests without exceptions (FR-GAME-008). *Driver*: each game's specification supplies a scripted input sequence that ends a run with a given seed.
+One suite receives each `GameDefinition` as a parameter and runs all tests without exceptions (FR-GAME-008). *Driver*: each game's specification supplies a scripted input sequence, with a tick for each input, that ends a run with a given seed.
 
 | ID | Precondition | Action | Expected |
 | --- | --- | --- | --- |

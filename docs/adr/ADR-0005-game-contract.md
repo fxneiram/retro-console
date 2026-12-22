@@ -3,6 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-12-22
 - **Issue:** #13
+- **Amended by:** [ADR-0010](ADR-0010-deterministic-rules.md): games no longer use the engine's physics
 - **Requirements:** FR-GAME-002 to FR-GAME-008, FR-GAME-010, FR-REC-002, FR-REC-004, FR-ADS-001, FR-ADS-006, FR-LIFE-001, NFR-MAINT-001
 
 ## Context

@@ -53,7 +53,7 @@ If the chosen ad plugin can work only through its own Autoload, that one is allo
 
 ## Rationale
 
-`App` lives exactly as long as an Autoload would, so nothing is lost by not using one. In return, the rule that games cannot touch records or ads follows from the structure. The wiring cost is small: there are seven services and few consumers.
+`App` lives exactly as long as an Autoload would, so nothing is lost by not using one. In return, the rule that games cannot touch records or ads follows from the structure. The wiring cost is small: there are eight services and few consumers.
 
 ## Consequences
 

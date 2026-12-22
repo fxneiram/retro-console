@@ -2,12 +2,12 @@
 
 Snapshot rewritten at the end of every run. History is in #1.
 
-- **Last run:** 2026-12-22 19:03 UTC
-- **Progress:** 13 of 37 work issues done (excludes the log and two epics)
-- **Done:** #2, #4, #5, #6, #11, #12, #13, #14, #15, #16, #18, #20, #21
+- **Last run:** 2026-12-22 20:12 UTC
+- **Progress:** 15 of 37 work issues done (excludes the log and two epics)
+- **Done:** #2, #4, #5, #6, #11, #12, #13, #14, #15, #16, #18, #20, #21, #22, #26
 - **In progress:** none
 - **Blocked:** none
-- **Next:** #22 advertising abstraction and policy, then #26 shared game rules. #32 Android configuration, #33 test framework, #37 privacy, #7 visual system, #23 diagnostics are also ready; #3 is ready but needs an Android SDK.
+- **Next:** #33 test framework, then #37 privacy and #32 Android configuration. #7 visual system and #23 diagnostics are also ready; #3 is ready but needs an Android SDK. The five games (#27 to #31) still wait for #17 and #7.
 
 ## Decisions in force
 
@@ -19,6 +19,8 @@ Snapshot rewritten at the end of every run. History is in #1.
 - ADR-0006 (Accepted): `GameList` names one definition file per game; broken entries are excluded one by one
 - ADR-0007 (Accepted): threaded loading by `GameLoader`; cancelling drops the result; games may `preload` only scripts
 - ADR-0008 (Accepted): three JSON files, verified after writing and replaced by rename with one backup ([persistence](../services/persistence.md))
+- ADR-0009 (Accepted): one ad position, after a run ends and before its result; `AdsService` with a replaceable provider and a mock ([advertising](../services/advertising.md)). It replaced the ad after *Play again* or *Library*
+- ADR-0010 (Accepted): 60 fixed ticks per second and integer rules in every game; no engine physics; one seed per run ([common rules](../games/common-rules.md))
 - [Data models](../architecture/data-models.md): typed objects between components, one owner for each piece of state, one `GameError` type
 - [Game lifecycle](../architecture/game-lifecycle.md): `App` reacts only to `FOCUS_OUT`, `FOCUS_IN` and Back; Back in the library moves the app to the background; one recorder per error category; leak check with pass criteria
 - [Project structure](../architecture/project-structure.md): folders by feature with a table of allowed dependencies; one text file for all languages
@@ -28,6 +30,8 @@ Snapshot rewritten at the end of every run. History is in #1.
 
 ## Main risks
 
+- Ad frequency (3 runs first, 2 after, 180 s) is a hypothesis; opening an ad within 1 s and its effect on the foreground are untested on a device (#3).
+- Equal results of the integer rules on Linux and Android are expected but not observed (#33).
 - Ad plugin on Godot 4.7.2 is documented but untested (#3). The test needs an Android SDK and preferably a device. The plugin has no `can_request_ads`, and part of its privacy interface is undocumented.
 - Google ends support for its legacy Android ad SDK in June 2027; this rules out plugins that still use it.
 - File handling on Android was read from source, not observed (#3 or the first device test).

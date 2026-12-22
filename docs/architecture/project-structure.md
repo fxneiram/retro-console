@@ -33,7 +33,8 @@ res://
 │   │                           hud.gd, countdown_view.gd, run_over_view.gd
 │   └── screens/                ready_screen.*, pause_screen.*, result_screen.*
 ├── services/                   app_services.gd, local_store.gd, settings.gd, records.gd,
-│   │                           record_view.gd, diagnostics.gd, game_registry.gd
+│   │                           record_view.gd, diagnostics.gd, game_registry.gd,
+│   │                           seed_source.gd
 │   ├── audio/                  audio_service.gd, buses and players (#19)
 │   └── ads/                    ads_service.gd, ad_policy.gd, ad_provider.gd, ad_units.gd,
 │   │                           mock_ad_provider.gd, ad_mob_provider.gd
@@ -180,7 +181,7 @@ One file, `texts/texts.csv`, UTF-8, with the columns `keys,en,es,pt_BR`. The eng
 ## Adding a game
 
 1. Choose the game ID. It is permanent once released, because records use it.
-2. Create `games/<id>/` with `<id>.tscn`, its script extending `MiniGame`, its assets and `icon.png`.
+2. Create `games/<id>/` with `<id>.tscn`, its script extending `MiniGame`, `<id>_rules.gd` and `<id>_tuning.gd` ([common rules](../games/common-rules.md#rules-and-view)), its assets and `icon.png`.
 3. Create `games/<id>/definition.tres` and fill in every field ([data models](data-models.md#gamedefinition-resource)).
 4. Add its rows to `texts/texts.csv`.
 5. Add one line to `games/game_list.gd`.

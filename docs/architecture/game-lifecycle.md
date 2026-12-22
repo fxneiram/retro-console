@@ -56,7 +56,7 @@ The state table refers to these. Each runs without waiting. If a **latch** happe
 
 | Action | Steps |
 | --- | --- |
-| **prepare** | 1. Remove and free the previous instance, if any. 2. Set `run_started` to false and the HUD to score 0 and empty status. 3. Instantiate the scene. 4. If the root is not a `MiniGame`, free it and **latch** a failure with code `contract`. 5. Connect its signals. 6. Create a `GameContext` with a new seed and call `setup`. 7. Add it to `Playfield`. |
+| **prepare** | 1. Remove and free the previous instance, if any. 2. Set `run_started` to false and the HUD to score 0 and empty status. 3. Instantiate the scene. 4. If the root is not a `MiniGame`, free it and **latch** a failure with code `contract`. 5. Connect its signals. 6. Create a `GameContext` with a new seed from `SeedSource` and call `setup`. 7. Add it to `Playfield`. |
 | **go** | 1. Free the session screen and show `PlayView` alone. 2. If `run_started`, update the context and call `on_resume`; otherwise set `run_started` and call `start`. 3. If no end was reported meanwhile, unpause the tree and enter PLAYING. |
 | **freeze** | 1. Pause the tree. 2. If `run_started` and the state was PLAYING, call `on_pause`. |
 | **discard** | Remove and free the instance. Nothing is reported to `Records`. |
@@ -139,7 +139,7 @@ The caller is always `GameSession`. "The game" is the `MiniGame` instance.
 
 ### Time
 
-A run measures time only by adding the `delta` of its process callbacks. It never reads the system clock, so pausing needs no correction. #26 fixes the time step.
+A run measures time only by counting fixed ticks of `_physics_process`, 60 per second ([common rules](../games/common-rules.md#time)). It never reads the system clock, so pausing needs no correction.
 
 ## Sequence: a run, a pause and *Play again*
 

@@ -67,7 +67,7 @@ Defined in [contracts](contracts.md#values).
 
 | Field | Type | Required | Validation | Mutable |
 | --- | --- | --- | --- | --- |
-| `run_seed` | `int` | Yes | Range defined by #26 | No |
+| `run_seed` | `int` | Yes | 0 to 4,294,967,295 ([source](../games/common-rules.md#source-of-seeds)) | No |
 | `reduced_motion` | `bool` | Yes | none | By `GameSession`, only while frozen |
 
 ### `GameResult` and `ResultDetail` (`RefCounted`)
@@ -76,7 +76,7 @@ Created by the game, validated by `GameSession`, shown by `ResultScreen`, then r
 
 | Type | Field | Type of field | Required | Validation | Default |
 | --- | --- | --- | --- | --- | --- |
-| `GameResult` | `score` | `int` | Yes | 0 to 9,999,999 | none |
+| `GameResult` | `score` | `int` | Yes | 0 to `GameResult.MAX_SCORE`, the constant 9,999,999 | none |
 | `GameResult` | `details` | `Array[ResultDetail]` | No | At most 3, none null | empty |
 | `ResultDetail` | `label_key` | `StringName` | Yes | Text key; text at most 22 characters | none |
 | `ResultDetail` | `value` | `String` | Yes | 1 to 10 characters: digits, spaces and unit symbols such as `%` or `ms`; no words and no decimal separator, which differs between languages | none |
@@ -128,7 +128,7 @@ Errors are values, never exceptions, because GDScript has none. The recorder alw
 
 A holder without logic ([ADR-0004](../adr/ADR-0004-scene-architecture.md#the-service-bundle)). Created and filled once by `App`; every field is required.
 
-`local_store: LocalStore`, `settings: Settings`, `records: Records`, `diagnostics: Diagnostics`, `audio: AudioService`, `ads: AdsService`, `registry: GameRegistry`. #26 adds the source of seeds. `Shell` uses `local_store` only to hear about storage failures.
+`local_store: LocalStore`, `settings: Settings`, `records: Records`, `diagnostics: Diagnostics`, `audio: AudioService`, `ads: AdsService`, `registry: GameRegistry`, `seeds: SeedSource` ([common rules](../games/common-rules.md#source-of-seeds)). `Shell` uses `local_store` only to hear about storage failures.
 
 ## Services that hold stored data
 

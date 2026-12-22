@@ -20,8 +20,9 @@ None. The process-lifetime components below belong to `App`, the main scene.
 | `AudioService` | Node | Music continues across screens; owns bus levels | Current music and bus levels | `Settings` | play music, play effect, stop, suspend, restore | #19 |
 | `AdsService` | Node | Loading and frequency history span many runs | Provider, readiness, frequency history, consent status | `Diagnostics`, ad provider, clock | begin, count a finished run and decide, show, consent and privacy forms, signal when over | [Advertising](../services/advertising.md) |
 | `GameRegistry` | RefCounted | Immutable list used by the library | The ordered valid definitions; fixed after start | none | list games, find by ID, list rejected entries | [Game loading](game-loading.md#registration) |
+| `SeedSource` | RefCounted | One generator gives unrelated seeds to all runs | Its generator | none | next seed | [Common rules](../games/common-rules.md#source-of-seeds) |
 
-The seven dependencies contain no cycle: `LocalStore` and `GameRegistry` depend on nothing, `Settings`, `Records` and `Diagnostics` depend only on `LocalStore`, and the two nodes depend only on those, the ad provider and the clock.
+The eight components form no cycle: `LocalStore`, `GameRegistry` and `SeedSource` depend on nothing, `Settings`, `Records` and `Diagnostics` depend only on `LocalStore`, and the two nodes depend only on those, the ad provider and the clock.
 
 No service holds a reference to `App`, a screen or a game. This also prevents reference cycles, which `RefCounted` objects do not release.
 
@@ -35,6 +36,7 @@ No service holds a reference to `App`, a screen or a game. This also prevents re
 | `Diagnostics` | A fake store and a fake clock | Send data anywhere or influence behaviour |
 | `AudioService` | A fake `Settings`, then bus levels are inspected | Decide when a game event deserves a sound |
 | `AdsService` | The mock provider and a fake clock | Navigate, or know about a particular game |
+| `SeedSource` | 1,000 seeds: all in range, none repeated in sequence | Be used by a game directly |
 | `GameRegistry` | A registry with valid and invalid entries | Load or instantiate a game scene |
 
 ## `App`, the composition root
@@ -53,7 +55,7 @@ Each step finishes before the next one begins. No failure stops the start.
 | 3 | Apply the language (FR-LOC-002) | Use English |
 | 4 | Create `Records` and `Diagnostics` and load them; record the storage failures reported so far and connect `LocalStore.failed` | Start empty, following the [recovery rules](../services/persistence.md#reading) |
 | 5 | Create `GameRegistry` from `GameList`; record its rejected entries in `Diagnostics` | Skip invalid entries (FR-LIB-005); if none remain, show the empty library (FR-ERR-003) |
-| 6 | Create `AudioService` and apply levels | Continue without sound |
+| 6 | Create `SeedSource`; create `AudioService` and apply levels | Continue without sound |
 | 7 | [Choose the ad provider](../services/advertising.md#which-provider-and-which-identifier) and create `AdsService` with it, without contacting it | Continue without ads |
 | 8 | Create `Shell` with the `AppServices` holder ([ADR-0004](../adr/ADR-0004-scene-architecture.md#the-service-bundle)); it shows the library | Not recoverable: this is a packaging fault that the start-up test must catch |
 | 9 | After the library's first frame, call `AdsService.begin()`: consent, then ad initialization | Continue without ads (FR-ADS-003, FR-ADS-005) |
