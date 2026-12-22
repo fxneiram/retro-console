@@ -4,9 +4,7 @@ Only decisions that need the product owner. Technical questions belong in issues
 
 ## Open
 
-| ID | Question | Provisional value in use | Effect of a different answer |
-| --- | --- | --- | --- |
-| Q-008 | Is it acceptable that the MVP does not support screen readers (TalkBack)? Godot 4.7.2 has no screen reader support on Android. | Yes. The MVP ships with contrast, touch size, reduced effects and non-colour cues, and #38 mentions the limitation where the store listing asks. | Supporting it would need a custom Android plugin or a later engine version that supports it, so scope, ADR-0001 and the schedule would change. |
+None.
 
 ## Answered by the owner
 
@@ -19,3 +17,4 @@ Only decisions that need the product owner. Technical questions belong in issues
 | Q-005 | No Google Play Console or AdMob account yet | 2026-12-22 | A personal account created now must run a closed test with at least 12 testers, opted in for 14 continuous days, before applying for production ([Google](https://support.google.com/googleplay/android-developer/answer/14151465)). Include it in the release plan, #35. Development uses only Google test ad units. |
 | Q-006 | One device: Samsung Galaxy S21 FE | 2026-12-22 | Use it for device tests and record its Android version and chipset first. One device cannot validate low-end performance, so those targets remain hypotheses. |
 | Q-007 | Yes, Brazil is included, with Portuguese | 2026-12-22 | See Q-002 and Q-004. |
+| Q-008 | The MVP ships without screen reader (TalkBack) support | 2026-12-22 | Godot 4.7.2 has no screen reader support on Android. The other accessibility requirements (NFR-ACC) stay in force. #38 mentions the limitation where the store listing asks. |

@@ -164,7 +164,7 @@ Values use a release build, except NFR-PERF-004, because Godot reports static me
 | NFR-ACC-007 | High | Controls are simple. | Every action uses one finger, with no multi-touch, tilt or long press. | Review | #17 |
 | NFR-ACC-008 | High | Text is large enough. | Body text is at least 14 sp-equivalent, computed from screen density (H). | Scene | #7 |
 
-**Known limitation.** Screen readers are not supported in the MVP; see *Verified platform facts* and Q-008.
+**Known limitation.** Screen readers are not supported in the MVP; accepted by the owner (Q-008). See *Verified platform facts*.
 
 ### COMPAT, SEC and MAINT
 

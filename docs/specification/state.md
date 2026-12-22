@@ -19,11 +19,11 @@ Snapshot rewritten at the end of every run. History is in #1.
 ## Main risks
 
 - Ad plugin on Godot 4.7.2 is documented but untested (#3). The test needs an Android SDK and preferably a device.
-- Godot 4.7.2 has no screen reader support on Android (Q-008).
+- Godot 4.7.2 has no screen reader support on Android; accepted by the owner for the MVP (Q-008).
 - Android 16 stops sending the legacy back event to apps targeting API 36; #16 and #32 must verify how Godot 4.7.2 handles Back.
 - The only test device is a Galaxy S21 FE, so low-end performance stays unvalidated.
 - A new personal Google Play account adds at least 14 days of closed testing with 12 testers before production.
 
 ## Owner input
 
-Q-001 to Q-007 were answered on 2026-12-22. Q-008 (no screen reader support in the MVP) is open with a provisional yes.
+Q-001 to Q-008 were answered on 2026-12-22. No owner question is open.
