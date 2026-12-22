@@ -2,13 +2,12 @@
 
 Snapshot rewritten at the end of every run. History is in #1.
 
-- **Last run:** 2026-12-22 22:05 UTC
-- **Progress:** 19 of 37 work issues done (excludes the log and two epics)
-- **Done:** #2, #4, #5, #6, #7, #11, #12, #13, #14, #15, #16, #18, #20, #21, #22, #23, #26, #33, #37
+- **Last run:** 2026-12-22 23:15 UTC
+- **Progress:** 21 of 37 work issues done (excludes the log and two epics)
+- **Done:** #2, #4, #5, #6, #7, #9, #11, #12, #13, #14, #15, #16, #18, #20, #21, #22, #23, #26, #32, #33, #37
 - **In progress:** none
 - **Blocked:** none
-- **Changed by the owner after that run:** Spanish only, first release without Brazil and the United States
-- **Next:** #32 Android configuration and #8 CRT effects (both high, both need official sources). #9, #34 and #38 are also ready; #9 opens the way to #17, #19 and, through #17, the five games. #3 is ready but needs an Android SDK.
+- **Next:** #8 CRT effects (high; needs official sources). Then #17 input (high, ready since #9), whose last criterion depends on the effects chosen in #8. #19, #34 and #38 are also ready. After #17, the five games are ready. #3 is ready but needs an Android SDK; the network of the scheduled runs does not reach Google's SDK download.
 
 ## Decisions in force
 
@@ -23,6 +22,8 @@ Snapshot rewritten at the end of every run. History is in #1.
 - ADR-0009 (Accepted): one ad position, after a run ends and before its result; `AdsService` with a replaceable provider and a mock ([advertising](../services/advertising.md)). It replaced the ad after *Play again* or *Library*
 - ADR-0010 (Accepted): 60 fixed ticks per second and integer rules in every game; no engine physics; one seed per run ([common rules](../games/common-rules.md))
 - ADR-0011 (Accepted, first-run checks pending): GUT 9.7.1 with hand-written fakes; the test runner is `ALWAYS`; a separate test app for the phone ([testing strategy](../testing/strategy.md))
+- ADR-0012 (Accepted, first export pending): presets `dev`, `device_tests`, `release_check`, `store`; generated Gradle project; the permissions of the artifact must equal a list ([configuration](../android/configuration.md), [permissions](../android/permissions.md)). No audio focus in the MVP
+- [Interactions](../design/interactions.md): tap on release, swipe 48 u, scroll 24 u; motion only on arrival, 120 ms, never blocking input; nine console sound cues; limits for flashes in games
 - [Diagnostics](../services/diagnostics.md): local counters only, one write at the end of a run, no analytics SDK and no screen; local data cannot measure retention
 - [Privacy](../product/privacy-and-compliance.md): no age question; **provisional**: non-personalized ads for everyone (`TEEN`), no age signal SDK, first release without Brazil and the United States (owner); there is no budget for a lawyer
 - [Visual system](../design/visual-system.md): colour tokens, one font (Share Tech Mono), square flat shapes, and an effect budget that #8 must respect
@@ -45,10 +46,12 @@ Snapshot rewritten at the end of every run. History is in #1.
 - File handling on Android was read from source, not observed (#3 or the first device test).
 - Godot 4.7.2 has no screen reader support on Android; accepted by the owner for the MVP (Q-008).
 - Back on Android 16: Godot 4.7.2 uses the AndroidX callback, which stays supported when targeting API 36. Only the device check in #3 is pending, together with `moveTaskToBack` called from the engine.
-- Changing Android's font size while the app lives may recreate the activity; the effect is unknown (#32).
+- Changing Android's font size while the app lives may recreate the activity; accepted results are defined and DV-20 checks them.
+- The real permissions of the built app are unknown until #3; background work permissions from an SDK are the likely surprise.
+- Google Play refuses updates without 16 KB page support from 1 February 2027; engine and plugin libraries must be checked (#35).
 - A scene with a missing asset loads without an error in an exported package, so only an automated test can catch it.
 - Threaded loading was tried on Linux only; Android behaviour and times are unmeasured (DV-02, DV-03).
-- The export preset must include all resources, because scenes are named by path (#32).
+- The export preset must include all resources, because scenes are named by path (set in the [presets](../android/configuration.md#common-values)).
 - GUT was chosen from its documentation and not run on 4.7.2; checks FW-01 to FW-08 come first in development.
 - Android 7 (API 24) cannot be tested on the available phone (#35).
 - One new game instance per run costs an instantiation at *Play again*; target 50 ms or less, unmeasured (DV-03).

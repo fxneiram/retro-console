@@ -4,7 +4,7 @@
 - **Depends on:** [requirements](../product/requirements.md), [user flows](../product/user-flows.md)
 - **Used by:** #7 (visual system), #8 (CRT), #9 (interactions), #12 (scenes), #26 to #31 (games)
 
-This document fixes what each screen contains, where it goes and how it adapts. Colours, fonts and decoration are in the [visual system](visual-system.md); motion and sound to #9; scene trees to #12. **(H)** marks a project hypothesis. Sizes are in **units** (u), the coordinates of the reference resolution.
+This document fixes what each screen contains, where it goes and how it adapts. Colours, fonts and decoration are in the [visual system](visual-system.md); motion and sound cues in [interactions](interactions.md); scene trees to #12. **(H)** marks a project hypothesis. Sizes are in **units** (u), the coordinates of the reference resolution.
 
 ## Layout system
 

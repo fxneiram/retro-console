@@ -4,7 +4,7 @@
 - **Decision:** [ADR-0004](../adr/ADR-0004-scene-architecture.md)
 - **Depends on:** [user flows](../product/user-flows.md), [screens](../design/screens.md), [component responsibilities](component-responsibilities.md)
 
-This document defines which scenes exist, what they contain, who owns them and how the app moves between them. What happens inside an open game is in [game lifecycle](game-lifecycle.md). File locations are in [project structure](project-structure.md), colours in the [visual system](../design/visual-system.md), animation to #9. Signatures are contract illustrations, not product code.
+This document defines which scenes exist, what they contain, who owns them and how the app moves between them. What happens inside an open game is in [game lifecycle](game-lifecycle.md). File locations are in [project structure](project-structure.md), colours in the [visual system](../design/visual-system.md), motion and sound cues in [interactions](../design/interactions.md). Signatures are contract illustrations, not product code.
 
 ## Runtime tree
 
@@ -85,13 +85,14 @@ Freeing an owner frees everything below it. Nodes that belong to a scene file, s
 ```text
 @abstract class_name Screen extends Control
 var accepts_input: bool = false        # set only by Screen
+var animated: bool = false             # set by the owner before add_child: not Settings.reduced_motion()
 @abstract func handle_back() -> void   # called by the owner, only if accepts_input
 ```
 
 1. **Order of creation:** instantiate, connect signals, `setup(...)`, `add_child`.
-2. `accepts_input` becomes true when the entrance ends: the next frame by default, 0.5 s for `ResultScreen`, or later if #9 defines an entrance animation. While it is false, pointer input is disabled for the whole screen (`mouse_behavior_recursive`) and the owner drops Back.
+2. `accepts_input` becomes true in the next frame, or after 0.5 s for `ResultScreen`. The [entrance motion](../design/interactions.md#transitions) does not delay it. While it is false, pointer input is disabled for the whole screen (`mouse_behavior_recursive`) and the owner drops Back.
 3. A screen emits at most one navigation signal in its life, except those that open a cover or a dialog. After emitting, it sets `accepts_input` to false. The owner restores it with `restore_input()` when the screen is uncovered or an action is cancelled.
-4. Leaving is immediate. #9 may animate an entrance but may not delay the removal of the old screen.
+4. Leaving is immediate. Motion belongs to the arriving screen and never delays the removal of the old one.
 5. A missing `setup` is detected by an assertion in `_ready` (ADR-0003).
 
 ## Scene specifications
@@ -164,7 +165,7 @@ It translates notifications into `Shell.handle_back()`, `Shell.foreground_lost()
 
 Its states and rules are in [game lifecycle](game-lifecycle.md). It is not a `Screen`, because it decides about Back by itself in every state.
 
-`CountdownView` (part of the scene, `countdown_view.gd`): `begin()`, `cancel()`, emits `elapsed()`. `RunOverView` (`run_over_view.gd`) has the same three members; it lasts 1 s (H).
+`CountdownView` (part of the scene, `countdown_view.gd`): `begin(animated: bool)`, `cancel()`, emits `elapsed()`. `RunOverView` (`run_over_view.gd`) has the same three members; it lasts 1 s (H).
 
 ### Session screens
 

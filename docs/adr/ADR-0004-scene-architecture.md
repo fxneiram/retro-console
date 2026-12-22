@@ -52,7 +52,7 @@ Option D. The full tree and transitions are in [scene architecture](../architect
 5. Only the topmost full screen is visible. What lies below is hidden, not freed, and keeps its state.
 6. Screens are created when needed and are not cached.
 7. Back reaches one place. Only `App` reacts to the notification and calls `Shell.handle_back()`, which passes it to the topmost modal, cover or base.
-8. A new screen accepts input from the next frame at the earliest. The same mechanism provides the 0.5 s guard of *Result* and any entrance animation of #9. There is no global transition lock.
+8. A new screen accepts input from the next frame at the earliest. The same mechanism provides the 0.5 s guard of *Result*. The [entrance motion](../design/interactions.md#transitions) is decoration and does not block input. There is no global transition lock.
 
 ### The service bundle
 
