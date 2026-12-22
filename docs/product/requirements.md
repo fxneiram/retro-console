@@ -10,6 +10,7 @@
 - **(H)** marks a project hypothesis: a number chosen by us and not validated. It may change after measurement without a scope change.
 - **Verify:** *Unit*, *Scene* (automated with the scene tree), *Device* (manual or profiled on a device), *Review* (inspection of a document or build).
 - **Detail** names the issue that specifies how. That document may refine a requirement but not contradict it.
+- **Revised on 2026-12-22 by [ADR-0009](../adr/ADR-0009-ad-placement-and-abstraction.md):** FR-ADS-002, FR-ADS-003 and FR-GAME-007. The only ad position moved from after the result buttons to before the result, to follow the store and AdMob rules.
 - *Reference device* means the Samsung Galaxy S21 FE (Q-006). *Active play* means that a game is accepting play input or advancing its simulation; the ready, paused and result states are not active play.
 
 ## Functional requirements
@@ -44,7 +45,7 @@
 | FR-GAME-004 | Critical | The pause screen offers resume, restart, settings and exit to library. | Each action works. Restart and exit discard the current score with no second dialog, and the screen says so. | Scene | #6 |
 | FR-GAME-005 | High | Resuming gives the player time to react. | A visible countdown of 2 s (H) runs before input and simulation restart, in every game. Pausing during it returns to the pause screen. | Scene | #13 |
 | FR-GAME-006 | Critical | A game that ends shows a result. | The result shows the score, the record, whether it is new, and the actions *play again* and *library*. | Scene | #6 |
-| FR-GAME-007 | High | *Play again* starts a new run directly. | A new run starts with one tap, without the ready state. If policy allows an ad, it comes first and the countdown of FR-GAME-005 follows it. | Scene | #13 |
+| FR-GAME-007 | High | *Play again* starts a new run directly. | A new run starts with one tap, without the ready state, a countdown or an ad. | Scene | #13 |
 | FR-GAME-008 | Critical | All games use one shared contract. | The same contract test suite passes for all five without per-game exceptions. | Scene | #13 |
 | FR-GAME-009 | High | A run can be reproduced for testing. | The same seed and the same timed inputs give the same score, within the limits stated in #26. | Unit | #26 |
 | FR-GAME-010 | Critical | A game failure does not end the app. | When a load failure or a reported game error occurs, the user returns to the library with a message, and the other games still work. | Scene | #16 |
@@ -64,7 +65,7 @@
 | ID | Priority | Requirement | Acceptance criterion | Verify | Detail |
 | --- | --- | --- | --- | --- | --- |
 | FR-SET-001 | High | Settings are reachable from the library and from the pause screen. | Closing settings returns to the screen that opened them, and a paused game stays paused. | Scene | #6 |
-| FR-SET-002 | High | Settings contain music level, effects level, screen effects, language, erase records, privacy options and credits. | Each item exists. *Privacy options* appears only when the consent provider requires an entry point. | Scene | #6, #37 |
+| FR-SET-002 | High | Settings contain music level, effects level, screen effects, language, erase records, privacy options and credits. | Each item exists. *Privacy options* is absent only when the consent provider says that no entry point is needed. | Scene | #6, #37 |
 | FR-SET-003 | High | A change applies at once and persists. | There is no save button; the value is still in force after a restart. | Scene | #20 |
 | FR-SET-004 | High | Invalid stored settings fall back per field. | A bad value takes its default without affecting the other fields. | Unit | #20 |
 
@@ -82,8 +83,8 @@
 | ID | Priority | Requirement | Acceptance criterion | Verify | Detail |
 | --- | --- | --- | --- | --- | --- |
 | FR-ADS-001 | Critical | No ad appears during active play, the ready state, pause or the resume countdown. | The policy denies every request made in those states. | Unit | #22 |
-| FR-ADS-002 | Critical | An ad can appear only at a transition after a run has finished: result to new run, or result to library. | All other transitions are denied, including app start, app exit, return to foreground, opening settings and leaving a paused game. | Unit | #22 |
-| FR-ADS-003 | Critical | Navigation never depends on an ad. | If no ad is ready, the transition continues in the same frame. If showing fails, it continues within 1 s (H). | Unit, Scene | #22 |
+| FR-ADS-002 | Critical | An ad can appear only after a run has finished and before its result is shown. | Every other moment is denied, including *play again*, return to the library, app start, app exit, return to foreground, opening settings and leaving a paused game. | Unit | #22 |
+| FR-ADS-003 | Critical | Navigation never depends on an ad. | If no ad is ready, the result appears in the same frame. If showing fails, it appears within 1 s (H) of the attempt. | Unit, Scene | #22 |
 | FR-ADS-004 | Critical | Ad frequency is limited and deterministic. | The same history and clock always give the same decision. Values are set in #22. Two interstitials are never consecutive without a finished run between them. | Unit | #22 |
 | FR-ADS-005 | Critical | No ad is requested before the consent process allows it. | With consent unresolved or refused in a way that forbids requests, zero ad requests are made and the app works in full. | Unit, Device | #22, #37 |
 | FR-ADS-006 | Critical | Games know nothing about ads. | No game references an ad component or receives one. | Review | #13 |
@@ -198,6 +199,7 @@ Use these terms in all texts and documents. Game titles are proper names and are
 | Resume | Resume | Continuar | Continuar |
 | Restart | Restart | Reiniciar | Reiniciar |
 | New run after a result | Play again | Jugar otra vez | Jogar de novo |
+| End of a run | Game over | Fin de la partida | Fim de jogo |
 | Points in a run | Score | Puntos | Pontos |
 | Best score | Best | Récord | Recorde |
 | New best score | New best! | ¡Nuevo récord! | Novo recorde! |

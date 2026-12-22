@@ -105,11 +105,12 @@ All games play inside one logical rectangle of **672 × 960 u**, whatever the de
 | SC-04 | Ready | Full | Ready | UF-03 |
 | SC-05 | Play | Full | Playing | UF-03 to UF-06 |
 | SC-06 | Pause | Modal over SC-05, opaque | Paused | UF-04 |
-| SC-07 | Countdown | Overlay on SC-05 | Countdown | UF-04, UF-06 |
+| SC-07 | Countdown | Overlay on SC-05 | Countdown | UF-04 |
 | SC-08 | Result | Full | Result | UF-05, UF-06, UF-07 |
+| SC-12 | Run over | Overlay on SC-05 | Run over | UF-05 |
 | SC-09 | Settings | Full, over SC-02 or SC-06 | Settings | UF-08 |
 | SC-10 | Credits | Full, over SC-09 | Credits | UF-08 |
-| SC-11 | Dialog | Modal over any screen except SC-05 and SC-07 | Erase confirmation, Error message, Notice | UF-03, UF-04, UF-05, UF-08, UF-09 |
+| SC-11 | Dialog | Modal over any screen except SC-05, SC-07 and SC-12 | Erase confirmation, Error message, Notice | UF-03, UF-04, UF-05, UF-08, UF-09 |
 
 The ad, the consent form and the browser are external surfaces and have no screen here.
 
@@ -124,14 +125,15 @@ flowchart TD
     SC07 --> SC05
     SC05 --> SC08[SC-08 Result]
     SC08 --> SC05
-    SC08 -->|after an ad| SC07
+    SC05 -->|before an ad| SC12[SC-12 Run over]
+    SC12 --> SC08
     SC08 --> SC02
     SC02 --> SC09[SC-09 Settings]
     SC06 --> SC09
     SC09 --> SC10[SC-10 Credits]
 ```
 
-The full list of transitions, with Back and failures, is in the [user flows](../product/user-flows.md).
+SC-12 is followed by the ad, which is not a screen of the app. The full list of transitions, with Back and failures, is in the [user flows](../product/user-flows.md).
 
 ## Screen specifications
 
@@ -201,8 +203,8 @@ Five entries need 904 u, and the middle region has at least 1008 u, so the MVP l
 
 The record is not shown during play, to keep the HUD simple. The game receives no touch that begins on the pause button.
 
-- **States:** *active*; *frozen* under SC-06 or SC-07.
-- **Entry:** SC-04, SC-07, or SC-08 through *Play again*. **Exit:** SC-06, SC-08, or SC-11 when the game fails.
+- **States:** *active*; *frozen* under SC-06 or SC-07; *empty* under SC-12.
+- **Entry:** SC-04, SC-07, or SC-08 through *Play again*. **Exit:** SC-06, SC-08, SC-12, or SC-11 when the game fails.
 
 ### SC-06 Pause
 
@@ -217,7 +219,7 @@ The record is not shown during play, to keep the HUD simple. The game receives n
 - **Purpose:** give time to react.
 - **Elements:** a number, 2 then 1, at least 160 u high, centred over the visible, frozen playfield. The HUD stays visible and its pause button works. Touches on the playfield do nothing.
 - **States:** *2* and *1*, 1 s each (H).
-- **Entry:** SC-06 by *Resume*, or after an ad that preceded a new run. **Exit:** SC-05 at zero; SC-06 by pause, Back or loss of the foreground.
+- **Entry:** SC-06 by *Resume* or Back. **Exit:** SC-05 at zero; SC-06 by pause, Back or loss of the foreground.
 
 ### SC-08 Result
 
@@ -237,7 +239,7 @@ The record is not shown during play, to keep the HUD simple. The game receives n
 Details hold secondary measurements such as accuracy. They are not stored. The game supplies them in its [result](../architecture/contracts.md#values).
 
 - **States:** *guard*, the first 0.5 s (H), when buttons look disabled and ignore touches; *normal*; *new record*.
-- **Entry:** SC-05 when the run ends. **Exit:** SC-05 or SC-07 by *Play again*, SC-02 by *Library* or Back. An ad may come between them.
+- **Entry:** SC-05 when the run ends, or SC-12 and the ad. **Exit:** SC-05 by *Play again*, SC-02 by *Library* or Back. No ad follows either.
 
 ### SC-09 Settings
 
@@ -250,7 +252,7 @@ Details hold secondary measurements such as accuracy. They are not stored. The g
 | 2 | Sound effects | Selector | 0 to 10 |
 | 3 | Screen effects | Selector | Full, Reduced, Off |
 | 4 | Language | Selector | Automatic, Español, English, Português (Brasil) |
-| 5 | Privacy options | Button | Opens the provider's form. Present only when the provider requires it |
+| 5 | Privacy options | Button | Opens the provider's form. Absent only when the provider says that it is not needed |
 | 6 | Privacy policy | Button | Opens the browser |
 | 7 | Credits | Button | Opens SC-10 |
 | 8 | Erase records | Button | Opens SC-11 |
@@ -286,6 +288,13 @@ Default values are in [data models](../architecture/data-models.md#settings).
 | Notice, no privacy form (ES-09) | TX-10 | *Close* | SC-09 |
 
 - **Entry and exit:** as the table shows. Only one dialog is visible at a time; a storage notice waits until the others are closed.
+
+### SC-12 Run over
+
+- **Purpose:** separate the last touches of a run from an ad.
+- **Elements:** the text "Game over" at 48 u, centred over the empty playfield. The HUD stays visible with the final score; its pause button does nothing. No countdown, no button and no mention of an ad.
+- **States:** one, 1 s (H).
+- **Entry:** SC-05 when the run ends and an ad is allowed. **Exit:** the ad and then SC-08, or SC-08 directly.
 
 ## Texts
 

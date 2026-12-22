@@ -12,14 +12,15 @@ This document defines how `GameSession` controls one open game. A **run** is one
 | --- | --- | --- | --- | --- |
 | READY | Ready | Prepared, not started | Yes | `ReadyScreen` |
 | PLAYING | Playing | Running | **No** | `PlayView` |
-| COUNTDOWN | Countdown | Frozen, or prepared | Yes | `PlayView` with `CountdownView` |
-| PAUSED | Paused | Frozen, or prepared | Yes | `PauseScreen` |
+| COUNTDOWN | Countdown | Frozen | Yes | `PlayView` with `CountdownView` |
+| PAUSED | Paused | Frozen | Yes | `PauseScreen` |
 | ENDING | None; lasts less than one frame | Reported its end | Yes | Unchanged |
+| RUN_OVER | Run over | None | Yes | `PlayView` with `RunOverView` |
+| AD | Ad | None | Yes | As RUN_OVER, under the ad |
 | RESULT | Result | None | Yes | `ResultScreen` |
-| AD | Ad | None | Yes | `ResultScreen`, under the ad |
 | CLOSED | Library | None | No | Being freed |
 
-"Prepared" in COUNTDOWN or PAUSED occurs only when a new run follows an ad: the countdown comes before `start`. The session remembers this in `run_started: bool`. All its fields are listed in [data models](data-models.md#fields-of-gamesession).
+The session remembers in `run_started: bool` whether the instance is only prepared or already started. All its fields are listed in [data models](data-models.md#fields-of-gamesession).
 
 ```mermaid
 stateDiagram-v2
@@ -36,14 +37,14 @@ stateDiagram-v2
     READY --> ENDING: failed
     PAUSED --> ENDING: failed
     COUNTDOWN --> ENDING: failed
-    ENDING --> RESULT: valid result
+    ENDING --> RESULT: valid result, no ad
+    ENDING --> RUN_OVER: valid result, ad allowed
+    RUN_OVER --> AD: 1 s, ad requested
+    RUN_OVER --> RESULT: no ad, or foreground lost
+    AD --> RESULT: over
     ENDING --> CLOSED: failure
-    RESULT --> PLAYING: play again, no ad
-    RESULT --> AD: ad opens
-    RESULT --> CLOSED: library, no ad
-    AD --> COUNTDOWN: closed, play again
-    AD --> PLAYING: failed to open, play again
-    AD --> CLOSED: closed or failed, library
+    RESULT --> PLAYING: play again
+    RESULT --> CLOSED: library
     CLOSED --> [*]
 ```
 
@@ -60,9 +61,8 @@ The state table refers to these. Each runs without waiting. If a **latch** happe
 | **freeze** | 1. Pause the tree. 2. If `run_started` and the state was PLAYING, call `on_pause`. |
 | **discard** | Remove and free the instance. Nothing is reported to `Records`. |
 | **latch** | 1. Enter ENDING. 2. Pause the tree. 3. Keep the result or error. 4. Schedule **conclude** with a deferred call. |
-| **conclude** | 1. Free the instance. 2. With a valid result: submit its score to `Records`, record the run in `Diagnostics`, show `ResultScreen`, enter RESULT. 3. Otherwise: enter CLOSED and emit `failed(error, before_first_run)`. |
-| **leave(target)** | 1. If `AdsService` agrees to show an ad now, store the target, enter AD. 2. Otherwise do **arrive(target)** in the same frame. |
-| **arrive(target)** | *Library*: enter CLOSED, emit `closed`. *Play again*: **prepare**, then **go**; after an ad that was shown, **prepare**, then COUNTDOWN instead of **go**. |
+| **conclude** | 1. Free the instance. 2. With a valid result: submit its score to `Records` and keep the answer, record the run in `Diagnostics`, call `AdsService.run_finished()`. If it returns true and the app has the foreground, show `RunOverView`, enter RUN_OVER; otherwise **show result** in the same frame. 3. Otherwise: enter CLOSED and emit `failed(error, before_first_run)`. |
+| **show result** | Cancel `RunOverView`; create `ResultScreen` from the result and the `RecordView`; release both; enter RESULT. |
 
 - `before_first_run` is true until **go** runs for the first time in the session. It selects between ES-04 and ES-05.
 - Entering CLOSED sets `SceneTree.paused` to false, so that nothing outside a session depends on it.
@@ -74,50 +74,49 @@ The state table refers to these. Each runs without waiting. If a **latch** happe
 
 **ignore** = nothing happens; it can occur in normal use. **illegal** = the source should not be able to produce it: it is ignored, recorded as a contract error in `Diagnostics`, and stops a debug build with an assertion. **n/a** = the source does not exist in this state.
 
-| Event | READY | PLAYING | COUNTDOWN | PAUSED | ENDING | RESULT | AD | CLOSED |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Play pressed | **go** → PLAYING | n/a | n/a | n/a | ignore | n/a | n/a | ignore |
-| Pause button | n/a | **freeze** → PAUSED | cancel → PAUSED | n/a | ignore | n/a | n/a | ignore |
-| Back | as Library pressed | **freeze** → PAUSED | cancel → PAUSED | as Resume pressed | ignore | as Library pressed | ignore | ignore |
-| Resume pressed | n/a | n/a | n/a | → COUNTDOWN | ignore | n/a | n/a | ignore |
-| Restart pressed | n/a | n/a | n/a | **prepare**, **go** → PLAYING | ignore | n/a | n/a | ignore |
-| Library pressed | **discard** → CLOSED | n/a | n/a | **discard** → CLOSED | ignore | **leave**(Library) | n/a | ignore |
-| Play again pressed | n/a | n/a | n/a | n/a | n/a | **leave**(Play again) | n/a | ignore |
-| Settings pressed | n/a | n/a | n/a | emit `settings_requested`; stay | ignore | n/a | n/a | ignore |
-| Countdown elapsed | n/a | illegal | **go** → PLAYING | illegal | ignore | illegal | illegal | ignore |
-| Foreground lost | flag only | **freeze** → PAUSED | cancel → PAUSED | flag only | flag only | flag only | flag; stop the return timer | ignore |
-| Foreground gained | flag only | flag only | flag only | flag only | flag only | flag only | see *Leaving an ad* | ignore |
-| Game `finished`, valid | illegal | **latch** | illegal | illegal | illegal | n/a | n/a | n/a |
-| Game `finished`, invalid | illegal | **latch** as failure | illegal | illegal | illegal | n/a | n/a | n/a |
-| Game `failed` | **latch** | **latch** | cancel, **latch** | **latch** | illegal | n/a | n/a | n/a |
-| Game `score_changed` | illegal | update HUD | illegal | illegal | ignore | n/a | n/a | n/a |
-| Game `status_changed` | update HUD | update HUD | illegal | illegal | ignore | n/a | n/a | n/a |
-| Game `sound_requested` | illegal | forward to `AudioService` | illegal | illegal | ignore | n/a | n/a | n/a |
-| Ad closed or failed | ignore | ignore | ignore | ignore | ignore | ignore | see *Leaving an ad* | ignore |
+| Event | READY | PLAYING | COUNTDOWN | PAUSED | ENDING | RUN_OVER | AD | RESULT | CLOSED |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Play pressed | **go** → PLAYING | n/a | n/a | n/a | ignore | n/a | n/a | n/a | ignore |
+| Pause button | n/a | **freeze** → PAUSED | cancel → PAUSED | n/a | ignore | ignore | ignore | n/a | ignore |
+| Back | as Library pressed | **freeze** → PAUSED | cancel → PAUSED | as Resume pressed | ignore | ignore | ignore | as Library pressed | ignore |
+| Resume pressed | n/a | n/a | n/a | → COUNTDOWN | ignore | n/a | n/a | n/a | ignore |
+| Restart pressed | n/a | n/a | n/a | **prepare**, **go** → PLAYING | ignore | n/a | n/a | n/a | ignore |
+| Library pressed | **discard** → CLOSED | n/a | n/a | **discard** → CLOSED | ignore | n/a | n/a | → CLOSED | ignore |
+| Play again pressed | n/a | n/a | n/a | n/a | n/a | n/a | n/a | **prepare**, **go** → PLAYING | ignore |
+| Settings pressed | n/a | n/a | n/a | emit `settings_requested`; stay | ignore | n/a | n/a | n/a | ignore |
+| Countdown elapsed | n/a | illegal | **go** → PLAYING | illegal | ignore | illegal | illegal | illegal | ignore |
+| Foreground lost | flag only | **freeze** → PAUSED | cancel → PAUSED | flag only | flag only | flag; **show result** | flag; stop the return timer | flag only | ignore |
+| Foreground gained | flag only | flag only | flag only | flag only | flag only | flag only | flag; start the return timer | flag only | ignore |
+| Game `finished`, valid | illegal | **latch** | illegal | illegal | illegal | n/a | n/a | n/a | n/a |
+| Game `finished`, invalid | illegal | **latch** as failure | illegal | illegal | illegal | n/a | n/a | n/a | n/a |
+| Game `failed` | **latch** | **latch** | cancel, **latch** | **latch** | illegal | n/a | n/a | n/a | n/a |
+| Game `score_changed` | illegal | update HUD | illegal | illegal | ignore | n/a | n/a | n/a | n/a |
+| Game `status_changed` | update HUD | update HUD | illegal | illegal | ignore | n/a | n/a | n/a | n/a |
+| Game `sound_requested` | illegal | forward to `AudioService` | illegal | illegal | ignore | n/a | n/a | n/a | n/a |
+| `AdsService.ad_finished` | ignore | ignore | ignore | ignore | ignore | ignore | **show result** | ignore | ignore |
+| Run-over card elapsed | n/a | illegal | illegal | illegal | illegal | `show_ad()`: true → AD; false → **show result** | illegal | illegal | ignore |
+| Return timer elapsed | n/a | n/a | n/a | n/a | n/a | n/a | **show result** | n/a | n/a |
 
 Notes:
 
 1. *Flag only* means that the session stores whether the app has the foreground. The flag starts as true.
-2. Entering PLAYING or COUNTDOWN without the foreground leads to PAUSED instead. Only an ad can cause this, and *Leaving an ad* prevents it, so this is a safety rule.
+2. Entering PLAYING or COUNTDOWN without the foreground leads to PAUSED instead. No current path causes this; it is a safety rule.
 3. Signals emitted inside `start` or `on_resume` count as PLAYING. During **prepare**, in whatever state it runs, `status_changed` updates the HUD, `failed` causes a **latch**, and any other signal is illegal. No signal except `failed` may be emitted inside `on_pause`.
 4. Screen signals carry no state check of their own. `Screen.accepts_input` already limits them (scene architecture), and it provides the 0.5 s guard of *Result*.
 5. In **ENDING** a pause, Back or loss of the foreground has no effect: a finished run cannot be paused.
-6. Late ad events are ignored outside AD. An ad that opens late takes the foreground, and that pauses the run.
+6. `ad_finished` is ignored outside AD. An ad that opens late covers RESULT, or takes the foreground from a new run, and that pauses it.
 7. With *Settings* open the session is in PAUSED, or not present at all. On `settings_closed()` it restores the input of `PauseScreen`.
 
-### Leaving an ad
+### An ad before the result
 
-The session leaves AD when the ad is over **and** the app has the foreground.
+The rules about when an ad is allowed are in [advertising](../services/advertising.md). The session knows only this:
 
-| Situation | Result |
-| --- | --- |
-| Reported closed, foreground present | **arrive** as after a shown ad |
-| Reported closed, foreground absent | Stay; **arrive** as soon as the foreground is gained |
-| Failed to open, foreground present | **arrive** as if no ad had been chosen, so *Play again* has no countdown |
-| Failed to open, foreground absent | As reported closed, foreground absent |
-| Foreground gained, nothing reported yet | Start a 1 s (H) timer; when it ends, **arrive** as after a shown ad |
-
-`AdsService` reports *failed to open* by itself if the ad has not opened within 1 s (H) (FR-ADS-003, #22). The session therefore cannot stay in AD while the app is in the foreground.
+1. The record is saved before anything else happens, so nothing is lost if Android ends the process here.
+2. In AD, every way out leads to RESULT: the ad closed, did not open, or gave no sign.
+3. `AdsService` emits `ad_finished` by itself if the ad has not opened within 1 s (H) (FR-ADS-003).
+4. If the foreground returns and `ad_finished` has not arrived, the **return timer** of 1 s (H) starts; losing the foreground stops it. When it ends, the result appears. The session therefore cannot stay in AD while the app is in the foreground.
+5. `ad_finished` may arrive without the foreground. The result is created at once and is there when the player returns.
+6. Losing the foreground in RUN_OVER cancels the ad, because returning to the app never shows one (FR-ADS-002).
 
 ### When a notice is allowed
 
@@ -226,7 +225,7 @@ The user-visible outcome of every state is in [user flows](../product/user-flows
 | Starting | Nobody; `Shell` does not exist or its library does not accept input | Dropped |
 | Library, also empty | `LibraryScreen` | `leave_requested` (N18) |
 | Loading | `LoadingPanel` | `cancelled` (N5) |
-| Ready, Playing, Countdown, Paused, Result, Ad, ending a run | `GameSession` | *Back* row of the [state table](#state-and-event-table) |
+| Ready, Playing, Countdown, Paused, Run over, Ad, Result, ending a run | `GameSession` | *Back* row of the [state table](#state-and-event-table) |
 | Settings | `SettingsScreen` | `closed` (N9) |
 | Credits | `CreditsScreen` | `closed` (N10) |
 | Dialog with two buttons | `DialogPanel` | `cancelled` |
@@ -302,7 +301,8 @@ If the test fails, `Node.print_orphan_nodes()` and starting with `--verbose`, wh
 | `finished` and then `failed` in the same frame gives one result | Scene | FR-GAME-006, FR-REC-002 |
 | `finished` emitted from an `area_entered` callback causes no engine error | Scene | FR-GAME-010 |
 | Restart, exit and failure never call `Records` | Unit | FR-REC-002 |
-| The five situations of *Leaving an ad* | Scene | FR-ADS-003, FR-LIFE-001 |
+| *An ad before the result*: closed, not opened, no sign after the return, `ad_finished` without the foreground, foreground lost during the card. Each ends in RESULT with the right score | Scene | FR-ADS-002, FR-ADS-003, FR-LIFE-001 |
+| A run with an ad: the record is stored before the card appears | Scene | FR-REC-001 |
 | After CLOSED the tree is not paused | Scene | FR-NAV-001 |
 
 Validation of #16:

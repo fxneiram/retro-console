@@ -9,6 +9,6 @@ Only documents that exist are linked. Planned documents are listed with the issu
 | Product | [Vision](product/vision.md), [Requirements catalogue](product/requirements.md), [User flows and lifecycle](product/user-flows.md) |
 | Design | [Screens and responsive layout](design/screens.md) |
 | Architecture | [Component responsibilities](architecture/component-responsibilities.md) (partial), [Scene architecture](architecture/scene-architecture.md), [Game lifecycle](architecture/game-lifecycle.md), [Contracts](architecture/contracts.md), [Data models and state ownership](architecture/data-models.md), [Game registration and loading](architecture/game-loading.md), [Project structure and naming](architecture/project-structure.md) |
-| Services | [Local persistence](services/persistence.md) |
+| Services | [Local persistence](services/persistence.md), [Advertising](services/advertising.md) |
 | Owner decisions | [Unresolved questions](specification/unresolved-questions.md) |
 | Architecture decisions | [ADR index](adr/README.md) |

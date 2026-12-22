@@ -18,7 +18,7 @@ None. The process-lifetime components below belong to `App`, the main scene.
 | `Records` | RefCounted | Shown in the library and compared after every run | Best score per game | `LocalStore` | get record, submit score, erase all | [Data models](data-models.md#records), [persistence](../services/persistence.md) |
 | `Diagnostics` | RefCounted | Counts across screens and runs | Bounded counters and recent errors | `LocalStore` | record event, record error, erase all | #23 |
 | `AudioService` | Node | Music continues across screens; owns bus levels | Current music and bus levels | `Settings` | play music, play effect, stop, suspend, restore | #19 |
-| `AdsService` | Node | Loading and frequency history span many runs | Provider, readiness, frequency history, consent status | `Diagnostics`, ad provider, clock | initialize, may show, show, open privacy options, signal when closed | #22 |
+| `AdsService` | Node | Loading and frequency history span many runs | Provider, readiness, frequency history, consent status | `Diagnostics`, ad provider, clock | begin, count a finished run and decide, show, consent and privacy forms, signal when over | [Advertising](../services/advertising.md) |
 | `GameRegistry` | RefCounted | Immutable list used by the library | The ordered valid definitions; fixed after start | none | list games, find by ID, list rejected entries | [Game loading](game-loading.md#registration) |
 
 The seven dependencies contain no cycle: `LocalStore` and `GameRegistry` depend on nothing, `Settings`, `Records` and `Diagnostics` depend only on `LocalStore`, and the two nodes depend only on those, the ad provider and the clock.
@@ -54,9 +54,9 @@ Each step finishes before the next one begins. No failure stops the start.
 | 4 | Create `Records` and `Diagnostics` and load them; record the storage failures reported so far and connect `LocalStore.failed` | Start empty, following the [recovery rules](../services/persistence.md#reading) |
 | 5 | Create `GameRegistry` from `GameList`; record its rejected entries in `Diagnostics` | Skip invalid entries (FR-LIB-005); if none remain, show the empty library (FR-ERR-003) |
 | 6 | Create `AudioService` and apply levels | Continue without sound |
-| 7 | Create `AdsService` without contacting the provider | Continue without ads |
+| 7 | [Choose the ad provider](../services/advertising.md#which-provider-and-which-identifier) and create `AdsService` with it, without contacting it | Continue without ads |
 | 8 | Create `Shell` with the `AppServices` holder ([ADR-0004](../adr/ADR-0004-scene-architecture.md#the-service-bundle)); it shows the library | Not recoverable: this is a packaging fault that the start-up test must catch |
-| 9 | After the library's first frame, start consent and ad initialization | Continue without ads (FR-ADS-003, FR-ADS-005) |
+| 9 | After the library's first frame, call `AdsService.begin()`: consent, then ad initialization | Continue without ads (FR-ADS-003, FR-ADS-005) |
 
 Step 9 comes last so that network and SDK work cannot delay the first screen (NFR-PERF-002) or block offline use (NFR-OFF-001).
 

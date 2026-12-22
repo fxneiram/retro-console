@@ -32,7 +32,7 @@ Mirrors section 11 of the [charter](agent-charter.md). Tick an item only with a 
 
 ## Services
 - [x] Persistence: [local persistence](../services/persistence.md)
-- [ ] Advertising
+- [x] Advertising: [advertising](../services/advertising.md)
 - [ ] Audio
 - [ ] Diagnostics
 - [ ] Android integration

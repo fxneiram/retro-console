@@ -30,12 +30,13 @@ res://
 │   ├── credits/                credits_screen.*
 │   └── dialogs/                loading_panel.*, dialog_panel.*
 ├── session/                    game_session.tscn, game_session.gd, play_view.gd,
-│   │                           hud.gd, countdown_view.gd
+│   │                           hud.gd, countdown_view.gd, run_over_view.gd
 │   └── screens/                ready_screen.*, pause_screen.*, result_screen.*
 ├── services/                   app_services.gd, local_store.gd, settings.gd, records.gd,
 │   │                           record_view.gd, diagnostics.gd, game_registry.gd
 │   ├── audio/                  audio_service.gd, buses and players (#19)
-│   └── ads/                    ads_service.gd, provider interface, mock, real provider (#22)
+│   └── ads/                    ads_service.gd, ad_policy.gd, ad_provider.gd, ad_units.gd,
+│   │                           mock_ad_provider.gd, ad_mob_provider.gd
 ├── contract/                   mini_game.gd, game_context.gd, game_result.gd,
 │                               result_detail.gd, game_error.gd, game_definition.gd
 ├── ui/                         screen.gd, safe_column.gd, reusable controls

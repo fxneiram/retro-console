@@ -36,7 +36,7 @@ User data is never stored as a `Resource` ([ADR-0008](../adr/ADR-0008-persistenc
 | GameResult | `GameResult` with `ResultDetail` |
 | LocalSettings | The typed properties of the `Settings` service |
 | LocalRecords | The private contents of the `Records` service, read through `RecordView` or `best()` |
-| AdRequest | Reduced to `AdsService.Placement`, an enumeration. The placement is the only thing a caller knows; everything else the policy needs is state of `AdsService` |
+| AdRequest | No type. There is one ad position, so `AdsService.show_ad()` needs no argument; everything the policy needs is state of `AdsService` |
 | Error representation | `GameError`, plus a success value for storage |
 
 ## Models
@@ -118,11 +118,11 @@ These codes are recorded only and never reach the user as an error of a game:
 | `registry_entry` | `App`, from the list kept by `GameRegistry` | An entry was excluded |
 | `storage_read`, `storage_write` | `LocalStore` reports; `App` records | A stored document was damaged, locked, or could not be written or erased ([when](../services/persistence.md#reading)). ES-06 is shown separately |
 
-Errors are values, never exceptions, because GDScript has none. The recorder always calls `Diagnostics.record_error(code, message)`. Advertising failures are outcomes of `AdsService`, not errors (#22). The handling of each category is in [game lifecycle](game-lifecycle.md#errors).
+Errors are values, never exceptions, because GDScript has none. The recorder always calls `Diagnostics.record_error(code, message)`. Advertising failures are outcomes of `AdsService`, not errors ([advertising](../services/advertising.md)). The handling of each category is in [game lifecycle](game-lifecycle.md#errors).
 
-### `AdsService.Placement` (enumeration)
+### Advertising types
 
-`RESULT_TO_RUN` and `RESULT_TO_LIBRARY`, the only two transitions where an ad may appear (FR-ADS-002). An ad anywhere else cannot be expressed. #22 defines the method that takes it and the outcome type.
+`AdProvider.ConsentStatus` and `AdPolicy.Decision` are enumerations defined in [advertising](../services/advertising.md). No other component uses them.
 
 ### `AppServices` (`RefCounted`)
 
@@ -216,7 +216,7 @@ Exactly one component may change each item. "Read by" lists everyone else who se
 | Which documents are damaged, locked or at risk; failures already reported | `LocalStore` | Process | `Shell`, `App` |
 | Storage notice already shown | `Shell` | Process | None |
 | Bus levels, current music | `AudioService` | Process | None |
-| Ad readiness, frequency history, consent status | `AdsService` | Process; #22 decides whether history is stored | `Shell` learns that a form is pending and whether the privacy entry is needed |
+| Ad readiness, frequency history, consent status | `AdsService` | Process; [never stored](../services/advertising.md#policy) | `Shell` learns that a form is pending and whether the privacy entry is needed |
 | Visible base, covers, modal; last game played | `Shell` | Process | `LibraryScreen` receives the last game |
 | Loaded `PackedScene` of the open game | `GameSession` | Session | None |
 | `SceneTree.paused` | `GameSession` | Session | Engine |
@@ -229,16 +229,16 @@ Exactly one component may change each item. "Read by" lists everyone else who se
 
 | Field | Type | Initial | Changed when |
 | --- | --- | --- | --- |
-| `state` | `State`: `READY`, `PLAYING`, `COUNTDOWN`, `PAUSED`, `ENDING`, `RESULT`, `AD`, `CLOSED` | `READY` | The [state table](game-lifecycle.md#state-and-event-table) |
+| `state` | `State`: `READY`, `PLAYING`, `COUNTDOWN`, `PAUSED`, `ENDING`, `RUN_OVER`, `AD`, `RESULT`, `CLOSED` | `READY` | The [state table](game-lifecycle.md#state-and-event-table) |
 | `run_started` | `bool` | false | **prepare**, **go** |
 | `any_run_started` | `bool` | false | The first **go**; `before_first_run` is its negation |
 | `last_score` | `int` | 0 | **prepare**; `score_changed`. Shown on the pause screen |
-| `pending_result` | `GameResult` or null | null | **latch**, **conclude** |
+| `pending_result` | `GameResult` or null | null | **latch**, **show result** |
 | `pending_error` | `GameError` or null | null | **latch**, **conclude** |
-| `leave_target` | `AdsService.Placement` | `RESULT_TO_LIBRARY` | **leave**; valid only in `AD` |
+| `record_view` | `RecordView` or null | null | **conclude**, **show result** |
 | `has_foreground` | `bool` | true | Foreground events |
 
-Exactly one of `pending_result` and `pending_error` is set in `ENDING`; both are null in every other state.
+Exactly one of `pending_result` and `pending_error` is set in `ENDING`; `pending_error` is null in every other state. `pending_result` is kept, together with `record_view`, through `RUN_OVER` and `AD`; both are null afterwards.
 
 ## Validation
 

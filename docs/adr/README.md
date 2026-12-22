@@ -12,3 +12,4 @@ Statuses: **Proposed** (not yet binding), **Accepted**, **Superseded**. New reco
 | [ADR-0006](ADR-0006-game-registration.md) | An explicit list of definition files registers the games | Accepted |
 | [ADR-0007](ADR-0007-game-loading.md) | Threaded loading of one game scene, released with its session | Accepted |
 | [ADR-0008](ADR-0008-persistence-format.md) | JSON documents, replaced by rename with one backup | Accepted |
+| [ADR-0009](ADR-0009-ad-placement-and-abstraction.md) | One ad position before the result, behind a replaceable provider | Accepted |

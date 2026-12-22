@@ -30,7 +30,8 @@ GameSession                Control, fills ScreenColumn
 │   ├── Hud                HBoxContainer: ScoreView, StatusView, PauseButton
 │   ├── Playfield          Control, 672 × 960, process mode PAUSABLE, clips its content
 │   │   └── game           [0..1] MiniGame
-│   └── CountdownView      Control, hidden unless counting (SC-07)
+│   ├── CountdownView      Control, hidden unless counting (SC-07)
+│   └── RunOverView        Control, hidden except before an ad (SC-12)
 └── SessionScreen          Control, holds [0..1] ReadyScreen, PauseScreen or ResultScreen
 ```
 
@@ -68,14 +69,14 @@ How and when the margins are read is in [screens](../design/screens.md#safe-area
 | `LibraryScreen` | SC-02 | `Shell` | A session is ready to replace it |
 | `LibraryEntry` | SC-02 | `LibraryScreen` | With it |
 | `LoadingPanel` | SC-03 | `Shell` | Loaded, failed or cancelled |
-| `GameSession` | SC-05, SC-07 | `Shell` | It reports `closed` or `failed` |
+| `GameSession` | SC-05, SC-07, SC-12 | `Shell` | It reports `closed` or `failed` |
 | `MiniGame` scenes (five) | Playfield of SC-05 | `GameSession` | The run ends or is discarded, or with the session |
 | `ReadyScreen`, `PauseScreen`, `ResultScreen` | SC-04, SC-06, SC-08 | `GameSession` | The session leaves the matching state |
 | `SettingsScreen`, `CreditsScreen` | SC-09, SC-10 | `Shell` | Closed |
 | `SettingSelector` | SC-09 | `SettingsScreen` | With it |
 | `DialogPanel` | SC-11 | `Shell` | A button or Back |
 
-Freeing an owner frees everything below it. Nodes that belong to a scene file, such as `CountdownView`, are never freed separately.
+Freeing an owner frees everything below it. Nodes that belong to a scene file, such as `CountdownView` and `RunOverView`, are never freed separately.
 
 ## Common rules for screens
 
@@ -119,7 +120,7 @@ It translates notifications into `Shell.handle_back()`, `Shell.foreground_lost()
 | Root and script | `Control`, `shell.gd` |
 | Dependencies | `setup(services: AppServices)` |
 | Emits | `leave_requested()` |
-| Consumes | All signals of the scenes it creates; storage failure from `LocalStore`, also checked once at creation ([persistence](../services/persistence.md#who-hears-about-a-failure)); `loaded` and `failed` of [`GameLoader`](game-loading.md#loading); pending consent from `AdsService` (#22) |
+| Consumes | All signals of the scenes it creates; storage failure from `LocalStore`, also checked once at creation ([persistence](../services/persistence.md#who-hears-about-a-failure)); `loaded` and `failed` of [`GameLoader`](game-loading.md#loading); `consent_form_ready` and `privacy_options_finished` of [`AdsService`](../services/advertising.md#adsservice) |
 | State | `base`, `covers`, `modal`, last played game ID, one pending storage notice |
 | Entry, exit | Step 8 of the [initialization order](component-responsibilities.md#initialization-order); process end |
 
@@ -157,13 +158,13 @@ It translates notifications into `Shell.handle_back()`, `Shell.foreground_lost()
 | Nodes | See the runtime tree |
 | Dependencies | `setup(definition: GameDefinition, game_scene: PackedScene, services: AppServices)` |
 | Emits | `closed()`, `failed(error: GameError, before_first_run: bool)`, `settings_requested()`, `notice_allowed_changed(allowed: bool)` |
-| Consumes | Signals of its screens, `PauseButton`, `CountdownView`, the active `MiniGame` and `AdsService` |
+| Consumes | Signals of its screens, `PauseButton`, `CountdownView`, `RunOverView`, the active `MiniGame` and `AdsService` |
 | Called by `Shell` | `handle_back()`, `foreground_lost()`, `foreground_gained()`, `settings_closed()` |
 | Entry, exit | The loader delivered a scene; `closed` or `failed`, exactly one of them, once |
 
 Its states and rules are in [game lifecycle](game-lifecycle.md). It is not a `Screen`, because it decides about Back by itself in every state.
 
-`CountdownView` (part of the scene, `countdown_view.gd`): `begin()`, `cancel()`, emits `elapsed()`.
+`CountdownView` (part of the scene, `countdown_view.gd`): `begin()`, `cancel()`, emits `elapsed()`. `RunOverView` (`run_over_view.gd`) has the same three members; it lasts 1 s (H).
 
 ### Session screens
 
@@ -222,10 +223,10 @@ These are all transitions that `Shell` performs. An event not listed for a state
 | N11 | Settings | `erase_requested` | Dialog TX-08 with *Cancel* and *Erase records* | Settings with dialog |
 | N12 | Dialog of N11 | `confirmed` | Erase `Records` and `Diagnostics`; if storage fails, dialog TX-09 | Settings |
 | N13 | Settings | `policy_requested` | Open the browser; if that fails, dialog ES-08 | Settings |
-| N14 | Settings | `privacy_options_requested` | `AdsService` opens the form; if that fails, dialog ES-09 | Settings |
+| N14 | Settings | `privacy_options_requested` | `AdsService.open_privacy_options()`; on `privacy_options_finished(false)`, dialog ES-09 if *Settings* is still open | Settings |
 | N15 | Any dialog except N12 | `confirmed` or `cancelled` | Free it; restore input below | State below |
 | N16 | Notice allowed | Storage failure pending | Dialog ES-06; clear the pending notice for the rest of the process | Same, with dialog |
-| N17 | Library, no cover or modal | Consent form pending | `AdsService` presents the form | Library |
+| N17 | Library, no cover or modal | `is_consent_form_ready()` | `AdsService.present_consent_form()` | Library |
 | N18 | Library | `leave_requested` | Forward it to `App`, then restore the library's input | Library, in the background |
 
 - **Notice allowed (N16)** means: no modal, and the visible screen is the library, *Settings*, or a session whose last `notice_allowed_changed` was true. *Credits* does not qualify, so the notice appears after it closes.
