@@ -44,7 +44,7 @@ The games need only rectangles and circles, so the engine's physics would add un
 
 ## Risks
 
-- **Cost of rules in GDScript.** Few objects exist at a time; each game states its maximum, and #33 measures it.
+- **Cost of rules in GDScript.** Few objects exist at a time; each game states its maximum, and it is [measured](../testing/strategy.md#timed-actions).
 - **A tick of 16.7 ms** limits the resolution of reaction times. Accepted for a casual game.
 
 ## Validation requirements

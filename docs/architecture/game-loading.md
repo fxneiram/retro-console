@@ -139,7 +139,7 @@ The full list of steps is in [project structure](project-structure.md#adding-a-g
 
 | Check | Method | Requirement |
 | --- | --- | --- |
-| All entries of `GameList` are valid and in the order above, in the project and in an exported package | Unit | FR-LIB-001 |
+| All entries of `GameList` are valid and in the order above, in the project and in the test app | Unit, Device | FR-LIB-001 |
 | Lists with a missing file, a null icon, a duplicated ID and a missing scene keep all other entries and give one rejection each | Unit | FR-LIB-005 |
 | An empty list gives the empty library | Scene | FR-ERR-003 |
 | After the library is shown, `ResourceLoader.has_cached` is false for every `scene_path` | Scene | NFR-PERF-002 |
@@ -170,4 +170,4 @@ On 2026-12-22 a disposable project, kept outside this repository, was run with t
 
 A disposable model of the behaviour table was also run from the project: valid scene, missing file, wrong type, cancel, cancel then another game, cancel then the same game. Each gave the stated result.
 
-**Limits.** The package ran in the editor build and not in an Android release template. Times were not measured. #33 repeats the relevant cases on the device.
+**Limits.** The package ran in the editor build and not in an Android release template. Times were not measured. The test app repeats the relevant cases on the device ([DV-02, DV-03](../testing/strategy.md#device-only-tests)).

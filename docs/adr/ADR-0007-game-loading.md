@@ -56,7 +56,7 @@ Loading should be short, but this is unmeasured on Android. C keeps the promised
 ## Risks
 
 - **Several abandoned loads at once**, if a player opens and cancels different games quickly. At most five, each released on completion. Accepted.
-- **Threaded loading behaves differently on Android.** To be checked on the device in #33, with NFR-PERF-003.
+- **Threaded loading behaves differently on Android.** To be checked on the device ([DV-02, DV-03](../testing/strategy.md#device-only-tests)), with NFR-PERF-003.
 
 ## Validation requirements
 

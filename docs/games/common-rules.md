@@ -187,7 +187,7 @@ The usual formula, with integers, is `value(L) = clamp(start + step × L, minimu
 
 | Check | Method | Requirement |
 | --- | --- | --- |
-| **Replay:** for each game, 3 seeds with recorded actions give the stored score and the stored hash of the snapshots | Unit | FR-GAME-009 |
+| **[Replay](../testing/strategy.md#replays):** for each game, 3 seeds with recorded actions give the stored score and the stored hash of the snapshots | Unit | FR-GAME-009 |
 | The same replay with 1, 2 and 8 ticks per frame, and with a pause at 3 places | Scene | FR-GAME-003, FR-GAME-009 |
 | A frame of 500 ms runs exactly 8 ticks | Scene | FR-GAME-009 |
 | Rule and tuning scripts contain no `float`, `Vector2`, `Rect2`, `delta`, `sin`, `cos`, `sqrt`, `pow`, `randf`, no node class and no decimal literal | Automated search | FR-GAME-009 |
@@ -204,4 +204,4 @@ The usual formula, with integers, is `value(L) = clamp(start + step × L, minimu
 - Ticks above `max_physics_steps_per_frame` are removed and not made up later. ([main.cpp](https://github.com/godotengine/godot/blob/4.7.2-stable/main/main.cpp)) The defaults are 60 and 8, and a custom interpolation should set the jitter fix to 0. ([ProjectSettings](https://github.com/godotengine/godot/blob/4.7.2-stable/doc/classes/ProjectSettings.xml))
 - **Observed** in a disposable project outside this repository, on the official Linux build: after a frame of 500 ms exactly 8 ticks ran and later frames did not catch up; `delta` was the same in every tick; two generators with one seed gave equal numbers; in 48,000 shuffles of four items each of the 24 orders appeared between 1,911 and 2,091 times, against 2,000 expected.
 
-**Not verified:** equality between Linux and an Android device. It follows from the use of integers and is confirmed by running the replay test on the device (#33).
+**Not verified:** equality between Linux and an Android device. It follows from the use of integers and is confirmed by running the replay test on the device ([DV-01](../testing/strategy.md#device-only-tests)).

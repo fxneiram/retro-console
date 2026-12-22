@@ -76,11 +76,11 @@ The common faults of small game collections are incomplete resets, timers that i
 - A game may not use `SceneTree.create_timer`, `SceneTree.create_tween`, `process_mode`, `SceneTree.paused` or `Engine.time_scale`. Shaders in a game receive time as a parameter if their motion matters.
 - An end animation belongs to the run: the game plays it first and emits `finished` afterwards.
 - Script errors in GDScript cannot be caught. Only failures that the game detects and reports become an error message.
-- A test that waits while the tree is paused also waits forever if the test runner is pausable. The main scripts of GUT 9.7.1 set no process mode, so #33 must address this.
+- A test that waits while the tree is paused also waits forever if the test runner is pausable. The main scripts of GUT 9.7.1 set no process mode; [ADR-0011](ADR-0011-test-framework.md) sets it to `ALWAYS`.
 
 ## Risks
 
-- **A visible delay at *Play again*.** To be measured in #33: at most 50 ms (H) from tap to first frame on the reference device. If a game exceeds it, the session can prepare the next instance during *Result*, without a change to the contract.
+- **A visible delay at *Play again*.** To be [measured](../testing/strategy.md#timed-actions): at most 50 ms (H) from tap to first frame on the reference device. If a game exceeds it, the session can prepare the next instance during *Result*, without a change to the contract.
 - **A game that never ends.** The player can always leave through *Pause*, so no watchdog is needed.
 
 ## Validation requirements

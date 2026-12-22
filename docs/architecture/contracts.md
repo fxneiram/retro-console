@@ -110,7 +110,7 @@ Final signatures belong to the issue shown. These are the minimum semantics that
 
 ## Contract tests
 
-One suite receives each `GameDefinition` as a parameter and runs all tests without exceptions (FR-GAME-008). *Driver*: each game's specification supplies a scripted input sequence, with a tick for each input, that ends a run with a given seed.
+One suite receives each `GameDefinition` as a parameter and runs all tests without exceptions (FR-GAME-008). The instance is added to a `PAUSABLE` parent of 672 × 960, and an engine error fails the test by itself ([testing strategy](../testing/strategy.md#controlled-conditions)). *Driver*: each game's specification supplies a scripted input sequence, with a tick for each input, that ends a run with a given seed.
 
 | ID | Precondition | Action | Expected |
 | --- | --- | --- | --- |

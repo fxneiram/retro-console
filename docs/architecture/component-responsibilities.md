@@ -62,6 +62,12 @@ Each step finishes before the next one begins. No failure stops the start.
 
 Step 9 comes last so that network and SDK work cannot delay the first screen (NFR-PERF-002) or block offline use (NFR-OFF-001).
 
+### Services supplied by a test
+
+`App` has one property for tests, `services: AppServices`, null by default. If it is set **before** `App` enters the tree, `App` uses that object and skips the creation of services in steps 1, 2, 4, 5, 6 and 7. Everything else is the same: it adds the two services that are nodes below `Services`, applies the language and the levels, records the reported failures, creates `Shell` and calls `AdsService.begin()`. An automated check confirms that only files in `tests/` set the property. The product starts from the scene file, where it is null.
+
+This gives a test real services on a temporary directory, or fakes, without a second start-up path ([testing strategy](../testing/strategy.md)).
+
 ### Shutdown
 
 Android may end the process without notice, so nothing relies on a shutdown step. Data is written when it changes ([save triggers](../services/persistence.md#save-triggers)).

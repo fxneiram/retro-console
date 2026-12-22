@@ -73,7 +73,7 @@ The base is one variable that holds either the library or a session, and a sessi
 
 - **`Shell` grows.** Limit: it contains no rule about pausing, scores or ad frequency.
 - **`AppServices` spreads and hides dependencies.** The automated check below limits who may name it.
-- **Rebuilding a screen drops a frame.** To be measured in #33. If it matters, cache the library only.
+- **Rebuilding a screen drops a frame.** To be [measured](../testing/strategy.md#timed-actions). If it matters, cache the library only.
 
 ## Validation requirements
 
