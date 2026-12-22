@@ -17,7 +17,7 @@ Mirrors section 11 of the [charter](agent-charter.md). Tick an item only with a 
 - [x] Game lifecycle: [game lifecycle](../architecture/game-lifecycle.md)
 - [ ] Game loading and unloading
 - [ ] Cross-component contracts
-- [ ] Data models
+- [x] Data models: [data models](../architecture/data-models.md)
 - [ ] Error handling
 - [ ] Resource management
 - [ ] ADRs for major decisions

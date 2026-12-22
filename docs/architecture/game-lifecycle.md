@@ -19,7 +19,7 @@ This document defines how `GameSession` controls one open game. A **run** is one
 | AD | Ad | None | Yes | `ResultScreen`, under the ad |
 | CLOSED | Library | None | No | Being freed |
 
-"Prepared" in COUNTDOWN or PAUSED occurs only when a new run follows an ad: the countdown comes before `start`. The session remembers this in `run_started: bool`.
+"Prepared" in COUNTDOWN or PAUSED occurs only when a new run follows an ad: the countdown comes before `start`. The session remembers this in `run_started: bool`. All its fields are listed in [data models](data-models.md#fields-of-gamesession).
 
 ```mermaid
 stateDiagram-v2
@@ -60,7 +60,7 @@ The state table refers to these. Each runs without waiting. If a **latch** happe
 | **freeze** | 1. Pause the tree. 2. If `run_started` and the state was PLAYING, call `on_pause`. |
 | **discard** | Remove and free the instance. Nothing is reported to `Records`. |
 | **latch** | 1. Enter ENDING. 2. Pause the tree. 3. Keep the result or error. 4. Schedule **conclude** with a deferred call. |
-| **conclude** | 1. Free the instance. 2. With a valid result: submit it to `Records`, record the run in `Diagnostics`, show `ResultScreen`, enter RESULT. 3. Otherwise: enter CLOSED and emit `failed(error, before_first_run)`. |
+| **conclude** | 1. Free the instance. 2. With a valid result: submit its score to `Records`, record the run in `Diagnostics`, show `ResultScreen`, enter RESULT. 3. Otherwise: enter CLOSED and emit `failed(error, before_first_run)`. |
 | **leave(target)** | 1. If `AdsService` agrees to show an ad now, store the target, enter AD. 2. Otherwise do **arrive(target)** in the same frame. |
 | **arrive(target)** | *Library*: enter CLOSED, emit `closed`. *Play again*: **prepare**, then **go**; after an ad that was shown, **prepare**, then COUNTDOWN instead of **go**. |
 
@@ -164,7 +164,7 @@ sequenceDiagram
     G-->>S: finished(result)
     Note over S: latch now, conclude deferred
     S->>G: remove_child, queue_free
-    S->>R: submit(game_id, result)
+    S->>R: submit(game_id, result.score)
     U->>S: Play again
     S->>G: new instance, setup, start()
 ```

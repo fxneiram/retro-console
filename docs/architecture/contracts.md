@@ -66,12 +66,12 @@ var reduced_motion: bool   # true when screen effects are "reduced" or "off"
 
 The session creates it for each run. It may change `reduced_motion` only while the run is frozen. The game reads it and never writes it.
 
-| Type | Fields used by this contract | Completed by |
+| Type | Fields used by this contract | Full definition |
 | --- | --- | --- |
-| `GameResult` (`RefCounted`) | `score: int`; `details: Array[ResultDetail]`, 0 to 3 entries, each with `label_key: StringName` and `value: String` | #14 |
-| `GameError` (`RefCounted`) | `code: StringName`; `message: String`, for diagnostics only, never shown | #14 |
+| `GameResult` (`RefCounted`) | `score: int`; `details: Array[ResultDetail]`, 0 to 3 entries, each with `label_key: StringName` and `value: String` | [Data models](data-models.md#gameresult-and-resultdetail-refcounted) |
+| `GameError` (`RefCounted`) | `code: StringName`; `message: String`, for diagnostics only, never shown. A game's own codes begin with `game_` | [Data models](data-models.md#gameerror-refcounted) |
 
-A result is **valid** when it is not null, the score is between 0 and 9,999,999, there are at most three details, and each has a non-empty label key. Anything else is a failure with code `invalid_result`.
+A result is **valid** when it is not null, the score is between 0 and 9,999,999, there are at most three details, and each is not null and has a non-empty label key and value. Anything else is a failure with code `invalid_result`.
 
 ### What a game may use
 
@@ -99,11 +99,11 @@ Final signatures belong to the issue shown. These are the minimum semantics that
 
 | Service | Needed | Issue |
 | --- | --- | --- |
-| `Records` | Submit a score for a game ID and learn the previous best, the current best and whether it is new; read the best | #14, #20 |
+| `Records` | `submit(game_id, score) -> RecordView`; `best(game_id) -> int` ([data models](data-models.md#records)) | #14, #20 |
 | `AdsService` | Ask to show an ad now, with an immediate yes or no; afterwards exactly one report, *closed* or *failed to open* | #22 |
 | `AudioService` | Play a cue; learn that a run is frozen, resumed or over | #19 |
 | `Diagnostics` | Record a run that was started, finished or abandoned, and an error | #23 |
-| `Settings` | Read the screen effects level | #14 |
+| `Settings` | `reduced_motion() -> bool` ([data models](data-models.md#settings)) | #14 |
 | Random source | One new seed for each run; replaceable in tests | #26 |
 
 ## Contract tests

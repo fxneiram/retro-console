@@ -257,7 +257,7 @@ Details hold secondary measurements such as accuracy. They are not stored. The g
 
 A **selector** is 672 × 176 u: the label on the first line, and below it a previous button (112 × 112 u), the current value and a next button (112 × 112 u). At each end the matching button is disabled. One control for all four items avoids sliders, which conflict with scrolling and need precision. Buttons are 672 × 112 u. Items are 16 u apart.
 
-Default values belong to #14.
+Default values are in [data models](../architecture/data-models.md#settings).
 
 - **States:** with or without item 5.
 - **Entry:** SC-02 or SC-06. **Exit:** the screen that opened it, by the close button or Back; SC-10; SC-11.

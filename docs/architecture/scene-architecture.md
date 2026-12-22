@@ -94,7 +94,7 @@ var accepts_input: bool = false        # set only by Screen
 
 ## Scene specifications
 
-*Lifecycle* is given in the ownership table. Every signal goes from the scene to its owner. Element sizes and contents are in [screens](../design/screens.md). `GameDefinition`, `GameResult`, `GameError` and `RecordView` types are completed by #14.
+*Lifecycle* is given in the ownership table. Every signal goes from the scene to its owner. Element sizes and contents are in [screens](../design/screens.md). `GameDefinition`, `GameResult`, `GameError` and `RecordView` are defined in [data models](data-models.md).
 
 ### `App`
 
@@ -176,7 +176,7 @@ Its states and rules are in [game lifecycle](game-lifecycle.md). It is not a `Sc
 | Back emits | `library_pressed` | `resume_pressed` | `library_pressed` |
 | Entry, exit | State READY | State PAUSED | State RESULT |
 
-`best_score` is `-1` when there is no record, so that 0 is never shown as one. #14 may replace it with a typed value.
+`best_score` is `Records.NO_RECORD` when there is no record, so that 0 is never shown as one.
 
 ### `SettingsScreen`
 
