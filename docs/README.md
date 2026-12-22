@@ -1,0 +1,10 @@
+# Documentation index
+
+Only documents that exist are linked. Planned documents are listed with the issue that will produce them once written; the target structure is section 8.5 of the [charter](specification/agent-charter.md).
+
+| Area | Document |
+| --- | --- |
+| Agent rules | [Charter](specification/agent-charter.md), [Operating notes](specification/operating-notes.md) |
+| Progress | [State](specification/state.md), [Completeness checklist](specification/completeness-checklist.md) |
+| Owner decisions | [Unresolved questions](specification/unresolved-questions.md) |
+| Architecture decisions | [ADR index](adr/README.md) |
