@@ -102,7 +102,7 @@ where `L` is the relative luminance of WCAG 2. The background is not darkened in
 | Press Start 2P | 1.00 | Yes | Far too wide; its look is that of well-known arcade machines |
 | VT323 | 0.40 | Yes | Small letters for their size; modelled on one commercial terminal |
 
-"Average width" is the mean advance over all texts of *screens* in three languages, relative to the text size. All candidates contain every letter and sign needed for the three languages.
+"Average width" is the mean advance over all texts of *screens* in the three drafted languages, relative to the text size. All candidates contain every letter and sign needed for Spanish, English and Portuguese, so later languages need no new font.
 
 | Property | Value |
 | --- | --- |
@@ -218,7 +218,7 @@ This list reduces risk. It is not a legal opinion.
 | No colour value outside the theme | Automated search | NFR-ACC-001 |
 | No text below 32 u | Scene | NFR-ACC-008 |
 | Every character of `texts.csv` exists in the font | Unit | FR-LOC-001 |
-| Every screen in three languages: nothing cut | Scene | FR-LOC-004 |
+| Every screen in every active language: nothing cut | Scene | FR-LOC-004 |
 | Greyscale picture of each screen and game: categories can be told apart | Review | NFR-ACC-004 |
 | Each asset has a line in the register and a completed checklist | Review | NFR-IP-001 |
 

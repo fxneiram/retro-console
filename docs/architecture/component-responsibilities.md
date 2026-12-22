@@ -52,7 +52,7 @@ Each step finishes before the next one begins. No failure stops the start.
 | --- | --- | --- |
 | 1 | Create `LocalStore` | Continue in memory only (FR-ERR-002) |
 | 2 | Create `Settings` and load values | Use defaults for the affected fields (FR-SET-004) |
-| 3 | Apply the language (FR-LOC-002) | Use English |
+| 3 | Apply the language (FR-LOC-002) | Use the first active language |
 | 4 | Create `Records` and `Diagnostics` and load them; record the storage failures reported so far and connect `LocalStore.failed` | Start empty, following the [recovery rules](../services/persistence.md#reading) |
 | 5 | Create `GameRegistry` from `GameList`; record its rejected entries in `Diagnostics` | Skip invalid entries (FR-LIB-005); if none remain, show the empty library (FR-ERR-003) |
 | 6 | Create `SeedSource`; create `AudioService` and apply levels | Continue without sound |

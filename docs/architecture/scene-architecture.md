@@ -185,7 +185,7 @@ Its states and rules are in [game lifecycle](game-lifecycle.md). It is not a `Sc
 | | |
 | --- | --- |
 | Root and script | `Control`, `settings_screen.gd` |
-| Nodes | `TopBar`, `List` (`ScrollContainer` › `VBoxContainer` with four `SettingSelector` and four buttons) |
+| Nodes | `TopBar`, `List` (`ScrollContainer` › `VBoxContainer` with four `SettingSelector` and four buttons; the language selector is created only with two or more [active languages](project-structure.md#languages)) |
 | Dependencies | `setup(settings: Settings, show_privacy_options: bool)` |
 | Emits | `closed()`, `credits_requested()`, `erase_requested()`, `policy_requested()`, `privacy_options_requested()` |
 | Consumes | `SettingSelector.value_changed(index: int)`, written to `Settings` at once |

@@ -12,6 +12,7 @@
 - **Detail** names the issue that specifies how. That document may refine a requirement but not contradict it.
 - **Revised on 2026-12-22 by [ADR-0009](../adr/ADR-0009-ad-placement-and-abstraction.md):** FR-ADS-002, FR-ADS-003 and FR-GAME-007. The only ad position moved from after the result buttons to before the result, to follow the store and AdMob rules.
 - **Added on 2026-12-22 by #37:** FR-PRIV-003.
+- **Revised on 2026-12-22 by the owner (Q-002):** the MVP ships in Spanish only, ready for more languages. FR-LOC-001 to FR-LOC-004 changed, FR-LOC-005 added.
 - *Reference device* means the Samsung Galaxy S21 FE (Q-006). *Active play* means that a game is accepting play input or advancing its simulation; the ready, paused and result states are not active play.
 
 ## Functional requirements
@@ -66,7 +67,7 @@
 | ID | Priority | Requirement | Acceptance criterion | Verify | Detail |
 | --- | --- | --- | --- | --- | --- |
 | FR-SET-001 | High | Settings are reachable from the library and from the pause screen. | Closing settings returns to the screen that opened them, and a paused game stays paused. | Scene | #6 |
-| FR-SET-002 | High | Settings contain music level, effects level, screen effects, language, erase records, privacy options and credits. | Each item exists. *Privacy options* is absent only when the consent provider says that no entry point is needed. | Scene | #6, #37 |
+| FR-SET-002 | High | Settings contain music level, effects level, screen effects, language, erase records, privacy options and credits. | Each item exists. *Language* is absent while only one language is active (FR-LOC-003). *Privacy options* is absent only when the consent provider says that no entry point is needed. | Scene | #6, #37 |
 | FR-SET-003 | High | A change applies at once and persists. | There is no save button; the value is still in force after a restart. | Scene | #20 |
 | FR-SET-004 | High | Invalid stored settings fall back per field. | A bad value takes its default without affecting the other fields. | Unit | #20 |
 
@@ -105,10 +106,11 @@
 
 | ID | Priority | Requirement | Acceptance criterion | Verify | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FR-LOC-001 | High | The interface is available in Spanish, English and Brazilian Portuguese. | Every user-visible text key has a value in `es`, `en` and `pt_BR`; an automated check finds none missing. | Unit | #18 |
-| FR-LOC-002 | High | The initial language follows the device. | Any Spanish locale gives `es`; any Portuguese locale gives `pt_BR`; everything else gives `en`. | Unit | #5 |
-| FR-LOC-003 | High | The user can override the language. | The choice is *automatic*, Spanish, English or Portuguese; it applies without a restart. | Scene | #6 |
-| FR-LOC-004 | High | Text fits in all three languages. | No text is cut or overlaps at the narrowest supported layout. | Scene, Review | #6 |
+| FR-LOC-001 | High | The interface is available in Spanish, and no user-visible text is written in code, scenes or resources. | Every text key has a value in each [active language](../architecture/project-structure.md#languages), today only `es`; an automated check finds no missing value and no text outside the text file. | Unit, Scene | #18 |
+| FR-LOC-002 | High | The initial language follows the device among the active languages. | A device language that is active is used; every other device gets the first active language, `es`. | Unit | #5 |
+| FR-LOC-003 | High | The user can override the language when there is a choice. | With one active language, *Settings* shows no language item. With two or more, the choice is *automatic* or any of them, and it applies without a restart. | Scene | #6 |
+| FR-LOC-004 | High | Text fits in every active language. | No text is cut or overlaps at the narrowest supported layout. | Scene, Review | #6 |
+| FR-LOC-005 | High | A language can be added without changing code. | A test language, added only as texts and one entry in the list of languages, works in every screen. | Scene | #18 |
 
 ### PRIV: privacy
 
@@ -191,7 +193,7 @@ Added here to prevent silent growth: saving a run in progress, score history bey
 
 ## User-facing terms
 
-Use these terms in all texts and documents. Game titles are proper names and are not translated. The translations are drafts; a native Brazilian Portuguese speaker should proofread that column before release.
+Use these terms in all texts and documents. Game titles are proper names and are not translated. **Only the Spanish column ships in the MVP.** English is the reference for this specification. English and Portuguese are kept as drafts for a later version and are proofread by a native speaker before they are activated.
 
 | Concept | English | Spanish | Brazilian Portuguese |
 | --- | --- | --- | --- |

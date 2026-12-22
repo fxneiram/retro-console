@@ -7,6 +7,7 @@ Snapshot rewritten at the end of every run. History is in #1.
 - **Done:** #2, #4, #5, #6, #7, #11, #12, #13, #14, #15, #16, #18, #20, #21, #22, #23, #26, #33, #37
 - **In progress:** none
 - **Blocked:** none
+- **Changed by the owner after that run:** Spanish only, first release without Brazil and the United States
 - **Next:** #32 Android configuration and #8 CRT effects (both high, both need official sources). #9, #34 and #38 are also ready; #9 opens the way to #17, #19 and, through #17, the five games. #3 is ready but needs an Android SDK.
 
 ## Decisions in force
@@ -23,14 +24,14 @@ Snapshot rewritten at the end of every run. History is in #1.
 - ADR-0010 (Accepted): 60 fixed ticks per second and integer rules in every game; no engine physics; one seed per run ([common rules](../games/common-rules.md))
 - ADR-0011 (Accepted, first-run checks pending): GUT 9.7.1 with hand-written fakes; the test runner is `ALWAYS`; a separate test app for the phone ([testing strategy](../testing/strategy.md))
 - [Diagnostics](../services/diagnostics.md): local counters only, one write at the end of a run, no analytics SDK and no screen; local data cannot measure retention
-- [Privacy](../product/privacy-and-compliance.md): no age question; **provisional**: non-personalized ads for everyone (`TEEN`), no age signal SDK, first release without Brazil and the United States until their legal questions are settled or the owner accepts the risk; there is no budget for a lawyer
+- [Privacy](../product/privacy-and-compliance.md): no age question; **provisional**: non-personalized ads for everyone (`TEEN`), no age signal SDK, first release without Brazil and the United States (owner); there is no budget for a lawyer
 - [Visual system](../design/visual-system.md): colour tokens, one font (Share Tech Mono), square flat shapes, and an effect budget that #8 must respect
 - [Data models](../architecture/data-models.md): typed objects between components, one owner for each piece of state, one `GameError` type
 - [Game lifecycle](../architecture/game-lifecycle.md): `App` reacts only to `FOCUS_OUT`, `FOCUS_IN` and Back; Back in the library moves the app to the background; one recorder per error category; leak check with pass criteria
-- [Project structure](../architecture/project-structure.md): folders by feature with a table of allowed dependencies; one text file for all languages
+- [Project structure](../architecture/project-structure.md): folders by feature with a table of allowed dependencies; one text file for all languages. **The MVP is in Spanish only**, ready for more, with no text in code ([languages](../architecture/project-structure.md#languages))
 - Back resumes a paused game; the consent form opens only over the library ([user flows](../product/user-flows.md))
 - Layout: 720 × 1280 reference with `canvas_items` and `expand`; every game uses a fixed 672 × 960 playfield ([screens](../design/screens.md))
-- Requirements baseline: 81 requirements, 39 critical, in [requirements.md](../product/requirements.md)
+- Requirements baseline: 82 requirements, 39 critical, in [requirements.md](../product/requirements.md)
 
 ## Main risks
 
@@ -57,4 +58,4 @@ Snapshot rewritten at the end of every run. History is in #1.
 
 ## Owner input
 
-Q-001 to Q-008 were answered on 2026-12-22. **Open:** Q-009 (non-personalized ads), Q-010 (countries of the first release, without a lawyer), Q-011 (responsible person, contact and address of the privacy policy). Provisional values are in [unresolved questions](unresolved-questions.md); nothing waits for them.
+Q-001 to Q-008 and Q-010 were answered on 2026-12-22. **Open:** Q-009 (non-personalized ads), Q-011 (responsible person, contact and address of the privacy policy). Provisional values are in [unresolved questions](unresolved-questions.md); nothing waits for them.

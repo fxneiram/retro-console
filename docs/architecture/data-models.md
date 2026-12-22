@@ -22,7 +22,7 @@ User data is never stored as a `Resource` ([ADR-0008](../adr/ADR-0008-persistenc
 1. **Objects are written once.** The creator fills all fields before it hands the object over; afterwards nobody changes them. GDScript cannot enforce this, so reviews and CT-13 cover it. The only exception is `GameContext.reduced_motion` ([contracts](contracts.md#values)).
 2. `RefCounted` types take their fields in the constructor, in the order of the tables below.
 3. An **identifier** (game ID, error code, cue name) matches `^[a-z][a-z0-9_]{0,31}$`.
-4. A **text key** is a non-empty `StringName` with a value in all three languages.
+4. A **text key** is a non-empty `StringName` with a value in every [active language](project-structure.md#languages).
 5. "Required" means that the owner rejects the object without it. Optional fields state their default.
 
 ## Charter models and where they went
@@ -146,6 +146,7 @@ var music_level: int
 var effects_level: int
 var screen_effects: ScreenEffects
 var language: StringName
+var languages: Array[StringName]     # active languages, given at creation; read-only, not stored
 
 func reduced_motion() -> bool       # screen_effects != FULL
 ```
@@ -155,12 +156,13 @@ func reduced_motion() -> bool       # screen_effects != FULL
 | `music_level` | `music_level`, integer | 0 to 10 | 6 (H) |
 | `effects_level` | `effects_level`, integer | 0 to 10 | 8 (H) |
 | `screen_effects` | `screen_effects`, text | `full`, `reduced`, `off` | `full` |
-| `language` | `language`, text | `auto`, `es`, `en`, `pt_BR` | `auto` |
+| `language` | `language`, text | `auto` or an [active language](project-structure.md#languages) | `auto` |
 
 - Assigning a different valid value updates it, saves the document and emits `changed`, in that order. Assigning the same value does nothing.
 - Assigning an invalid value is a programming fault: it is ignored, and stops a debug build with an assertion.
 - An invalid or missing **stored** value takes its default without affecting the others (FR-SET-004), and nothing is written until the next change.
 - `screen_effects` is stored as text so that reordering the enumeration cannot change its meaning.
+- With one active language nothing changes this property. A stored language that is not active counts as invalid and becomes `auto`.
 - `Settings` only stores *auto*. `App` resolves it to a language (FR-LOC-002).
 
 ### `Records`
@@ -250,7 +252,7 @@ Exactly one of `pending_result` and `pending_error` is set in `ENDING`; `pending
 | Each stored setting replaced by a wrong type, an out-of-range value and nothing: only that one takes its default | Unit | FR-SET-004 |
 | `6.0` is accepted as 6; `6.5` is not | Unit | FR-SET-004 |
 | Restart, exit and failure leave `Records` untouched | Scene | FR-REC-002 |
-| Every definition's texts exist in three languages and respect the lengths | Unit | FR-LOC-001, FR-LOC-004 |
+| Every definition's texts exist in every active language and respect the lengths | Unit | FR-LOC-001, FR-LOC-004 |
 | `Dictionary` does not appear in the signature of a public method, except `LocalStore` and `debug_snapshot` | Review | NFR-MAINT-001 |
 
 ## Verified facts (2026-12-22, Godot 4.7.2)

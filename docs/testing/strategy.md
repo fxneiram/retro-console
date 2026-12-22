@@ -27,7 +27,7 @@ GUT means GUT 9.7.1 on Godot 4.7.2. "Automatic" means at every push (#34).
 | --- | --- | --- | --- | --- | --- |
 | 1 | Unit | GUT | `Settings`, `Records`, `AdPolicy`, `GameRegistry`, `SeedSource`, layout functions | `tests/unit/` | Automatic |
 | 2 | Integration | GUT | `App` with real services, a temporary directory, `MockAdProvider` and the fake game: start, one run, record, new start | `tests/scene/` | Automatic |
-| 3 | Scene-level | GUT | Each screen alone, with fakes: content, signals, sizes and texts in three languages at four sizes | `tests/scene/` | Automatic |
+| 3 | Scene-level | GUT | Each screen alone, with fakes: content, signals, sizes and texts in every active language and the [test language](../architecture/project-structure.md#languages) at four sizes | `tests/scene/` | Automatic |
 | 4 | Game mechanics | GUT | Rules classes, difficulty tables, replays | `tests/games/<id>/` | Automatic |
 | 5 | State machine | GUT | Every cell of the [session table](../architecture/game-lifecycle.md#state-and-event-table) and of the [ad table](../services/advertising.md#states); states of each game | `tests/scene/`, `tests/games/<id>/` | Automatic |
 | 6 | Persistence | GUT | Every row of reading and writing, on real files | `tests/unit/` | Automatic |

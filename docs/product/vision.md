@@ -11,7 +11,7 @@ Revenue comes only from interstitial ads shown between activities, never during 
 
 ## Audience and markets
 
-General audience aged 13 and over, not directed at children (Q-001). United States and Latin America, including Brazil (Q-004). Spanish, English and Brazilian Portuguese (Q-002).
+General audience aged 13 and over, not directed at children (Q-001). The first release is for Spanish-speaking Latin America, in Spanish only. Brazil and the United States may follow, with their languages, when their legal questions are settled (Q-002, Q-004, Q-010).
 
 ### Persona assumptions
 

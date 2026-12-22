@@ -79,7 +79,7 @@ stateDiagram-v2
 FR-LIFE-004, FR-LIB-001, FR-LOC-002, FR-ADS-005, NFR-OFF-001, NFR-PERF-002
 
 1. The user opens the app. *Starting* shows the static splash screen.
-2. The language is taken from the device: any Spanish gives Spanish, any Portuguese gives Brazilian Portuguese, anything else gives English.
+2. The app takes the device's language if it is [active](../architecture/project-structure.md#languages), otherwise Spanish. In the MVP the result is always Spanish.
 3. *Library* appears with five games, each showing "No record yet".
 4. In the background, the app asks the consent provider whether a form is needed. If so, the form follows the timing rule below.
 
@@ -258,7 +258,7 @@ FR-ERR-001, FR-ERR-002, FR-ERR-003, FR-LIB-005, FR-GAME-010
 | ES-08 | No browser for the privacy policy | The address as text | Close | Settings |
 | ES-09 | The privacy options form cannot open | "Privacy options are not available now" | Close | Settings |
 
-ES-06 waits for *Library*, *Ready*, *Paused*, *Settings* or *Result* after its guard, and never appears during *Playing* or *Countdown*. The wording here is indicative; the texts in three languages are in [screens](../design/screens.md#texts).
+ES-06 waits for *Library*, *Ready*, *Paused*, *Settings* or *Result* after its guard, and never appears during *Playing* or *Countdown*. The wording here is indicative; the texts are in [screens](../design/screens.md#texts).
 
 A crash of the whole process is not a flow: Android closes the app and the next launch is UF-02.
 

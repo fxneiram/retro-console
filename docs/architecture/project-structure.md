@@ -34,7 +34,7 @@ res://
 │   └── screens/                ready_screen.*, pause_screen.*, result_screen.*
 ├── services/                   app_services.gd, local_store.gd, settings.gd, records.gd,
 │   │                           record_view.gd, diagnostics.gd, game_registry.gd,
-│   │                           seed_source.gd
+│   │                           seed_source.gd, languages.gd
 │   ├── audio/                  audio_service.gd, buses and players (#19)
 │   └── ads/                    ads_service.gd, ad_policy.gd, ad_provider.gd, ad_units.gd,
 │   │                           mock_ad_provider.gd, ad_mob_provider.gd
@@ -158,11 +158,39 @@ A term of the [glossary](../product/requirements.md#user-facing-terms) takes `UI
 
 ## Texts
 
-One file, `texts/texts.csv`, UTF-8, with the columns `keys,en,es,pt_BR`. The engine converts it into one `.translation` per language; those three are listed once in the project settings, with `en` as fallback.
+One file, `texts/texts.csv`, UTF-8, with one column for the keys and one for each active language. In the MVP: `keys,es`. The engine converts it into one `.translation` per language. Each is listed once in the project settings, with `es` as fallback.
 
 - **Why one file and not one per game.** Each translation file must be listed in `project.godot`. A file per game would change the project settings for every new game.
 - Rows are grouped by prefix. A new game adds its rows at the end.
-- A missing translation shows English and a missing key shows the key itself, both without an error. The test of FR-LOC-001 must therefore read the CSV and require a value in every column.
+- A missing translation shows the fallback language and a missing key shows the key itself, both without an error. The test of FR-LOC-001 must therefore read the CSV and require a value in every column.
+
+### Languages
+
+**The MVP ships in Spanish only and is built for more** (owner, Q-002). The active languages are one constant list, the only place in the code that names a language:
+
+```gdscript
+# services/languages.gd
+class_name Languages
+const ACTIVE: Array[StringName] = [&"es"]      # the first is used when none matches
+```
+
+- **Choosing.** `App` compares the language part of `OS.get_locale()` with the list, so `es_MX` gives `es`. Without a match, the first entry applies.
+- **One reader.** Only `App` reads the constant and passes it to `Settings` when it creates it. `Settings.languages` gives the list to `App` and `SettingsScreen`. A test creates `Settings` with another list and supplies it as one of the [services](component-responsibilities.md#services-supplied-by-a-test).
+- **Names of languages** are texts as well: `UI_LANG_ES` is "Español" in every column.
+
+**No text in code.** Every text that a user can see is a key of `texts.csv`: labels, messages, goals, controls, genres, details, units that are words, and the name shown for a language. Sentences with a value use a placeholder in the text, never joined pieces. Exceptions: game titles, the app title and the publisher, which are proper names; numbers and the symbols `%` and `ms`; licence texts in SC-10; and messages for the log or `Diagnostics`, which no user sees.
+
+**Test language.** A test creates a translation in memory in which each value is its key between `«` and `»`, activates it together with `es`, and opens every screen and game. A visible text without these marks, other than the exceptions, was written in code. This also proves FR-LOC-005.
+
+**Adding a language**
+
+1. Add its column to `texts.csv` with every value, and its `UI_LANG_` row.
+2. List the generated `.translation` in the project settings.
+3. Add it to `Languages.ACTIVE`. The language selector appears by itself with the second one.
+4. Run the tests: missing values, characters missing in the font, and layouts.
+5. Have a native speaker read it. Translate the privacy policy, the consent messages and the store listing.
+
+English and Brazilian Portuguese drafts are in [screens](../design/screens.md#texts) and the [glossary](../product/requirements.md#user-facing-terms). They are not put into the CSV until they are activated.
 
 ## Import, version control and export
 
@@ -198,7 +226,7 @@ Steps 2 to 5 are the only ones that change the app. Removing a game is the same 
 | --- | --- | --- |
 | Dependency table respected | Automated check | NFR-MAINT-001, NFR-MAINT-002, FR-REC-004, FR-ADS-006 |
 | File, folder and class names follow the rules; ID, folder and scene of each game agree | Automated check | NFR-MAINT-001 |
-| Every key in every language; no duplicate key; no key used in code that is missing in the file | Unit | FR-LOC-001 |
+| Every key in every active language; no duplicate key; no key used in code that is missing in the file | Unit | FR-LOC-001 |
 | Exported package without `tests/` and `addons/gut/`, with all listed definitions | Check of its file list (#34) | FR-LIB-001 |
 | A sixth trial game changes only the files of steps 2 to 6 | Review | NFR-MAINT-001 |
 

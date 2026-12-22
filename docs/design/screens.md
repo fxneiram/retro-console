@@ -91,7 +91,7 @@ All games play inside one logical rectangle of **672 × 960 u**, whatever the de
 
 - Layouts reserve width with this budget: number of characters × 0.6 × text size. The [chosen font](visual-system.md#font) has a fixed advance of 0.54.
 - A label may wrap to two lines where this document says so. Text is never cut, shrunk or shortened with an ellipsis.
-- Every screen is checked in Spanish, English and Brazilian Portuguese at 720 × 1120 u (FR-LOC-004).
+- Every screen is checked in every active language at 720 × 1120 u (FR-LOC-004). The MVP has only Spanish; the layouts were planned with the English and Portuguese drafts too, so there is room for them.
 
 ## Screen inventory
 
@@ -251,7 +251,7 @@ Details hold secondary measurements such as accuracy. They are not stored. The g
 | 1 | Music | Selector | 0 to 10 |
 | 2 | Sound effects | Selector | 0 to 10 |
 | 3 | Screen effects | Selector | Full, Reduced, Off |
-| 4 | Language | Selector | Automatic, Español, English, Português (Brasil) |
+| 4 | Language | Selector | *Automatic* and each active language by its own name. **Absent while only one is active**, as in the MVP |
 | 5 | Privacy options | Button | Opens the provider's form. Absent only when the provider says that it is not needed |
 | 6 | Privacy policy | Button | Opens the browser |
 | 7 | Credits | Button | Opens SC-10 |
@@ -261,7 +261,7 @@ A **selector** is 672 × 176 u: the label on the first line, and below it a prev
 
 Default values are in [data models](../architecture/data-models.md#settings).
 
-- **States:** with or without item 5.
+- **States:** with or without item 4; with or without item 5.
 - **Entry:** SC-02 or SC-06. **Exit:** the screen that opened it, by the close button or Back; SC-10; SC-11.
 
 ### SC-10 Credits
@@ -298,7 +298,7 @@ Default values are in [data models](../architecture/data-models.md#settings).
 
 ## Texts
 
-Terms already in the [glossary](../product/requirements.md#user-facing-terms) are not repeated. All are drafts, subject to the same proofreading. Their keys are in [project structure](../architecture/project-structure.md#text-keys). Game goals, controls, genres and detail labels belong to the game specifications.
+Terms already in the [glossary](../product/requirements.md#user-facing-terms) are not repeated. **The MVP ships the Spanish column only**; the others are drafts for later. Their keys are in [project structure](../architecture/project-structure.md#text-keys). Game goals, controls, genres and detail labels belong to the game specifications.
 
 | ID | Use | English | Spanish | Brazilian Portuguese |
 | --- | --- | --- | --- | --- |
@@ -326,7 +326,7 @@ Buttons drawn only with a symbol (settings, pause, library, close, previous, nex
 
 | Check | Method | Requirement |
 | --- | --- | --- |
-| Every screen at 720 × 1120, 720 × 1280, 720 × 1680 and 960 × 1280 u, in three languages: nothing cut, overlapping or outside the safe area | Scene | NFR-COMPAT-002, NFR-COMPAT-003, FR-LOC-004 |
+| Every screen at 720 × 1120, 720 × 1280, 720 × 1680 and 960 × 1280 u, in every active language: nothing cut, overlapping or outside the safe area | Scene | NFR-COMPAT-002, NFR-COMPAT-003, FR-LOC-004 |
 | Every interactive control is at least 112 × 112 u and 16 u from the next | Scene | NFR-ACC-003 |
 | No text is smaller than 32 u | Scene | NFR-ACC-008 |
 | A simulated top margin of 100 u and a bottom margin of 60 u move controls, not backgrounds | Scene | NFR-COMPAT-002 |

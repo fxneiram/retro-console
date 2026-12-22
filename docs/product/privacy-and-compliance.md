@@ -19,9 +19,9 @@ This document sets the data boundaries of the app and lists what remains legally
 | PD-2 | The app neither asks for nor stores an age | Decision |
 | PD-3 | Every ad request, for every user, carries the age treatment `TEEN`, so ads are **not personalized** | **Provisional**, Q-009 |
 | PD-4 | The highest content rating accepted for an ad is `PG` | Provisional; #38 confirms it with the content rating of the app |
-| PD-5 | Only the ad provider's SDKs (ads and consent) transmit data. No analytics, crash reporting or age signal SDK | Decision; age signals **provisional**, Q-010 |
+| PD-5 | Only the ad provider's SDKs (ads and consent) transmit data. No analytics, crash reporting or age signal SDK | Decision; age signals are reconsidered before Brazil or the United States is added |
 | PD-6 | Two consent messages are published: European regulations and US states | Decision |
-| PD-7 | One privacy policy in three languages at one public address | Decision; address and contact are Q-011 |
+| PD-7 | One privacy policy in Spanish at one public address; other languages are added with the app's | Decision; address and contact are Q-011 |
 
 ## Data inventory
 
@@ -158,7 +158,7 @@ Law 15.211/2025 (*ECA Digital*) is in force since 17 March 2026. **Facts** from 
 | Arts. 22 and 26: no profiling of minors for advertising | PD-3 |
 | Art. 14: suppliers receive the age information of the stores. Google says that apps likely to be accessed by minors must take the age range from the store ([Google](https://support.google.com/googleplay/android-developer/answer/6223646?hl=en)) | Q-010 |
 | Art. 20: no loot boxes in games for minors | None exist |
-| Art. 40: a legal representative in Brazil. Art. 39 adapts several duties, including this one, to the size and nature of the service | LQ-1; may decide whether Brazil is a launch market |
+| Art. 40: a legal representative in Brazil. Art. 39 adapts several duties, including this one, to the size and nature of the service | LQ-1; Brazil is not in the first release |
 | Art. 35: fines up to 10 % of the group's income in Brazil, at most R$ 50 million for each infringement | Reason not to guess |
 
 **LGPD**, [Law 13.709/2018](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm). **Facts:** it covers data collected from people in Brazil (art. 3); needs a legal basis (art. 7); demands clear information on purpose, controller, sharing and rights (art. 9); requires the best interest of minors, and parental consent for children (art. 14); forbids making a game depend on more data than strictly necessary (art. 14 §4); gives rights of access and deletion, among others (art. 18); limits international transfers (art. 33); and requires a published data protection contact (art. 41). The [ANPD resolution 2/2022](https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd/resolucao-cd-anpd-no-2-de-27-de-janeiro-de-2022) concerns small operators; it was found but not read. The legal basis for the ad SDK is LQ-3.
@@ -173,7 +173,7 @@ Argentina, Chile, Colombia, Peru and the other countries were **not examined**. 
 
 **Facts:** Google's Play Age Signals API gives an app the age range of some users. The data may be used only for age-appropriate content and experiences required by law, **not for advertising, profiling or analytics**. It works only in apps updated by Google Play. ([Overview](https://developer.android.com/google/play/age-signals/v3/overview))
 
-**Decision (provisional, Q-010): not integrated in the MVP.** Every player gets the same content, which suits the youngest declared group, and the most protective ads we can choose without becoming an app for children. A signal would therefore change nothing inside the app. It would also need another native plugin, and could reveal a user under 13, which starts COPPA duties.
+**Decision: not integrated in the MVP.** Every player gets the same content, which suits the youngest declared group, and the most protective ads we can choose without becoming an app for children. A signal would therefore change nothing inside the app. It would also need another native plugin, and could reveal a user under 13, which starts COPPA duties.
 
 A law may nevertheless demand that the signal be *requested*, whatever the app does with it. If the legal answer is yes, a new issue specifies a component beside `AdsService`, with its own provider interface; games and the session stay unchanged. **Condition:** there is no production release in Brazil or the United States before LQ-1 and LQ-6 are settled, see [without a lawyer](#without-a-lawyer). Texas and California cannot be excluded alone: Google Play documents availability by country or region of the user's account and mentions no option for US states. ([Google](https://support.google.com/googleplay/android-developer/answer/7550024?hl=en))
 
@@ -211,11 +211,11 @@ Provisional answers for the release in #35. They are checked again with the ship
 
 **Fact:** Google Play requires it in the Play Console **and** in the app. The page must be public, active, not limited by region, not editable by visitors and not a PDF. It names the app or the developer of the listing and is clearly labelled as a privacy policy. ([User Data](https://support.google.com/googleplay/android-developer/answer/10144311?hl=en))
 
-**Decision:** one address for all languages, with English, Spanish and Brazilian Portuguese on the same page. The address is one constant of `Shell`. A release build with an empty address fails the release check (#35).
+**Decision:** one address for all languages. The first version is in Spanish; a language added to the app is added to the same page. The address is one constant of `Shell`. A release build with an empty address fails the release check (#35).
 
 The text must contain:
 
-1. The label "Privacy policy", the app name *Faxavi Retro Experience*, the publisher *Faxavi Games* and the date of the last change.
+1. The label "Política de privacidad", the app name *Faxavi Retro Experience*, the publisher *Faxavi Games* and the date of the last change.
 2. Identity, address and privacy contact of the responsible person (Q-011).
 3. The data of the [inventory](#data-inventory): what stays on the device, and what Google receives, why, and a link to Google's own policy.
 4. That ads are not personalized, while PD-3 applies.
@@ -251,7 +251,7 @@ The owner has no budget for legal advice (2026-12-22). The questions stay open; 
 
 1. **Development is not affected.**
 2. **Free official help first.** The FTC invites questions about COPPA at CoppaHotLine@ftc.gov ([FAQ](https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions)), which suits LQ-2. For LQ-1 and LQ-3 the ANPD, and for LQ-5 each national authority, are asked through their public channels; which ones answer such questions was not checked. An answer from staff is guidance, not a guarantee.
-3. **Smaller first release (provisional, Q-010).** Countries whose questions are open are left out and added later. This lowers the exposure and the income. LQ-5 remains for the countries that are included.
+3. **Smaller first release (accepted by the owner, Q-010).** The app starts in Spanish-speaking Latin America. Brazil and the United States are left out and may be added later. This lowers the exposure and the income. LQ-5 remains for the countries that are included.
 4. **The owner may accept a remaining risk**, by country, in a chat with Claude. It is then recorded as accepted, not as resolved.
 
 They do not block development: every answer that we can foresee changes a constant, a console setting, the list of countries or adds one component.

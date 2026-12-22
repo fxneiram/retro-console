@@ -130,7 +130,7 @@ After any of these, the other games still work and the same game can be chosen a
 ## Adding a game
 
 1. Create its folder with the scene, scripts, assets and `definition.tres`.
-2. Add its texts in three languages.
+2. Add its texts in every active language.
 3. Add one line to `GameList`.
 
 The full list of steps is in [project structure](project-structure.md#adding-a-game). No other file of the app changes (NFR-MAINT-001). The shared tests read `GameList`, so they include the new game by themselves; its driver for the [contract tests](contracts.md#contract-tests) belongs to its own tests.
