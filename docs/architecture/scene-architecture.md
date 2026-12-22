@@ -105,11 +105,11 @@ var accepts_input: bool = false        # set only by Screen
 | Root and script | `Node`, `app.gd` |
 | Children in the file | `Services` only |
 | Emits | Nothing |
-| Consumes | Engine notifications for Back, foreground and focus; `Shell.leave_requested`; `Settings` changes, to apply the language |
+| Consumes | Engine notifications for Back and the foreground; `Shell.leave_requested`; `Settings` changes, to apply the language |
 | Dependencies | Creates all services |
 | Entry, exit | Process start, process end |
 
-It translates notifications into `Shell.handle_back()`, `Shell.foreground_lost()` and `Shell.foreground_gained()`, and informs `AudioService`. #16 fixes which notifications are used and how `leave_requested` leaves the app.
+It translates notifications into `Shell.handle_back()`, `Shell.foreground_lost()` and `Shell.foreground_gained()`, and informs `AudioService`. Which notifications are used and how `leave_requested` leaves the app is in [game lifecycle](game-lifecycle.md#foreground-screen-and-back).
 
 ### `Shell`
 
@@ -226,7 +226,7 @@ These are all transitions that `Shell` performs. An event not listed for a state
 | N15 | Any dialog except N12 | `confirmed` or `cancelled` | Free it; restore input below | State below |
 | N16 | Notice allowed | Storage failure pending | Dialog ES-06; clear the pending notice for the rest of the process | Same, with dialog |
 | N17 | Library, no cover or modal | Consent form pending | `AdsService` presents the form | Library |
-| N18 | Library | `leave_requested` | Forward it to `App` | Outside the app |
+| N18 | Library | `leave_requested` | Forward it to `App`, then restore the library's input | Library, in the background |
 
 - **Notice allowed (N16)** means: no modal, and the visible screen is the library, *Settings*, or a session whose last `notice_allowed_changed` was true. *Credits* does not qualify, so the notice appears after it closes.
 - N16 and N17 are evaluated after every other row and when the notice or the form becomes pending. If both apply, N16 goes first.

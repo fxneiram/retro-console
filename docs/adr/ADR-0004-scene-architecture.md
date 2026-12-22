@@ -81,4 +81,4 @@ The base is one variable that holds either the library or a session, and a sessi
 - Scene test: ten taps on library entries in one frame create one session (FR-NAV-005).
 - Automated check: only `App`, `Shell` and `GameSession` refer to `AppServices`.
 - Automated check: `queue_free()` on `self` does not appear in any screen.
-- The leak check of #16 passes for 20 cycles of open and exit (NFR-PERF-004).
+- The [leak check](../architecture/game-lifecycle.md#leak-check) passes for 20 cycles of open and exit (NFR-PERF-004).

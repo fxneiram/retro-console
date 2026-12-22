@@ -2,7 +2,7 @@
 
 - **Issue:** #14
 - **Depends on:** [contracts](contracts.md), [game lifecycle](game-lifecycle.md), [component responsibilities](component-responsibilities.md)
-- **Used by:** [game loading](game-loading.md), #16 (errors), #20 (file format), #22 (ads), #23 (diagnostics), #26 (seeds)
+- **Used by:** [game loading](game-loading.md), #20 (file format), #22 (ads), #23 (diagnostics), #26 (seeds)
 
 This document defines every structure that crosses a component boundary and the single owner of each piece of state. Code blocks are contract illustrations, not product code. **(H)** marks a project hypothesis.
 
@@ -118,7 +118,7 @@ These codes are recorded only and never reach the user as an error of a game:
 | `registry_entry` | `App`, from the list kept by `GameRegistry` | An entry was excluded |
 | `storage_read`, `storage_write` | `LocalStore` reports; `App` records | Reading or writing a file failed. ES-06 is shown separately |
 
-Errors are values, never exceptions, because GDScript has none. The recorder always calls `Diagnostics.record_error(code, message)`. Advertising failures are outcomes of `AdsService`, not errors (#22). #16 completes the handling of each category.
+Errors are values, never exceptions, because GDScript has none. The recorder always calls `Diagnostics.record_error(code, message)`. Advertising failures are outcomes of `AdsService`, not errors (#22). The handling of each category is in [game lifecycle](game-lifecycle.md#errors).
 
 ### `AdsService.Placement` (enumeration)
 

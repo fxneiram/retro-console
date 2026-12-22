@@ -1,6 +1,6 @@
 # Game lifecycle
 
-- **Issue:** #13. Cleanup, Android notifications and error categories are added by #16.
+- **Issues:** #13; #16 for cleanup, foreground, Back, errors and the leak check
 - **Decision:** [ADR-0005](../adr/ADR-0005-game-contract.md)
 - **Depends on:** [user flows](../product/user-flows.md), [scene architecture](scene-architecture.md), [contracts](contracts.md)
 
@@ -136,7 +136,7 @@ The caller is always `GameSession`. "The game" is the `MiniGame` instance.
 | **Finish**: the game emits `finished(result)` | Running | Emit once, as the last statement of that path; emit nothing afterwards | The session shows the result; the instance is freed |
 | **Fail**: the game emits `failed(error)` | From `setup` until the end | As above | The library with a message; no record changes |
 | **Restart** | PAUSED or RESULT | Nothing: there is no such method | The old instance is freed; a new one is initialized and started |
-| **Cleanup** | The instance leaves the tree at any moment after `setup` | Nothing for nodes, timers and tweens it owns; release anything else in `_exit_tree` (#16) | No node, timer, tween or sound of the game remains |
+| **Cleanup** | The instance leaves the tree at any moment after `setup` | Nothing for nodes, timers and tweens it owns; release anything else in `_exit_tree` ([cleanup](#cleanup)) | No node, timer, tween or sound of the game remains |
 
 ### Time
 
@@ -169,6 +169,131 @@ sequenceDiagram
     S->>G: new instance, setup, start()
 ```
 
+## Cleanup
+
+*Issue #16.* Cleanup needs no code in the normal case: whoever created a scene removes and frees it ([ADR-0004](../adr/ADR-0004-scene-architecture.md)), and the engine releases what the scene owns. This checklist states why each item ends and what would break it.
+
+| Item | Ends when | Condition that makes it true |
+| --- | --- | --- |
+| Signals between nodes of a scene, or from a child to its owner | The emitter or the receiver is freed | None; the engine removes both directions |
+| Signals of a service heard by a screen (`Records.changed`, `Settings.changed`, `AdsService`) | The screen is freed | Connect a method of the screen, never a lambda |
+| `Timer` nodes | Their parent leaves the tree | They are children of the scene that uses them. `SceneTree.create_timer` is not used anywhere in the app |
+| Tweens | The bound node is freed; they already halt outside the tree | Created with `create_tween()` of a node. `SceneTree.create_tween` is not used anywhere in the app |
+| Suspended functions (`await`) | The instance is freed; the rest of the function never runs | No cleanup or navigation is placed after an `await`. `Shell` and `GameSession` do not use `await` |
+| Sounds of a run | The run is over, by result, failure or discard | `GameSession` tells `AudioService`, which owns all players (#19) |
+| Pending load | Collected and dropped when it finishes | `GameLoader.cancel()` ([game loading](game-loading.md#behaviour)) |
+| `PackedScene`, textures, resources of the game | The session drops its last reference | Games `preload` only scripts |
+| `RefCounted` objects of a game | The last reference goes | No object refers back to its owner, directly or in a ring |
+| Deferred **conclude** | It runs in the same frame, before the session can be freed | **latch** is the only place that schedules it |
+| `SceneTree.paused`, screen kept on | Entering CLOSED | Both are reset there |
+| Ad event after the session | Ignored | The connection disappears with the session |
+
+A game therefore needs `_exit_tree` only for something outside this table. None of the five planned games is expected to need it. A game may not start threads, open files or use the network, so nothing of that kind has to be ended.
+
+## Foreground, screen and Back
+
+### Android notifications
+
+`App` is the only node that handles these notifications.
+
+| Notification | Android cause | What `App` does |
+| --- | --- | --- |
+| `NOTIFICATION_APPLICATION_FOCUS_OUT` | Activity `onPause` | If the app had the foreground: 1. `Shell.foreground_lost()`; 2. suspend `AudioService` |
+| `NOTIFICATION_APPLICATION_FOCUS_IN` | Activity `onResume` | If the app did not have the foreground: 1. `Shell.refresh_safe_area()`; 2. restore `AudioService`; 3. `Shell.foreground_gained()` |
+| `NOTIFICATION_WM_GO_BACK_REQUEST` | Back gesture or button | `Shell.handle_back()` |
+| `NOTIFICATION_APPLICATION_PAUSED`, `..._RESUMED` | Same callbacks | Nothing. They repeat the first pair, and the order on return depends on the renderer |
+| `NOTIFICATION_WM_WINDOW_FOCUS_OUT`, `..._IN` | Same callbacks | Nothing |
+| `NOTIFICATION_OS_MEMORY_WARNING` | None; iOS only | Nothing. Android reports low memory to the app only by ending it, which is a cold start |
+| `NOTIFICATION_WM_CLOSE_REQUEST` | None; desktop only | Engine default |
+| Picture-in-picture | Never requested by the app | Nothing |
+
+- `App` keeps one `bool`, initially true, so that a repeated notification has no effect.
+- `Shell` passes both foreground calls to the session, if there is one. Nothing else reacts, because the other screens do not change (FR-LIFE-002).
+- **No data is saved here.** Data is written when it changes, so there is nothing left to write and nothing to lose if Android ends the process.
+- Between `onPause` and `onStop` the engine continues to draw frames; from `onStop` until the return, no frame runs. Timers of the app measure frames, so they do not advance while it is hidden.
+- The same notifications arrive on a desktop when the window loses focus, so this path can be tried during development.
+
+### Keeping the screen on
+
+The project setting `display/window/energy_saving/keep_screen_on` is false. `GameSession` calls `DisplayServer.screen_set_keep_on(true)` when it enters PLAYING or COUNTDOWN and `false` when it enters any other state (FR-LIFE-005). No other component calls it.
+
+### Back
+
+The user-visible outcome of every state is in [user flows](../product/user-flows.md#android-back). This table says who produces it. `quit_on_go_back` is false.
+
+| Visible state | Receives it from `Shell` | Reaction |
+| --- | --- | --- |
+| Starting | Nobody; `Shell` does not exist or its library does not accept input | Dropped |
+| Library, also empty | `LibraryScreen` | `leave_requested` (N18) |
+| Loading | `LoadingPanel` | `cancelled` (N5) |
+| Ready, Playing, Countdown, Paused, Result, Ad, ending a run | `GameSession` | *Back* row of the [state table](#state-and-event-table) |
+| Settings | `SettingsScreen` | `closed` (N9) |
+| Credits | `CreditsScreen` | `closed` (N10) |
+| Dialog with two buttons | `DialogPanel` | `cancelled` |
+| Dialog with one button: errors and notices | `DialogPanel` | `confirmed` |
+| Any screen whose `accepts_input` is false | Nobody | Dropped |
+| Consent form, privacy form, ad, browser | Android, not the app | Handled by that surface |
+
+### Leaving the app
+
+**Decision:** Back in the library moves the app to the background and does not end the process.
+
+| Option | Advantages | Disadvantages |
+| --- | --- | --- |
+| **A. `Activity.moveTaskToBack(true)`** | What Android 12 and later do by default for a launcher activity; the next opening is a warm start | One Android call, reached through the engine's `AndroidRuntime` singleton |
+| B. `SceneTree.quit()` | Pure engine API | On Android the engine kills the process, so every return is a cold start |
+
+1. On `leave_requested`, `Shell` forwards the signal and then calls `restore_input()` on the library. The library must work when the user returns, because the process is still alive.
+2. `App` gets the activity from `Engine.get_singleton("AndroidRuntime")` and runs `moveTaskToBack(true)` on the Android UI thread, with the pattern of the Godot documentation (`runOnUiThread`).
+3. If the engine has no such singleton, as on a desktop or in tests, `App` calls `SceneTree.quit()`.
+4. Android then sends the ordinary *foreground lost*. A second Back before that repeats step 2 without harm.
+
+## Errors
+
+A failure is **recoverable** when the user can continue in the same process. Every category except the last two is.
+
+| Category | Examples | Detected by | Handled by | User sees | Recorded code |
+| --- | --- | --- | --- | --- | --- |
+| Game cannot be opened | Scene fails to load; wrong root; `failed` before the first run | `GameLoader`, `GameSession`, the game | `Shell`, N4 and N7: record, return to the library | ES-04 | `load_failed`, `contract`, `game_…` |
+| Run cannot continue | `failed` during a run; invalid result; next instance cannot be prepared | `GameSession`, the game | **latch**, **conclude**; then `Shell`, N7 | ES-05 | `game_…`, `invalid_result`, `contract` |
+| Registry | Damaged or incomplete definition | `GameRegistry` | `App` records; the entry is excluded | ES-03, or ES-02 if none remain | `registry_entry` |
+| Storage | File unreadable; write fails | `LocalStore` | `App` records; the owner of the data continues in memory; `Shell` shows the notice, N16 | ES-06, once per process; TX-09 after *Erase records* | `storage_read`, `storage_write` |
+| Stored value | Wrong type or range | `Settings`, `Records` | The same component: default value, or entry dropped | Nothing | none |
+| Advertising | No ad, no network, no consent, ad does not open | `AdsService` | `AdsService`; the session continues | ES-07: nothing | none; counted by #23 |
+| External surface | No browser; privacy form does not open | `OS.shell_open` result; `AdsService` | `Shell`, N13 and N14 | ES-08, ES-09 | none |
+| Programming fault that is detected | *Illegal* event; missing `setup`; invalid setting value | The component that receives it | Ignored; an assertion stops a debug build | Nothing | `illegal_event` for the state table, otherwise none |
+| Programming fault that is not detected | Error inside a GDScript function | The engine: it leaves the function and prints an error | Nobody; not catchable in GDScript | Unpredictable. A run can still be left through *Pause* | none |
+| Process death | Crash; Android ends the process | Android | Next start is a cold start | *Library* | none |
+
+Rules:
+
+1. **One recorder.** The component in *Handled by* that says "records" calls `Diagnostics.record_error` once. `GameError` objects travel upward by signal; intermediate components do not record them.
+2. **No retry.** A failed operation is repeated only if the user repeats the action. Advertising has its own rule (#22).
+3. **No error during an error.** `Diagnostics` never reports its own failure except through `LocalStore`, and a failure to write it does not produce another recorded error in the same write (#20, #23).
+4. The text shown never contains `code` or `message` (FR-ERR-001).
+5. The first failure decides. Once CLOSED or ENDING is reached, later reports change nothing.
+
+## Leak check
+
+*NFR-PERF-004.* An automated scene test in a debug build, and once per release on the reference device with a debug APK. Release builds do not report orphan nodes or static memory.
+
+**One cycle:** library, choose the game, *Ready*, *Play*, run for 120 frames, *Pause*, *Library*, then wait until 30 frames after the library accepts input.
+
+**Procedure** for each game: 1. Do one cycle. 2. Read the baseline. 3. Do 19 more cycles. 4. Read again.
+
+| Measure | Source | Pass |
+| --- | --- | --- |
+| Orphan nodes | `Node.get_orphan_node_ids()` | Empty at both readings |
+| Nodes in the tree | `Performance.OBJECT_NODE_COUNT` | Equal |
+| Objects | `Performance.OBJECT_COUNT` | At most 9 more. One object lost per cycle would give 19 |
+| Resources | `Performance.OBJECT_RESOURCE_COUNT` | Equal |
+| Static memory | `Performance.MEMORY_STATIC` | At most 5 MB more (H) |
+| Game scene | `ResourceLoader.has_cached(scene_path)` | False at both readings |
+
+**Other exits.** The same check runs with a fake game for each other way out, because each frees different objects: *Library* from *Ready*; *Restart* and then exit; *Library* from *Result*; *Play again* and then exit; `failed` in `setup` and during a run; Back during *Loading*. For the last one, wait until the loader has no pending path.
+
+If the test fails, `Node.print_orphan_nodes()` and starting with `--verbose`, which lists leaked objects at exit, help to find the cause.
+
 ## Validation
 
 | Check | Method | Requirement |
@@ -179,3 +304,36 @@ sequenceDiagram
 | Restart, exit and failure never call `Records` | Unit | FR-REC-002 |
 | The five situations of *Leaving an ad* | Scene | FR-ADS-003, FR-LIFE-001 |
 | After CLOSED the tree is not paused | Scene | FR-NAV-001 |
+
+Validation of #16:
+
+| Check | Method | Requirement |
+| --- | --- | --- |
+| Leak check, all five games and all exits | Scene, Device | NFR-PERF-004 |
+| `FOCUS_OUT` twice, then `FOCUS_IN` twice, sent to `App`: one call of each kind | Scene | FR-LIFE-001 |
+| `FOCUS_OUT` in every state of the app gives the result of the user flows | Scene | FR-LIFE-001, FR-LIFE-002 |
+| `screen_set_keep_on` is requested as stated in every session state | Scene, Device | FR-LIFE-005 |
+| Back in every row of the *Back* table | Scene, Device | FR-NAV-002 |
+| Back in the library, return: the library accepts a tap and no dialog or ad appears | Device | FR-NAV-004 |
+| Each error category produces its message and at most one record | Scene | FR-ERR-001, FR-GAME-010 |
+| `create_timer`, `SceneTree.create_tween` and, in `shell.gd` and `game_session.gd`, `await` do not appear | Review, automated search | NFR-PERF-004 |
+
+## Verified facts (2026-12-22, Godot 4.7.2)
+
+**From source and documentation**
+
+- On `onPause` the engine sends `FOCUS_OUT`, pauses its audio driver, and then sends `PAUSED`. On return the Vulkan view sends `RESUMED` and then `FOCUS_IN`; the OpenGL view sends `FOCUS_IN` first and `RESUMED` with the next frame. Before the engine has finished its setup, both pairs are dropped. ([GodotVulkanRenderView](https://github.com/godotengine/godot/blob/4.7.2-stable/platform/android/java/lib/src/main/java/org/godotengine/godot/GodotVulkanRenderView.java), [GodotGLRenderView](https://github.com/godotengine/godot/blob/4.7.2-stable/platform/android/java/lib/src/main/java/org/godotengine/godot/GodotGLRenderView.java), [GodotRenderer](https://github.com/godotengine/godot/blob/4.7.2-stable/platform/android/java/lib/src/main/java/org/godotengine/godot/gl/GodotRenderer.java), [os_android.cpp](https://github.com/godotengine/godot/blob/4.7.2-stable/platform/android/os_android.cpp))
+- The render thread runs queued events before it checks whether it must stop, so `FOCUS_OUT` is delivered even when `onStop` follows at once. ([VkThread](https://github.com/godotengine/godot/blob/4.7.2-stable/platform/android/java/lib/src/main/java/org/godotengine/godot/vulkan/VkThread.kt))
+- `NOTIFICATION_OS_MEMORY_WARNING` exists only on iOS. ([Node](https://github.com/godotengine/godot/blob/4.7.2-stable/doc/classes/Node.xml))
+- When Android quits the engine, the process is killed. ([ProcessPhoenix](https://github.com/godotengine/godot/blob/4.7.2-stable/platform/android/java/lib/src/main/java/org/godotengine/godot/utils/ProcessPhoenix.java))
+- Android 12 and later move a root launcher activity to the background on Back instead of finishing it, and Google recommends the same for apps that handle Back themselves. ([Android 12](https://developer.android.com/about/versions/12/behavior-changes-all)) `moveTaskToBack(true)` works for any activity of the task. ([Activity](https://developer.android.com/reference/android/app/Activity))
+- `AndroidRuntime` gives GDScript the activity, and the documentation shows how to run a callable on the UI thread. ([Godot documentation](https://github.com/godotengine/godot-docs/blob/4.7/tutorials/platform/android/javaclasswrapper_and_androidruntimeplugin.rst))
+- Orphan nodes and static memory are reported only in debug builds. ([Performance](https://github.com/godotengine/godot/blob/4.7.2-stable/doc/classes/Performance.xml))
+
+**Observed** in a disposable project outside this repository, on the official Linux build without a display. An instance with a looping tween, a running `Timer` and a function suspended in `await` was removed and freed 20 times.
+
+- After the removal neither the timer nor the tween ran again, and the suspended function did not continue; no error was printed.
+- Between cycle 1 and cycle 20 the counts of objects, resources and nodes were equal, and static memory grew by 480 bytes.
+- A deliberately lost node appeared as one orphan. A deliberate reference ring did not, but raised the object count by one. The leak check therefore needs both measures.
+
+**Assumptions for the device test (#3):** `moveTaskToBack` works from the engine as described, and the return is warm. The engine's manifest does not list `fontScale` among the changes it handles, so changing Android's font size while the app lives may recreate the activity; #32 checks the result.

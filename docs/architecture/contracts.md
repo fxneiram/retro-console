@@ -81,6 +81,7 @@ A result is **valid** when it is not null, the score is between 0 and 9,999,999,
 | `Timer` nodes, `create_tween()` of its own nodes, `delta` | `SceneTree.create_timer`, `SceneTree.create_tween`, the system clock | They ignore the pause or outlive the game |
 | One `RandomNumberGenerator` seeded with `run_seed` | `randi`, `randf`, `randomize`, `Array.shuffle`, `Array.pick_random` | Not reproducible (FR-GAME-009) |
 | `preload` of its own scripts; assets named in its scenes and resources | `preload` or `load` of anything else | A preloaded asset stays in memory for the whole process ([ADR-0007](../adr/ADR-0007-game-loading.md)) |
+| Memory only | Threads, files, `user://`, network | Nothing to end when the run is discarded; FR-DIAG-002 |
 | `sound_requested` | Its own audio players, `AudioServer` | Levels and pause belong to `AudioService` (#19) |
 | Physics inside the playfield | `SceneTree.paused`, `process_mode`, `Engine.time_scale`, project or window settings | Owned by the session or fixed |
 | Logical coordinates 672 × 960 | The display size or safe area | Equal conditions on every device |

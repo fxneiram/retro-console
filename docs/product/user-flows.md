@@ -175,7 +175,7 @@ If *Settings* was opened from *Paused*, the run continues unaffected. When it en
 
 FR-NAV-004, FR-ADS-002
 
-Back in *Library* leaves the app without a dialog or an ad. Whether Android keeps the process or not, the next launch shows *Library*. #16 chooses between ending the process and moving it to the background.
+Back in *Library* leaves the app without a dialog or an ad. The app moves to the background and the process stays alive ([decision](../architecture/game-lifecycle.md#leaving-the-app)). Whether Android keeps the process or not, the next launch shows *Library*.
 
 **End state:** outside the app. **On failure:** none; there is nothing left to save.
 

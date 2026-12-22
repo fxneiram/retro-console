@@ -18,8 +18,8 @@ Mirrors section 11 of the [charter](agent-charter.md). Tick an item only with a 
 - [x] Game loading and unloading: [game loading](../architecture/game-loading.md)
 - [ ] Cross-component contracts
 - [x] Data models: [data models](../architecture/data-models.md)
-- [ ] Error handling
-- [ ] Resource management
+- [x] Error handling: [game lifecycle](../architecture/game-lifecycle.md#errors)
+- [x] Resource management: [cleanup](../architecture/game-lifecycle.md#cleanup), [game loading](../architecture/game-loading.md#release)
 - [ ] ADRs for major decisions
 
 ## Games
