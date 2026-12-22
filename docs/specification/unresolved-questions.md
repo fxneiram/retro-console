@@ -4,7 +4,9 @@ Only decisions that need the product owner. Technical questions belong in issues
 
 ## Open
 
-None.
+| ID | Question | Provisional value in use | Effect of a different answer |
+| --- | --- | --- | --- |
+| Q-008 | Is it acceptable that the MVP does not support screen readers (TalkBack)? Godot 4.7.2 has no screen reader support on Android. | Yes. The MVP ships with contrast, touch size, reduced effects and non-colour cues, and #38 mentions the limitation where the store listing asks. | Supporting it would need a custom Android plugin or a later engine version that supports it, so scope, ADR-0001 and the schedule would change. |
 
 ## Answered by the owner
 

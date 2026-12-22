@@ -3,11 +3,11 @@
 Mirrors section 11 of the [charter](agent-charter.md). Tick an item only with a link to evidence.
 
 ## Product
-- [ ] All MVP requirements documented
+- [x] All MVP requirements documented: [requirements](../product/requirements.md)
 - [ ] All user flows defined
 - [ ] All screens specified
-- [ ] All requirements have acceptance criteria
-- [ ] Out-of-scope functionality explicit
+- [x] All requirements have acceptance criteria: [requirements](../product/requirements.md)
+- [x] Out-of-scope functionality explicit: [requirements](../product/requirements.md#out-of-scope-for-the-mvp)
 
 ## Architecture
 - [ ] Project structure
