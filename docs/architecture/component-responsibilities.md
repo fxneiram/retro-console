@@ -55,7 +55,7 @@ Each step finishes before the next one begins. No failure stops the start.
 | 5 | Load and validate `GameRegistry` | Skip invalid entries (FR-LIB-005); if none remain, show the empty library (FR-ERR-003) |
 | 6 | Create `AudioService` and apply levels | Continue without sound |
 | 7 | Create `AdsService` without contacting the provider | Continue without ads |
-| 8 | Create the shell, which shows the library | Not recoverable: this is a packaging fault that the start-up test must catch |
+| 8 | Create `Shell` with the `AppServices` holder ([ADR-0004](../adr/ADR-0004-scene-architecture.md#the-service-bundle)); it shows the library | Not recoverable: this is a packaging fault that the start-up test must catch |
 | 9 | After the library's first frame, start consent and ad initialization | Continue without ads (FR-ADS-003, FR-ADS-005) |
 
 Step 9 comes last so that network and SDK work cannot delay the first screen (NFR-PERF-002) or block offline use (NFR-OFF-001).
@@ -80,10 +80,10 @@ A test does the same with fakes and needs no global preparation.
 
 | Candidate from the charter | Outcome | Reason |
 | --- | --- | --- |
-| Console Shell | Not a service | It is the visible scene tree under `App`; #12 defines it |
-| Game Session Manager, Game Lifecycle Manager | Not process-lifetime | Their state belongs to one open game and must end with it; #12 and #13 define the owner |
+| Console Shell | Not a service | It is `Shell`, the scene under `App` that owns navigation; see [scene architecture](scene-architecture.md) |
+| Game Session Manager, Game Lifecycle Manager | Merged into `GameSession`, not process-lifetime | Their state belongs to one open game and must end with it; see [game lifecycle](game-lifecycle.md) |
 | Game Loader | Not process-lifetime | Loading matters only while a game opens; #15 |
-| Game Result Processor | No component | Processing is one short sequence, submit to `Records` and record in `Diagnostics`, done by the session owner |
+| Game Result Processor | No component | Processing is one short sequence, submit to `Records` and record in `Diagnostics`, done by `GameSession` |
 | Local Storage Manager | Kept as `LocalStore` | Reduced to file access so that it holds no domain rules |
 | Audio Manager, Ads Manager | Kept as services | See the table above |
 | Input Manager | Not a service for now | No state needs to outlive a screen; #17 makes the final decision |
