@@ -15,7 +15,7 @@ Mirrors section 11 of the [charter](agent-charter.md). Tick an item only with a 
 - [x] Autoload responsibilities: [ADR-0003](../adr/ADR-0003-autoload-strategy.md)
 - [ ] Component ownership
 - [x] Game lifecycle: [game lifecycle](../architecture/game-lifecycle.md)
-- [ ] Game loading and unloading
+- [x] Game loading and unloading: [game loading](../architecture/game-loading.md)
 - [ ] Cross-component contracts
 - [x] Data models: [data models](../architecture/data-models.md)
 - [ ] Error handling

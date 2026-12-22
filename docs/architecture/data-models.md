@@ -2,7 +2,7 @@
 
 - **Issue:** #14
 - **Depends on:** [contracts](contracts.md), [game lifecycle](game-lifecycle.md), [component responsibilities](component-responsibilities.md)
-- **Used by:** #15 (registration), #16 (errors), #20 (file format), #22 (ads), #23 (diagnostics), #26 (seeds)
+- **Used by:** [game loading](game-loading.md), #16 (errors), #20 (file format), #22 (ads), #23 (diagnostics), #26 (seeds)
 
 This document defines every structure that crosses a component boundary and the single owner of each piece of state. Code blocks are contract illustrations, not product code. **(H)** marks a project hypothesis.
 
@@ -105,7 +105,7 @@ Any failure that prevents opening a game or ends a run.
 
 | Code | Raised by | Condition | User sees |
 | --- | --- | --- | --- |
-| `load_failed` | Loader (#15) | The scene cannot be loaded or is not a scene | ES-04 |
+| `load_failed` | `GameLoader` | The scene cannot be loaded or is not a scene | ES-04 |
 | `contract` | `GameSession` | The root is not a `MiniGame` | ES-04 or ES-05 |
 | `invalid_result` | `GameSession` | A result fails validation | ES-05 |
 | `game_…` | A game, through `failed` | Listed in that game's specification | ES-04 or ES-05 |
@@ -208,7 +208,7 @@ Exactly one component may change each item. "Read by" lists everyone else who se
 | State | Owner | Lifetime | Read by |
 | --- | --- | --- | --- |
 | Valid game definitions and their order | `GameRegistry` | Process, fixed after start | `Shell`, screens, `GameSession` |
-| Loads in progress and the wanted one | Loader (#15) | Process | None; it emits a signal |
+| Loads in progress and the wanted one | [`GameLoader`](game-loading.md#state) | Process | None; it emits a signal |
 | Setting values | `Settings` | Stored | Screens, `App`, `AudioService`, `GameSession`, effects (#8) |
 | Current locale of the engine | `App` | Process | Engine |
 | Best scores | `Records` | Stored | `LibraryScreen`, `GameSession` |
@@ -258,4 +258,4 @@ Exactly one of `pending_result` and `pending_error` is set in `ENDING`; both are
 - JSON text has no integer type, and the engine's parser produces `float` for every number. ([JSON](https://github.com/godotengine/godot/blob/4.7.2-stable/doc/classes/JSON.xml), [json.cpp](https://github.com/godotengine/godot/blob/4.7.2-stable/core/io/json.cpp)) Also observed by running 4.7.2: `9999999` returned as `TYPE_FLOAT` and converted back exactly.
 - `RefCounted` objects in a reference cycle are not freed. No model here refers back to its owner. ([RefCounted](https://github.com/godotengine/godot/blob/4.7.2-stable/doc/classes/RefCounted.xml))
 - `@export_file_path` stores a raw path, while `@export_file` stores a UID. ([@GDScript](https://github.com/godotengine/godot/blob/4.7.2-stable/modules/gdscript/doc_classes/%40GDScript.xml))
-- Loading a definition that names its scene by path does not load the scene. Observed by running 4.7.2; the experiment is documented with #15.
+- Loading a definition that names its scene by path does not load the scene. Observed by running 4.7.2; see [the experiment](game-loading.md#experiment).

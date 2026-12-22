@@ -14,12 +14,12 @@ None. The process-lifetime components below belong to `App`, the main scene.
 | Component | Type | Why it lives for the whole process | State it owns | Depends on | API | Detail |
 | --- | --- | --- | --- | --- | --- | --- |
 | `LocalStore` | RefCounted | One owner of file access prevents conflicting writes | File paths and write status; no domain data | none | read document, write document, report failure | #20 |
-| `Settings` | RefCounted | Used by every screen and by audio | The current setting values | `LocalStore` | read value, change value, signal when changed | #14, #20 |
-| `Records` | RefCounted | Shown in the library and compared after every run | Best score per game | `LocalStore` | get record, submit result, erase all | #14, #20 |
+| `Settings` | RefCounted | Used by every screen and by audio | The current setting values | `LocalStore` | read value, change value, signal when changed | [Data models](data-models.md#settings), #20 |
+| `Records` | RefCounted | Shown in the library and compared after every run | Best score per game | `LocalStore` | get record, submit score, erase all | [Data models](data-models.md#records), #20 |
 | `Diagnostics` | RefCounted | Counts across screens and runs | Bounded counters and recent errors | `LocalStore` | record event, record error, erase all | #23 |
 | `AudioService` | Node | Music continues across screens; owns bus levels | Current music and bus levels | `Settings` | play music, play effect, stop, suspend, restore | #19 |
 | `AdsService` | Node | Loading and frequency history span many runs | Provider, readiness, frequency history, consent status | `Diagnostics`, ad provider, clock | initialize, may show, show, open privacy options, signal when closed | #22 |
-| `GameRegistry` | Resource | Immutable list used by the library and the loader | The ordered game definitions; read-only at run time | none | list games, find by ID | #15 |
+| `GameRegistry` | RefCounted | Immutable list used by the library | The ordered valid definitions; fixed after start | none | list games, find by ID, list rejected entries | [Game loading](game-loading.md#registration) |
 
 The seven dependencies contain no cycle: `LocalStore` and `GameRegistry` depend on nothing, `Settings`, `Records` and `Diagnostics` depend only on `LocalStore`, and the two nodes depend only on those, the ad provider and the clock.
 
@@ -52,7 +52,7 @@ Each step finishes before the next one begins. No failure stops the start.
 | 2 | Create `Settings` and load values | Use defaults for the affected fields (FR-SET-004) |
 | 3 | Apply the language (FR-LOC-002) | Use English |
 | 4 | Create `Records` and `Diagnostics` and load them | Start empty, following the recovery rules of #20 |
-| 5 | Load and validate `GameRegistry` | Skip invalid entries (FR-LIB-005); if none remain, show the empty library (FR-ERR-003) |
+| 5 | Create `GameRegistry` from `GameList`; record its rejected entries in `Diagnostics` | Skip invalid entries (FR-LIB-005); if none remain, show the empty library (FR-ERR-003) |
 | 6 | Create `AudioService` and apply levels | Continue without sound |
 | 7 | Create `AdsService` without contacting the provider | Continue without ads |
 | 8 | Create `Shell` with the `AppServices` holder ([ADR-0004](../adr/ADR-0004-scene-architecture.md#the-service-bundle)); it shows the library | Not recoverable: this is a packaging fault that the start-up test must catch |
@@ -82,7 +82,7 @@ A test does the same with fakes and needs no global preparation.
 | --- | --- | --- |
 | Console Shell | Not a service | It is `Shell`, the scene under `App` that owns navigation; see [scene architecture](scene-architecture.md) |
 | Game Session Manager, Game Lifecycle Manager | Merged into `GameSession`, not process-lifetime | Their state belongs to one open game and must end with it; see [game lifecycle](game-lifecycle.md) |
-| Game Loader | Not process-lifetime | Loading matters only while a game opens; #15 |
+| Game Loader | Not a service; `GameLoader`, a permanent child of `Shell` | Only `Shell` uses it, but a cancelled load can outlive *Loading*; see [game loading](game-loading.md) |
 | Game Result Processor | No component | Processing is one short sequence, submit to `Records` and record in `Diagnostics`, done by `GameSession` |
 | Local Storage Manager | Kept as `LocalStore` | Reduced to file access so that it holds no domain rules |
 | Audio Manager, Ads Manager | Kept as services | See the table above |

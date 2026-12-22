@@ -50,7 +50,7 @@ Only `GameSession` calls them, except the last. Conditions are in [lifecycle ope
 | --- | --- | --- |
 | `score_changed` | The current total, not a difference | 0 to 9,999,999; emitted when the value changes |
 | `status_changed` | One secondary value for the centre of the HUD, such as time left | `label_key` is a translation key of the game, with at most 12 characters in each language; `value` has at most 10 characters and no words. Optional. The session draws it |
-| `sound_requested` | A sound effect should play now | `cue` is a name that the game's definition declares (#15, #19) |
+| `sound_requested` | A sound effect should play now | `cue` is a name that the game's definition declares in `sound_cues` ([data models](data-models.md#gamedefinition-resource), #19) |
 | `finished` | The run ended by its rules | Once. The score equals the last `score_changed`, or 0 |
 | `failed` | The run cannot continue | Once, instead of `finished` |
 
@@ -80,6 +80,7 @@ A result is **valid** when it is not null, the score is between 0 and 9,999,999,
 | Its own nodes, scenes and resources; shared read-only assets | Any service, `Shell`, `GameSession`, or a lookup above its own root | FR-REC-004, FR-ADS-006 |
 | `Timer` nodes, `create_tween()` of its own nodes, `delta` | `SceneTree.create_timer`, `SceneTree.create_tween`, the system clock | They ignore the pause or outlive the game |
 | One `RandomNumberGenerator` seeded with `run_seed` | `randi`, `randf`, `randomize`, `Array.shuffle`, `Array.pick_random` | Not reproducible (FR-GAME-009) |
+| `preload` of its own scripts; assets named in its scenes and resources | `preload` or `load` of anything else | A preloaded asset stays in memory for the whole process ([ADR-0007](../adr/ADR-0007-game-loading.md)) |
 | `sound_requested` | Its own audio players, `AudioServer` | Levels and pause belong to `AudioService` (#19) |
 | Physics inside the playfield | `SceneTree.paused`, `process_mode`, `Engine.time_scale`, project or window settings | Owned by the session or fixed |
 | Logical coordinates 672 × 960 | The display size or safe area | Equal conditions on every device |

@@ -15,6 +15,7 @@ root (Window)
 └── App                    Node, process mode ALWAYS, main scene
     ├── Services           Node; holds AudioService and AdsService
     └── Shell              Control, full display
+        ├── GameLoader     Node; loads game scenes, see game-loading.md
         ├── Background     Control, full display (#7)
         ├── ScreenColumn   SafeColumn
         │   ├── base       [1]    LibraryScreen or GameSession
@@ -118,7 +119,7 @@ It translates notifications into `Shell.handle_back()`, `Shell.foreground_lost()
 | Root and script | `Control`, `shell.gd` |
 | Dependencies | `setup(services: AppServices)` |
 | Emits | `leave_requested()` |
-| Consumes | All signals of the scenes it creates; storage failure from `LocalStore`; result of the loader (#15); pending consent from `AdsService` (#22) |
+| Consumes | All signals of the scenes it creates; storage failure from `LocalStore`; `loaded` and `failed` of [`GameLoader`](game-loading.md#loading); pending consent from `AdsService` (#22) |
 | State | `base`, `covers`, `modal`, last played game ID, one pending storage notice |
 | Entry, exit | Step 8 of the [initialization order](component-responsibilities.md#initialization-order); process end |
 
@@ -241,7 +242,7 @@ These are all transitions that `Shell` performs. An event not listed for a state
 1. `play_requested` comes only from `LibraryScreen`, which stops accepting input after its first signal. Ten taps in one frame produce one load.
 2. A session is created only in N3, only from *Loading*, and only after the library has left the single `base` position.
 3. `GameSession` creates a game only after its `game` position has been emptied by `remove_child`. A freed game may exist until the end of the frame, but outside the tree, where it receives neither processing nor input.
-4. A cancelled load cannot deliver a scene: #15 must guarantee that no result arrives after `cancel`. `Shell` also ignores results outside *Loading*.
+4. A cancelled load cannot deliver a scene: [`GameLoader`](game-loading.md#behaviour) emits nothing after `cancel`. `Shell` also ignores results outside *Loading*.
 
 ## Validation
 

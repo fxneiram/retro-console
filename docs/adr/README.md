@@ -9,3 +9,5 @@ Statuses: **Proposed** (not yet binding), **Accepted**, **Superseded**. New reco
 | [ADR-0003](ADR-0003-autoload-strategy.md) | No Autoloads; one composition root injects dependencies | Accepted |
 | [ADR-0004](ADR-0004-scene-architecture.md) | Persistent shell with owned, swapped screens | Accepted |
 | [ADR-0005](ADR-0005-game-contract.md) | Games extend one abstract class; one instance per run | Accepted |
+| [ADR-0006](ADR-0006-game-registration.md) | An explicit list of definition files registers the games | Accepted |
+| [ADR-0007](ADR-0007-game-loading.md) | Threaded loading of one game scene, released with its session | Accepted |
