@@ -22,4 +22,4 @@ Snapshot rewritten at the end of every run. History is in #1.
 
 ## Owner input
 
-Q-001 to Q-006 were answered on 2026-12-22. Q-007 is open with a working default.
+Q-001 to Q-007 were answered on 2026-12-22. No owner question is open.
