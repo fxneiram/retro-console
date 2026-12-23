@@ -2,7 +2,7 @@
 
 - **Issue:** #34
 - **Depends on:** [ADR-0001](../adr/ADR-0001-godot-version.md), [ADR-0011](../adr/ADR-0011-test-framework.md), [ADR-0012](../adr/ADR-0012-android-build.md), [project structure](../architecture/project-structure.md), [testing strategy](../testing/strategy.md), [test cases](../testing/test-cases.md)
-- **Used by:** #35 (signing, versions, release)
+- **Used by:** #35 (signing, versions, release: [release process](../android/release-process.md))
 
 This document applies from the day the owner authorizes development. Until then **no file named here exists**, no workflow is active, and work follows the [operating notes](../specification/operating-notes.md). **(H)** marks a project hypothesis.
 
@@ -29,7 +29,7 @@ One owner and one coding agent need three things: the same tools everywhere, a c
 | Work | A short branch from `develop`: `<type>/<issue>-<words>`, for example `feat/52-reflex-grid-rules`. One issue for each branch |
 | Entry | A pull request with green checks, merged by **squash**; the branch is deleted. Its description names the issue, the requirements and what was tested by hand |
 | Documents only | May go to `develop` directly, as now |
-| Release | A tag `v<version name>` on a commit of `develop` (#35) |
+| Release | A tag `v<version name>` on a commit of `develop` ([versions](../android/release-process.md#versions)) |
 | Correction of a released version | From `develop`, like any change. Only if `develop` contains something that cannot be released yet, a branch `fix/…` starts at the tag |
 | Never | Force-push to `develop`; merge with a red or missing check |
 
@@ -76,6 +76,7 @@ A single exception uses `@warning_ignore` with a comment that gives the reason. 
 | Godot export templates | 4.7.2-stable, 1.28 GB | SHA-512 `ca4d71c4…ccb84079` from the same list; not downloaded |
 | GUT | 9.7.1 | Copy in `addons/gut/` |
 | Ad plugin | 5.1.0 ([ADR-0002](../adr/ADR-0002-ad-provider.md)) | Copy in `addons/` |
+| bundletool | 1.18.3, for bundles only | SHA-256 `a099cfa1…1028e29` of the file downloaded on 2026-12-23 |
 | gdtoolkit | 4.8.0, Python 3.11 or later | `pip` with hashes, own virtual environment |
 | Runner | `ubuntu-24.04`, never `ubuntu-latest` | Label. GitHub changes its contents; the log prints the image version |
 | Java | 17 | `JAVA_HOME_17_X64` of the runner |
@@ -132,15 +133,15 @@ At 8 minutes for a run (H) that is 250 runs in a month, about 8 a day. No paymen
 
 | # | Step |
 | --- | --- |
-| 1 | Refuse a working copy with changes. For a tag: its name must equal `v` and `version/name` of the presets |
+| 1 | Refuse a working copy with changes. For a tag: its name must equal `v` and the project setting `application/config/version` |
 | 2 | `setup.sh` with the export templates; set `JAVA_HOME` to Java 17 and `ANDROID_HOME` |
 | 3 | Delete `android/`; import as in the checks |
 | 4 | `godot --headless --install-android-build-template --export-release release_check <file>` with the three `GODOT_ANDROID_KEYSTORE_RELEASE_…` variables of the temporary key |
 | 5 | Examine the APK: RV-01 with `aapt2 dump badging` and `xmltree`; RV-02 with `aapt2 dump permissions`; RV-03 with its file list; alignment with `zipalign -c -P 16 -v 4` |
 | 6 | Write the file, its SHA-256 and a text with commit, `versions.env`, runner image, permissions and sizes. Keep them for 14 days |
 
-- **This automates RV-01 to RV-03 for `release_check`.** For the `store` bundle they are repeated at the release with `bundletool` (#35), because that is the file that users receive.
-- **The `store` bundle is never built on GitHub.** It needs the upload key, and the key stays with the owner. `ci/package.sh store` builds it on the owner's computer; #35 defines how.
+- **This automates RV-01 to RV-03 for `release_check`.** For a bundle (`closed_test`, `store`) they are repeated at the [release](../android/release-process.md#b-bundle) with `bundletool`, because that is the file that users receive.
+- **The bundles are never built on GitHub.** They need the upload key, and the key stays with the owner. `ci/package.sh closed_test` or `store` builds them on the owner's computer, asks for the key, and [deletes the copy that the engine makes of it](../android/release-process.md#no-secret-in-the-repository).
 - An APK of this job cannot be installed over one with another signature. The older one is uninstalled first, which erases its records.
 - `dev` and `device_tests` are exported on the computer that is connected to the phone.
 
@@ -155,7 +156,7 @@ faxavi-retro_1.0.0_7_release-check_3f9c2ab.apk
 
 - `<commit>` is the first 7 characters. Next to each file lies the same name with `.sha256` and `.txt`.
 - The preset is written with hyphens. A file without this name is never uploaded to Google Play.
-- Version name and code come from the presets; how they advance is in #35.
+- The name comes from the project setting, the code from the presets; [how they advance](../android/release-process.md#versions).
 
 ## Reproducibility
 
@@ -166,7 +167,7 @@ faxavi-retro_1.0.0_7_release-check_3f9c2ab.apk
 3. The build writes no date, user name or path into the app. The commit is in the file name and the text, not in the app.
 4. The comparison is made with the project data: `--export-pack` of the same commit must give the same SHA-256. *Observed:* two exports of a small project on the same computer were identical.
 5. Equal APK or AAB files, byte for byte, are **not** promised: signature and Gradle may differ.
-6. For each release the `.txt`, the SHA-256 and the tag are kept (#35).
+6. For each release the `.txt`, the SHA-256 and the tag are [kept](../android/release-process.md#e-afterwards).
 
 ## Daily work
 
@@ -188,7 +189,7 @@ faxavi-retro_1.0.0_7_release-check_3f9c2ab.apk
 | Own container image | Must be built, stored and updated; the cache gives the same speed |
 | Own runner | A computer that must stay on and be protected |
 | Export to Android at every push | Slow, 1.28 GB of templates, and its faults are rare. Step 6 finds most faults of the package |
-| Emulator in the automation | Slow, and it proves neither speed nor ads. #35 decides about one check with API 24 |
+| Emulator in the automation | Slow, and it proves neither speed nor ads. One check with API 24 is [done by hand](../android/release-process.md#android-7) |
 | Upload key or Play access on GitHub; automatic publication | A release happens rarely and needs the owner's eyes; a key that is not there cannot leak |
 | Several operating systems or Godot versions | One version is supported; Linux is the reference |
 | Nightly builds | Nothing changes without a push |

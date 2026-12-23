@@ -11,7 +11,7 @@ Each requirement is accepted when **all** tests of its row have passed on the sa
 - A requirement without an automatic test is marked **None**. These are visual, legal or device properties; the reasons are in [test cases](test-cases.md#what-cannot-be-tested-automatically).
 - A changed requirement or a new case changes this table in the same commit.
 
-**Checked by a script on 2026-12-23:** 82 requirements, of which 39 are critical, each with at least one test; 296 test IDs, all unique, each with precondition, action and expected result; every ID named here exists, and every test except FW is used at least once.
+**Checked by a script on 2026-12-23:** 82 requirements, of which 39 are critical, each with at least one test; 300 test IDs, all unique, each with precondition, action and expected result; every ID named here exists, and every test except FW is used at least once.
 
 ## Critical requirements
 
@@ -38,21 +38,21 @@ Each requirement is accepted when **all** tests of its row have passed on the sa
 | FR-ADS-004 | Ad frequency is limited and deterministic. | TC-ADS-01, TC-ADS-03, TC-ADS-15 | None |
 | FR-ADS-005 | No ad is requested before the consent process allows it. | TC-ADS-03, TC-ADS-04, TC-ADS-05, TC-ADS-16 | DV-16 |
 | FR-ADS-006 | Games know nothing about ads. | TC-CHK-01, CT-18 | RV-17 |
-| FR-ADS-007 | Development and test builds cannot show live ads. | TC-ADS-18, TC-CHK-15, TC-CHK-16 | RV-13 |
+| FR-ADS-007 | Development and test builds cannot show live ads. | TC-ADS-18, TC-CHK-15, TC-CHK-16 | DV-23, RV-13 |
 | FR-LIFE-001 | Losing the foreground during active play or the countdown pauses the game. | TC-LIF-01, TC-LIF-02, TC-SES-06, TC-ADS-10 | DV-08, DV-09 |
-| FR-PRIV-001 | The privacy policy is reachable inside the app. | TC-ERR-01, TC-SET-01 | DV-17 |
+| FR-PRIV-001 | The privacy policy is reachable inside the app. | TC-ERR-01, TC-SET-01 | DV-17, RV-20 |
 | FR-PRIV-002 | Where consent applies, the user can revisit the choice. | TC-ADS-17, TC-SET-01 | DV-16 |
 | FR-PRIV-003 | Ads are not personalized for any user. | **None** | DV-16, RV-02, RV-14 |
 | FR-DIAG-002 | Diagnostics never leave the device. | TC-CHK-10 | RV-02 |
 | NFR-PERF-001 | Play is smooth. | **None** | DV-04, DV-21 |
-| NFR-STAB-001 | The app is stable. | TC-CHK-17, CT-02, CT-05, CT-06, CT-09 | DV-19, DV-20, RV-18 |
+| NFR-STAB-001 | The app is stable. | TC-CHK-17, CT-02, CT-05, CT-06, CT-09 | DV-19, DV-20, RV-18, RV-19 |
 | NFR-OFF-001 | Everything except ads, consent and the policy link works offline. | TC-ADS-05, TC-ADS-14 | DV-14 |
 | NFR-ACC-001 | Text contrast is sufficient. | TC-VIS-01, TC-VIS-02, TC-CHK-13 | RV-05 |
 | NFR-ACC-003 | Touch targets are large enough. | TC-LAY-02 | RV-11 |
 | NFR-ACC-004 | Colour is never the only cue. | **None** | RV-06 |
 | NFR-ACC-005 | Nothing flashes dangerously. | TC-INP-03, TC-CHK-13 | RV-08 |
 | NFR-ACC-006 | Screen effects can be reduced and disabled. | TC-VIS-03, TC-VIS-04, CT-15, RG-15, MG-16, PR-16, NM-16, ND-17 | None |
-| NFR-COMPAT-001 | The app supports Android 7.0 (API 24) and later and targets API 36. | TC-CHK-15 | RV-01 |
+| NFR-COMPAT-001 | The app supports Android 7.0 (API 24) and later and targets API 36. | TC-CHK-15 | DV-24, RV-01 |
 | NFR-SEC-001 | Only necessary permissions are requested. | TC-CHK-19 | RV-02, RV-03 |
 | NFR-MAINT-001 | Adding a game does not change the core. | TC-CHK-01, TC-CHK-02, TC-CHK-03, TC-CHK-05, TC-CHK-06, TC-LIB-02 | RV-12 |
 | NFR-IP-001 | All content is original or licensed. | **None** | RV-07 |

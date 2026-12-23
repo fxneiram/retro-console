@@ -205,7 +205,7 @@ English and Brazilian Portuguese drafts are in [screens](../design/screens.md#te
 | `android/` | No; generated from the installed template ([how](../android/configuration.md#the-gradle-project)); [steps](../development/workflow.md#package) | No |
 | `docs/`, `source_assets/`, `ci/` | Yes, with an empty `.gdignore` | No |
 | `tests/` and `addons/gut/` | Yes | **No**: exclusion filter. Only the test app contains them |
-| Keystores, passwords, `.godot/export_credentials.cfg` | **Never** (#35) | No |
+| Keystores, passwords, `.godot/export_credentials.cfg` | **Never** ([rules](../android/release-process.md#no-secret-in-the-repository)) | No |
 
 - Every preset uses *Export all resources in the project* (ADR-0006) and the exclusion filter `tests/*, addons/gut/*, addons/app_export/*`. The [test app](../testing/strategy.md#test-app) excludes only the last one.
 - The list of files in the exported package is read to confirm that the excluded folders are absent.

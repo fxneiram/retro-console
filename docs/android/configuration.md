@@ -4,37 +4,37 @@
 - **Decision:** [ADR-0012](../adr/ADR-0012-android-build.md)
 - **Depends on:** [ADR-0001](../adr/ADR-0001-godot-version.md), [ADR-0002](../adr/ADR-0002-ad-provider.md), [user flows](../product/user-flows.md), [game lifecycle](../architecture/game-lifecycle.md)
 - **Requirements:** FR-NAV-004, FR-ADS-007, NFR-COMPAT-001 to NFR-COMPAT-003, NFR-SEC-001
-- **Used by:** #3 (experiment), #19 (sound), [workflow](../development/workflow.md) (automation), #35 (signing, versions, release), #38 (icons)
+- **Used by:** #3 (experiment), #19 (sound), [workflow](../development/workflow.md) (automation), [release process](release-process.md) (signing, versions, release), #38 (icons)
 
 This document fixes the export presets and the behaviour that the app expects from Android. Permissions are in [permissions](permissions.md). No preset or project exists yet. **(H)** marks a project hypothesis.
 
 ## Environments
 
-| | Development | Testing | Testing | Production |
-| --- | --- | --- | --- | --- |
-| **Preset** | `dev` | `device_tests` | `release_check` | `store` |
-| **Purpose** | Daily work, test ads, log | [Test app](../testing/strategy.md#test-app) | Performance and the full device pass | Google Play |
-| **Application ID** | `com.faxavi.retroconsole.dev` | `com.faxavi.retroconsole.tests` | `com.faxavi.retroconsole` | `com.faxavi.retroconsole` |
-| **App name** | FRE Dev | FRE Tests | Faxavi Retro Experience | Faxavi Retro Experience |
-| **Template** | Debug | Debug; release only for a [timing that failed](../testing/strategy.md#timed-actions) | Release | Release |
-| **Format** | APK | APK | APK | AAB |
-| **Architectures** | `arm64-v8a` | `arm64-v8a` | `arm64-v8a` | `arm64-v8a`, `armeabi-v7a` |
-| **Custom features** | None | `device_tests` | None | `live_ads` |
-| **Ads** | Google test unit | Mock | Google test unit | Live unit |
-| **Exclusion filter** | A | B | A | A |
-| **Inclusion filter** | None | `*.json` | None | None |
-| **Signature** | Debug key | Debug key | Debug key, given as release key; never uploaded | Upload key (#35) |
+| | Development | Testing | Testing | Closed test | Production |
+| --- | --- | --- | --- | --- | --- |
+| **Preset** | `dev` | `device_tests` | `release_check` | `closed_test` | `store` |
+| **Purpose** | Daily work, test ads, log | [Test app](../testing/strategy.md#test-app) | Performance and the full device pass | [Testers](release-process.md#which-build-goes-where) of Google Play | Users of Google Play |
+| **Application ID** | `com.faxavi.retroconsole.dev` | `com.faxavi.retroconsole.tests` | `com.faxavi.retroconsole` | `com.faxavi.retroconsole` | `com.faxavi.retroconsole` |
+| **App name** | FRE Dev | FRE Tests | Faxavi Retro Experience | Faxavi Retro Experience | Faxavi Retro Experience |
+| **Template** | Debug | Debug; release only for a [timing that failed](../testing/strategy.md#timed-actions) | Release | Release | Release |
+| **Format** | APK | APK | APK | AAB | AAB |
+| **Architectures** | `arm64-v8a` | `arm64-v8a` | `arm64-v8a` | `arm64-v8a`, `armeabi-v7a` | `arm64-v8a`, `armeabi-v7a` |
+| **Custom features** | None | `device_tests` | None | None | `live_ads` |
+| **Ads** | Google test unit | Mock | Google test unit | Google test unit | Live unit |
+| **Exclusion filter** | A | B | A | A | A |
+| **Inclusion filter** | None | `*.json` | None | None | None |
+| **Signature** | Debug key | Debug key | Debug key, given as release key; never uploaded | [Upload key](release-process.md#keys) | Upload key |
 
 - **Exclusion filter** A is `tests/*, addons/gut/*, addons/app_export/*`; B is `addons/app_export/*`.
 - The computer (editor, desktop, automated tests) needs no preset. It uses the mock provider.
-- The three application IDs can be installed side by side. `release_check` and `store` share one, because the check must measure the product. Their signatures differ, so one must be uninstalled before the other is installed; this erases its records.
+- The three application IDs can be installed side by side. `release_check`, `closed_test` and `store` share one, because the check must measure the product. `release_check` has another signature than an app from Google Play, so one must be uninstalled before the other is installed; this erases its records.
 - `release_check` differs from `store` only in format, architectures, feature and signature. It exists because a person who tests the product would otherwise see live ads.
-- Which build is used in the closed test of Google Play is decided in #35.
+- `closed_test` is `store` without `live_ads`, for the [closed test](release-process.md#closed-test) of Google Play.
 - An emulator needs `x86_64`. It is added to `dev` locally when necessary and never to `store`.
 
 ## Common values
 
-They are equal in the four presets. An option that is not listed keeps the engine's default.
+They are equal in the five presets. An option that is not listed keeps the engine's default.
 
 | Option | Value | Reason |
 | --- | --- | --- |
@@ -53,8 +53,9 @@ They are equal in the four presets. An option that is not listed keeps the engin
 | `screen/support_small`, `normal`, `large`, `xlarge` | true | NFR-COMPAT-003 |
 | `launcher_icons/*` | Files by #38: 192 px, and adaptive foreground, background and monochrome of 432 px | |
 | `permissions/*` | [Permissions](permissions.md) | |
-| `version/code`, `version/name` | #35 | |
-| `keystore/*` | **Empty in Git.** Supplied by environment variables | #35 |
+| `version/code` | The same number in all presets | [Versions](release-process.md#versions) |
+| `version/name` | **Empty** | The engine then uses `application/config/version` |
+| `keystore/*` | **Empty in Git.** Supplied by environment variables | [Keys](release-process.md#no-secret-in-the-repository) |
 | `xr_features/xr_mode` | Regular | No XR |
 | `shader_baker/enabled` | false | Not supported by the [renderer](../adr/ADR-0013-screen-effects-and-renderer.md) |
 | Export mode | *Export all resources in the project* | [ADR-0006](../adr/ADR-0006-game-registration.md) |
@@ -158,7 +159,7 @@ If DV-20 finds a fault, the remedy is a declaration in the manifest, which the e
 
 **Fact:** Google Play requires that apps targeting API 35 or higher support memory pages of 16 KB on 64-bit devices. From 1 February 2027 it refuses updates that do not.
 
-The native libraries come from the engine and possibly from the ad plugin. #35 includes a check in every release: `zipalign -c -P 16 -v 4 <apk>` for `release_check`, and `bundletool dump config --bundle=<aab>` must show `PAGE_ALIGNMENT_16K`. A failure blocks the release.
+The native libraries come from the engine and possibly from the ad plugin. A [check in every release](release-process.md#b-bundle): `zipalign -c -P 16 -v 4 <apk>` for `release_check`, and `bundletool dump config --bundle=<aab>` must show `PAGE_ALIGNMENT_16K`. A failure blocks the release.
 
 ## Validation
 
@@ -172,7 +173,7 @@ The native libraries come from the engine and possibly from the ad plugin. #35 i
 | System bars, cutout, return from an ad | Device, DV-18 | NFR-COMPAT-002 |
 | Back by gesture and button on the reference device | Device, DV-06, DV-07 | FR-NAV-002, FR-NAV-004 |
 | Font size, display size, dark mode and language changed while *Paused* and in *Library* | Device, DV-20 | FR-LIFE-002, FR-LIFE-003, NFR-STAB-001 |
-| 16 KB alignment | Release check, #35 | NFR-STAB-001 |
+| 16 KB alignment | [Release checklist](release-process.md#b-bundle), RV-19 for bundles | NFR-STAB-001 |
 
 ## Evidence and assumptions
 
@@ -188,4 +189,4 @@ The native libraries come from the engine and possibly from the ad plugin. #35 i
 
 **Not read:** the two manifest files of the engine's template; the fetch service was at its limit. That is why the [permission check](permissions.md#validation) compares the finished artifact and not the sources.
 
-**Not run:** no preset, export or device test. **Assumptions for #3:** the export plugin's removal lines work; the libraries of the ad plugin exist for `armeabi-v7a` or are free of native code; the engine hides the bars again after an ad. The commands `aapt2` and `bundletool dump manifest` are named from general knowledge.
+**Not run:** no preset, export or device test. **Assumptions for #3:** the export plugin's removal lines work; the libraries of the ad plugin exist for `armeabi-v7a` or are free of native code; the engine hides the bars again after an ad. The commands of `bundletool` were confirmed in its help on 2026-12-23; those of `aapt2` are named from general knowledge.

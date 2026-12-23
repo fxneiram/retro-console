@@ -11,7 +11,7 @@ Only documents that exist are linked. Planned documents are listed with the issu
 | Architecture | **[Overview](architecture/overview.md)**, [Component responsibilities](architecture/component-responsibilities.md), [Scene architecture](architecture/scene-architecture.md), [Game lifecycle](architecture/game-lifecycle.md), [Contracts](architecture/contracts.md), [Data models and state ownership](architecture/data-models.md), [Game registration and loading](architecture/game-loading.md), [Project structure and naming](architecture/project-structure.md) |
 | Games | [Common rules](games/common-rules.md), [Reflex Grid](games/reflex-grid.md), [Memory Grid](games/memory-grid.md), [Pixel Runner](games/pixel-runner.md), [Number Merge](games/number-merge.md), [Neon Dodge](games/neon-dodge.md) |
 | Services | [Local persistence](services/persistence.md), [Advertising](services/advertising.md), [Diagnostics](services/diagnostics.md), [Audio](services/audio.md) |
-| Android | [Configuration](android/configuration.md), [Permissions](android/permissions.md) |
+| Android | [Configuration](android/configuration.md), [Permissions](android/permissions.md), [Signing, versions and release](android/release-process.md) |
 | Testing | [Strategy](testing/strategy.md), [Test cases](testing/test-cases.md), [Acceptance matrix](testing/acceptance-matrix.md) |
 | Development | [Workflow, checks and packages](development/workflow.md) |
 | Owner decisions | [Unresolved questions](specification/unresolved-questions.md) |

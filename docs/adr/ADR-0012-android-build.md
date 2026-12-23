@@ -1,7 +1,7 @@
-# ADR-0012: Four export presets, a generated Gradle project and an exact permission list
+# ADR-0012: Five export presets, a generated Gradle project and an exact permission list
 
 - **Status:** Accepted; the first real export is pending in #3
-- **Date:** 2026-12-22
+- **Date:** 2026-12-22; fifth preset added on 2026-12-23 (#35)
 - **Issue:** #32
 - **Requirements:** FR-ADS-007, NFR-COMPAT-001, NFR-SEC-001, FR-LIFE-004
 
@@ -19,7 +19,7 @@ How are development, testing and production separated, and who controls the fina
 
 | Option | Advantages | Disadvantages |
 | --- | --- | --- |
-| **A. One preset for each purpose, four in total** | Every difference is visible in one file and can be checked by a script | Common values are repeated four times |
+| **A. One preset for each purpose, five in total** | Every difference is visible in one file and can be checked by a script | Common values are repeated five times |
 | B. One preset changed by a script before each export | No repetition | The state of a build depends on a script; an error could publish test values or show live ads |
 | C. Two presets, debug and release | Simplest | Performance and device tests of a release build would use live ads |
 
@@ -33,7 +33,7 @@ How are development, testing and production separated, and who controls the fina
 
 ## Decision
 
-1. Presets `dev`, `device_tests`, `release_check` and `store`, with the values of [configuration](../android/configuration.md#environments). Only `store` has the feature `live_ads`.
+1. Presets `dev`, `device_tests`, `release_check`, `closed_test` and `store`, with the values of [configuration](../android/configuration.md#environments). Only `store` has the feature `live_ads`.
 2. `android/` is generated and not in Git. `addons/app_export/`, an `EditorExportPlugin`, adds the lines that remove unwanted permissions.
 3. The permissions of the finished artifact must equal the [allowed list](../android/permissions.md#allowed). A difference stops the release.
 4. Immersive mode with edge to edge, target SDK 36, no opt-out of predictive Back, and app category *Game*.
@@ -41,7 +41,7 @@ How are development, testing and production separated, and who controls the fina
 
 ## Rationale
 
-An exact list of the result is the only check that also covers libraries whose manifests nobody has read. The repeated values of four presets are harmless, because a script compares them.
+An exact list of the result is the only check that also covers libraries whose manifests nobody has read. `closed_test` was added because Google's closed test needs a bundle, and invited testers must not load live ads ([comparison](../android/release-process.md#which-build-goes-where)). The repeated values of five presets are harmless, because a script compares them.
 
 ## Consequences
 

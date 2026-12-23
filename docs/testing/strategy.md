@@ -176,9 +176,9 @@ Measured by the timings scene with `Time.get_ticks_usec()`, from the simulated t
 
 ## Device-only tests
 
-These cannot be replaced by a test on a computer. They are done by a person before every release. DV-01 to DV-22 are defined in [test cases](test-cases.md#device), with the build that each one uses; all builds show test ads or none.
+These cannot be replaced by a test on a computer. They are done by a person before every release. DV-01 to DV-24 are defined in [test cases](test-cases.md#device), with the build that each one uses; all builds show test ads or none.
 
-**Not covered by the device:** API 24 to the version before that of the phone, weak processors, small and wide screens. #35 decides whether an emulator with API 24 and the pre-launch report of Google Play are used; until then NFR-COMPAT-001 is proved only by the manifest.
+**Not covered by the device:** API 24 to the version before that of the phone, weak processors, small and wide screens. An [emulator with API 24](../android/release-process.md#android-7) (DV-24), the [pre-launch report](../android/release-process.md#pre-launch-report) and the phones of the closed test cover a part; speed on weak phones stays unmeasured.
 
 For DV-19 the log is examined after the session with `adb logcat -b crash -d`, and any "not responding" window counts as a failure. The rates of Android vitals exist only after publication.
 
@@ -186,7 +186,7 @@ For DV-19 the log is examined after the session with `adb logcat -b crash -d`, a
 
 1. The complete automatic set runs at every push. There is no reduced set, because it is short.
 2. A corrected fault gets a test that failed before the correction, at the lowest level that shows it. If only the device shows it, it gets a new DV case.
-3. DV-01 to DV-22 and the reviews named in the [regression set](test-cases.md#regression-set) are repeated for every release. After a change that touches only one game, DV-04 is limited to that game.
+3. DV-01 to DV-22 and the reviews named in the [regression set](test-cases.md#regression-set) are repeated for every release. After a change that touches only one game, DV-04 is limited to that game. DV-23 and DV-24 are done when the set says so. An urgent correction may use the [shorter list](../android/release-process.md#updates-and-faults).
 4. A new version of Godot, GUT or the ad plugin requires FW-01 to FW-09, all automatic tests and all device tests.
 5. A failing or unreliable test is corrected or its fault is. It is not disabled and not repeated until it passes.
 

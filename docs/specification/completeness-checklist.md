@@ -35,12 +35,12 @@ Mirrors section 11 of the [charter](agent-charter.md). Tick an item only with a 
 - [x] Advertising: [advertising](../services/advertising.md)
 - [x] Audio: [audio](../services/audio.md)
 - [x] Diagnostics: [diagnostics](../services/diagnostics.md)
-- [x] Android integration: [configuration](../android/configuration.md), [permissions](../android/permissions.md); signing and release are under *Build and CI/CD* (#35)
+- [x] Android integration: [configuration](../android/configuration.md), [permissions](../android/permissions.md), [release process](../android/release-process.md)
 
 ## Quality
 - [x] Test strategy: [testing strategy](../testing/strategy.md)
 - [x] Critical requirements mapped to tests: [acceptance matrix](../testing/acceptance-matrix.md), [test cases](../testing/test-cases.md)
-- [ ] Build and CI/CD: [workflow and automation](../development/workflow.md) done; signing, versions and release open (#35)
+- [x] Build and CI/CD: [workflow and automation](../development/workflow.md), [signing, versions and release](../android/release-process.md)
 - [x] Privacy and compliance questions identified: [privacy](../product/privacy-and-compliance.md#legal-questions)
 - [ ] No critical contradictions
 - [ ] Critical and high-priority issues complete

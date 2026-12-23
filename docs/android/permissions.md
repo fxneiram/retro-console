@@ -58,7 +58,7 @@ Camera, microphone, contacts, telephone, storage, notifications, vibration, alar
 
 | Check | Method | Requirement |
 | --- | --- | --- |
-| The permissions of the artifact equal *Allowed*, exactly | `aapt2 dump permissions <apk>` for `release_check`; `bundletool dump manifest --bundle=<aab>` for `store`. At every release (#35), and by the [package workflow](../development/workflow.md#package) for `release_check` | NFR-SEC-001 |
+| The permissions of the artifact equal *Allowed*, exactly | `aapt2 dump permissions <apk>` for `release_check`; `bundletool dump manifest --bundle=<aab>` for `closed_test` and `store`. At every [release](release-process.md#b-bundle), and by the [package workflow](../development/workflow.md#package) for `release_check` | NFR-SEC-001 |
 | No *Removed* permission after an update of the engine, plugin or SDK | Same | FR-PRIV-003 |
 | First start: no permission dialog | Device, DV-12 | FR-LIFE-004 |
 | Test ads load and open with the removals in place | Device, #3 and DV-15 | FR-ADS-003 |

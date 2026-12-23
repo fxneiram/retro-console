@@ -3,7 +3,7 @@
 - **Issue:** #37
 - **Requirements:** FR-PRIV-001 to FR-PRIV-003, FR-ADS-005, FR-DIAG-002, NFR-SEC-001, NFR-SEC-002
 - **Depends on:** [ADR-0002](../adr/ADR-0002-ad-provider.md), [advertising](../services/advertising.md), [persistence](../services/persistence.md), [diagnostics](../services/diagnostics.md)
-- **Used by:** #3 (experiment), #32 (manifest), #35 (store declarations), #36 (tests), #38 (listing)
+- **Used by:** #3 (experiment), #32 (manifest), [release process](../android/release-process.md) (store declarations), #36 (tests), #38 (listing)
 
 This document sets the data boundaries of the app and lists what remains legally open. **It is not legal advice.** Laws were read to find obligations that could change the design; whether and how they bind Faxavi Games is a question for a lawyer. Entries are marked:
 
@@ -137,7 +137,7 @@ Outside the app, Google Play supplies crash and installation statistics, and a u
 - After a change, an ad loaded under the earlier choice is discarded ([states](../services/advertising.md#states)).
 - **US opt-out.** The consent SDK can write the opt-out signal, and the ad SDK respects it. ([US states](https://developers.google.com/admob/android/next-gen/privacy/us-states)) The app adds no code. Restricted data processing for everybody is possible as well; it is part of LQ-4.
 - Google also offers *ads personalization controls* for users outside those regions (same AdMob page). It is **not** enabled under PD-3: it would offer a choice that changes nothing. If Q-009 is answered with personalized ads, it is enabled, so that every user has a way to refuse.
-- The messages exist only after they are created in the AdMob account. That is a release step (#35); without them no form ever appears.
+- The messages exist only after they are created in the AdMob account. That is a [release step](../android/release-process.md#accounts-once); without them no form ever appears.
 
 ## Markets
 
@@ -179,7 +179,7 @@ A law may nevertheless demand that the signal be *requested*, whatever the app d
 
 ## Store declarations
 
-Provisional answers for the release in #35. They are checked again with the shipped SDK version and the live form.
+Provisional answers for the [release checklist](../android/release-process.md#c-store-declarations). They are checked again with the shipped SDK version and the live form.
 
 ### Data safety
 
@@ -211,7 +211,7 @@ Provisional answers for the release in #35. They are checked again with the ship
 
 **Fact:** Google Play requires it in the Play Console **and** in the app. The page must be public, active, not limited by region, not editable by visitors and not a PDF. It names the app or the developer of the listing and is clearly labelled as a privacy policy. ([User Data](https://support.google.com/googleplay/android-developer/answer/10144311?hl=en))
 
-**Decision:** one address for all languages. The first version is in Spanish; a language added to the app is added to the same page. The address is one constant of `Shell`. A release build with an empty address fails the release check (#35).
+**Decision:** one address for all languages. The first version is in Spanish; a language added to the app is added to the same page. The address is one constant of `Shell`. A release build with an empty address fails the [release checklist](../android/release-process.md#a-candidate).
 
 The text must contain:
 
@@ -267,7 +267,7 @@ They do not block development: every answer that we can foresee changes a consta
 | No network class in the app's own code | Automated search | FR-DIAG-002 |
 | Stored fields equal the inventory | Review of the three schemas | NFR-SEC-002 |
 | No location permission in the merged manifest | Review, [permissions](../android/permissions.md#validation) | NFR-SEC-001 |
-| Declarations equal the disclosure of the shipped SDK version | Review at each release, #35 | FR-PRIV-001 |
+| Declarations equal the disclosure of the shipped SDK version | Review at each release, RV-20 | FR-PRIV-001 |
 
 ## Evidence
 

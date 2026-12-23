@@ -163,7 +163,7 @@ FR-DIAG-002 is checked by a search: `HTTPRequest`, `HTTPClient`, `StreamPeer`, `
 | Ad requests, impressions, income | AdMob console |
 | Installs, removals, returning users | Play Console statistics |
 
-**Verified, 2026-12-22:** the row about Android vitals. ([Android vitals](https://developer.android.com/google/play/vitals)) **Not verified:** the exact reports of AdMob and of the Play Console statistics, in particular whether they show D1 and D7 retention for an app of this size. This is checked when the accounts exist (#35). Until then no retention target is set.
+**Verified, 2026-12-22:** the row about Android vitals. ([Android vitals](https://developer.android.com/google/play/vitals)) **Not verified:** the exact reports of AdMob and of the Play Console statistics, in particular whether they show D1 and D7 retention for an app of this size. This is checked when the accounts exist ([release checklist](../android/release-process.md#e-afterwards)). Until then no retention target is set.
 
 ## Validation
 

@@ -2,7 +2,7 @@
 
 - **Issue:** #36
 - **Depends on:** [testing strategy](strategy.md) for tools, fakes and methods; the documents linked in each section for the behaviour
-- **Used by:** [acceptance matrix](acceptance-matrix.md), [workflow](../development/workflow.md) (what runs automatically), #35 (what runs before a release)
+- **Used by:** [acceptance matrix](acceptance-matrix.md), [workflow](../development/workflow.md) (what runs automatically), [release process](../android/release-process.md) (what runs before a release)
 
 This document turns the *Validation* sections of the specification into numbered cases. If a case and the document that it links disagree, the document is right and the case is corrected. Nothing here has been run.
 
@@ -22,8 +22,8 @@ This document turns the *Validation* sections of the specification into numbered
 | NM-01 to NM-17 | Number Merge | U; NM-15 to NM-17 are S | [Number Merge](../games/number-merge.md#test-scenarios) |
 | ND-01 to ND-18 | Neon Dodge | U; ND-16 to ND-18 are S | [Neon Dodge](../games/neon-dodge.md#test-scenarios) |
 | TC-*area*-*nn* | Console and services | U, S, C | Below |
-| DV-01 to DV-22 | Device | **M-D** | [Below](#device) |
-| RV-01 to RV-18 | Review | **M-R** | [Below](#review) |
+| DV-01 to DV-24 | Device | **M-D** | [Below](#device) |
+| RV-01 to RV-20 | Review | **M-R** | [Below](#review) |
 
 For FW the precondition is a project that contains only GUT 9.7.1, with the setup of the strategy; *Check* is the action and *Pass* the expected result.
 
@@ -280,7 +280,7 @@ All are level C in `tests/checks/`. The precondition is the complete project, wi
 | TC-CHK-12 | Search rules and tuning scripts for the [forbidden types and calls](../games/common-rules.md#validation) | Absent; `randi_range` is the only random call |
 | TC-CHK-13 | Search shaders and scenes for `TIME`, `hint_screen_texture`, `SubViewport`, `BackBufferCopy`, and for colour values outside `shared/theme/` | Absent |
 | TC-CHK-14 | Search for `_input`, `_unhandled_input`, `_shortcut_input`, `Input` outside `tests/`, `InputMap`, and `focus_mode` other than *None* | Absent |
-| TC-CHK-15 | Read `export_presets.cfg` | The values of both [tables](../android/configuration.md#environments); `live_ads` only in `store`; no password or key path |
+| TC-CHK-15 | Read `export_presets.cfg` | The values of both [tables](../android/configuration.md#environments); `live_ads` only in `store`; `version/code` equal in all; `version/name` empty; no password or key path |
 | TC-CHK-16 | Read `services/ads/ad_units.gd` | The test unit is Google's; the [consent test values](../services/advertising.md#consent-test-values) are off and empty |
 | TC-CHK-17 | Load every script of the project's own folders | No engine error; `can_instantiate()` is true, or `is_abstract()` is. The import does not report such faults ([evidence](../development/workflow.md#evidence)) |
 | TC-CHK-18 | Calculate the hash of each third-party folder in `addons/` | Equal to `addons/VERSIONS.md` |
@@ -288,7 +288,7 @@ All are level C in `tests/checks/`. The precondition is the complete project, wi
 
 ## Device
 
-**All are manual (M-D).** Common precondition: the reference device, prepared as in [performance](strategy.md#performance) for DV-03 to DV-05 and DV-21. The build is `release_check`, except `device_tests` for DV-01 to DV-03 and `dev` for DV-16. All show Google test ads or none.
+**All are manual (M-D).** Common precondition: the reference device, prepared as in [performance](strategy.md#performance) for DV-03 to DV-05 and DV-21. The build is `release_check`, except `device_tests` for DV-01 to DV-03 `dev` for DV-16 and DV-24, and `store` for DV-23. All show test ads or none.
 
 | ID | Precondition | Action | Expected |
 | --- | --- | --- | --- |
@@ -314,6 +314,8 @@ All are level C in `tests/checks/`. The precondition is the complete project, wi
 | DV-20 | *Library*, *Paused*, and *Playing* where the quick settings allow it | Change font size, display size, dark mode and language of Android; return | The same screen or a normal start at the library; records intact |
 | DV-21 | The game with the lowest share in DV-04, effects *Off* | Repeat DV-04 | The share with *Full* is at most 2 percentage points lower (H); otherwise the [fallback steps](../design/visual-system.md#performance-budget-and-fallback) |
 | DV-22 | A quiet room, levels 1, 6 and 10 | Hear every cue and both tracks; tap quickly in Reflex Grid | No distortion, click or gap in the loop; the delay after a touch does not disturb |
+| DV-23 | `store` from the internal track of Google Play; the phone is [registered in AdMob](../android/release-process.md#accounts-once) as a test device for at least 24 hours | Finish runs until an ad is due | An ad marked as a test, requested from the **live** unit (AdMob's ad inspector or the log shows it). If the ad carries no test mark, close it without a tap and stop |
+| DV-24 | An [emulator with Android 7.0](../android/release-process.md#android-7) (API 24) with Google services, cold start | Install, start, play each game for one minute, change a setting, press Back in each screen, end the process and start again; read the crash log | No crash; everything drawn; record and setting kept. Ads may be missing. Speed is not judged |
 
 ## Review
 
@@ -333,12 +335,14 @@ All are level C in `tests/checks/`. The precondition is the complete project, wi
 | RV-10 | The cues of the console and of the five games | Play without sound | Each cue has its visible partner at the same moment |
 | RV-11 | The five games | Compare every touch area with 48 dp on the narrowest phone | At least 48 dp, or the specification of the game gives the reason |
 | RV-12 | A trial game made with [adding a game](../architecture/project-structure.md#adding-a-game) | Read the list of changed files | Only those of steps 2 to 6; all automatic tests pass, and TC-LIB-02 shows six entries |
-| RV-13 | The provider selection in `App`, `ad_units.gd` and the presets | Read them | No debug, test or `release_check` build can use the live unit |
+| RV-13 | The provider selection in `App`, `ad_units.gd` and the presets | Read them | No debug, test, `release_check` or `closed_test` build can use the live unit |
 | RV-14 | `AdMobProvider` | Read the order of its calls | The [request configuration](../product/privacy-and-compliance.md#request-configuration) is set before the first `load_ad`; if it cannot be set, no ad is loaded |
 | RV-15 | The three documents after a full session | Compare each field with the [data inventory](../product/privacy-and-compliance.md#data-inventory) | No other field and no other file, besides those of the engine |
 | RV-16 | All messages and game texts in each active language | A native speaker reads them on the device | Correct and short; goal and controls together at most 2 sentences; errors contain no path, code or internal name |
 | RV-17 | `MiniGame`, `GameContext` and their signals | Read the contract | No access to records, ads or a service |
 | RV-18 | App published for 28 days | Read Android vitals | Below 1.09 % crashes and 0.47 % ANRs, if there are enough data |
+| RV-19 | Artifact, if it is a bundle | Run the [examination](../android/release-process.md#b-bundle): validity, 16 KB pages, signature, fingerprint, name and code | Valid; `PAGE_ALIGNMENT_16K`; signed with the upload key; name and code equal the tag, and the code was never uploaded |
+| RV-20 | The entry of the app in the Play Console | Compare every declaration and the countries with the [list](../android/release-process.md#c-store-declarations) | Equal; the policy opens without a login; Brazil and the United States are not selected |
 
 ## What cannot be tested automatically
 
@@ -350,15 +354,16 @@ All are level C in `tests/checks/`. The precondition is the complete project, wi
 | The real ad and consent screens | Belong to Google's SDK | DV-15, DV-16 |
 | Look, sound, contrast of pictures, flashing | Nothing is drawn or heard without a display | RV-05, RV-06, RV-08, RV-10, DV-18, DV-22 |
 | Originality, wording | Need judgement | RV-07, RV-16 |
-| Contents of the finished package | Needs an export to Android. For `release_check` [a workflow](../development/workflow.md#package) does RV-01 to RV-03; for `store` a person runs the same commands. TC-CHK-19 covers the project data at every push | RV-01 to RV-04 |
+| Contents of the finished package | Needs an export to Android. For `release_check` [a workflow](../development/workflow.md#package) does RV-01 to RV-03; for a bundle the owner's computer does it (RV-19). TC-CHK-19 covers the project data at every push | RV-01 to RV-04, RV-19 |
 
 ## Regression set
 
 | Set | Contains | When |
 | --- | --- | --- |
 | **Automatic** | FW, CT, the scenarios of the five games, every TC | Every push. There is no reduced set |
-| **Release** | *Automatic*, DV-01 to DV-22, RV-01 to RV-04, RV-13 to RV-15 | Every release |
+| **Release** | *Automatic*, DV-01 to DV-22, RV-01 to RV-04, RV-13 to RV-15; RV-19 and RV-20 for an upload; DV-23 for `store` | Every release |
 | **Content** | RV-05 to RV-11, RV-16, RV-17 | First release; afterwards when an image, sound, text, game, contract or effect changes |
+| **Engine and platform** | DV-24 | First closed test; a change of engine, plugin, ad SDK or minimum SDK |
 | **Once** | RV-12 before the first release; RV-18 after 28 days, and then from time to time | As stated |
 
 The rules for corrected faults and for new versions of the engine are in the [strategy](strategy.md#regression).
