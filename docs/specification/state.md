@@ -2,13 +2,13 @@
 
 Snapshot rewritten at the end of every run. History is in #1.
 
-- **Last run:** 2026-12-23 08:52 UTC
+- **Last run:** 2026-12-23 09:52 UTC
 - **Progress:** 34 of 37 work issues done (excludes the log and two epics). Both epics, #10 (architecture) and #25 (games), are closed
 - **Done:** #2, #4, #5, #6, #7, #8, #9, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38
 - **In progress:** none
 - **Blocked:** #3. It needs an Android SDK and a phone. Its report ends in #39, #40 and the gate, so the specification cannot be finished without it. The owner's options are in the issue
 - **Next:** nothing is ready. #39 and #40 remain, and both wait for #3
-- **Runs in a row with nothing ready:** 2. After the third one the scheduled task pauses itself
+- **Runs in a row with nothing ready:** 3. **The scheduled task is paused** since this run (operating note 10). Once #3 is `spec:done`, the owner turns it on again, and this count starts at 0
 
 ## Decisions in force
 
