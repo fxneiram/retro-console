@@ -2,7 +2,7 @@
 
 - **Issue:** #36
 - **Depends on:** [testing strategy](strategy.md) for tools, fakes and methods; the documents linked in each section for the behaviour
-- **Used by:** [acceptance matrix](acceptance-matrix.md), #34 (what runs automatically), #35 (what runs before a release)
+- **Used by:** [acceptance matrix](acceptance-matrix.md), [workflow](../development/workflow.md) (what runs automatically), #35 (what runs before a release)
 
 This document turns the *Validation* sections of the specification into numbered cases. If a case and the document that it links disagree, the document is right and the case is corrected. Nothing here has been run.
 
@@ -282,6 +282,9 @@ All are level C in `tests/checks/`. The precondition is the complete project, wi
 | TC-CHK-14 | Search for `_input`, `_unhandled_input`, `_shortcut_input`, `Input` outside `tests/`, `InputMap`, and `focus_mode` other than *None* | Absent |
 | TC-CHK-15 | Read `export_presets.cfg` | The values of both [tables](../android/configuration.md#environments); `live_ads` only in `store`; no password or key path |
 | TC-CHK-16 | Read `services/ads/ad_units.gd` | The test unit is Google's; the [consent test values](../services/advertising.md#consent-test-values) are off and empty |
+| TC-CHK-17 | Load every script of the project's own folders | No engine error; `can_instantiate()` is true, or `is_abstract()` is. The import does not report such faults ([evidence](../development/workflow.md#evidence)) |
+| TC-CHK-18 | Calculate the hash of each third-party folder in `addons/` | Equal to `addons/VERSIONS.md` |
+| TC-CHK-19 | Outside GUT, [step 6 of the checks](../development/workflow.md#checks): list the files of the exported project data | No `tests/`, `addons/gut/`, `addons/app_export/`, `docs/`, `ci/` or `source_assets/`; the definition and the scene of every line of `GameList` |
 
 ## Device
 
@@ -347,7 +350,7 @@ All are level C in `tests/checks/`. The precondition is the complete project, wi
 | The real ad and consent screens | Belong to Google's SDK | DV-15, DV-16 |
 | Look, sound, contrast of pictures, flashing | Nothing is drawn or heard without a display | RV-05, RV-06, RV-08, RV-10, DV-18, DV-22 |
 | Originality, wording | Need judgement | RV-07, RV-16 |
-| Contents of the package | Needs an export. #34 decides whether RV-01 to RV-04 can be automated | RV-01 to RV-04 |
+| Contents of the finished package | Needs an export to Android. For `release_check` [a workflow](../development/workflow.md#package) does RV-01 to RV-03; for `store` a person runs the same commands. TC-CHK-19 covers the project data at every push | RV-01 to RV-04 |
 
 ## Regression set
 

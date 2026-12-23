@@ -13,5 +13,6 @@ Only documents that exist are linked. Planned documents are listed with the issu
 | Services | [Local persistence](services/persistence.md), [Advertising](services/advertising.md), [Diagnostics](services/diagnostics.md), [Audio](services/audio.md) |
 | Android | [Configuration](android/configuration.md), [Permissions](android/permissions.md) |
 | Testing | [Strategy](testing/strategy.md), [Test cases](testing/test-cases.md), [Acceptance matrix](testing/acceptance-matrix.md) |
+| Development | [Workflow, checks and packages](development/workflow.md) |
 | Owner decisions | [Unresolved questions](specification/unresolved-questions.md) |
 | Architecture decisions | [ADR index](adr/README.md) |

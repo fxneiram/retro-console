@@ -3,7 +3,7 @@
 - **Issue:** #33
 - **Decision:** [ADR-0011](../adr/ADR-0011-test-framework.md)
 - **Depends on:** [contracts](../architecture/contracts.md), [game lifecycle](../architecture/game-lifecycle.md), [common rules](../games/common-rules.md), [advertising](../services/advertising.md), [persistence](../services/persistence.md)
-- **Used by:** #32 (test app preset), #34 (automation), #35 (release), #36 (test cases)
+- **Used by:** #32 (test app preset), [workflow](../development/workflow.md) (automation), #35 (release), #36 (test cases)
 
 This document defines tools, levels and methods. The checks come from the *Validation* section of each document; [test cases](test-cases.md) gives them numbers, and the [acceptance matrix](acceptance-matrix.md) connects them with the requirements. Code blocks are contract illustrations, not product code. **(H)** marks a project hypothesis.
 
@@ -21,7 +21,7 @@ A test goes to the lowest level that can fail for the right reason. All levels e
 
 ## Test types
 
-GUT means GUT 9.7.1 on Godot 4.7.2. "Automatic" means at every push (#34).
+GUT means GUT 9.7.1 on Godot 4.7.2. "Automatic" means at every push that changes more than documents ([workflow](../development/workflow.md#checks)).
 
 | # | Type | Tool | Scope | Folder | When |
 | --- | --- | --- | --- | --- | --- |
@@ -52,14 +52,14 @@ godot --headless --path . --fixed-fps 60 -s addons/gut/gut_cmdln.gd \
 - **A run has passed only if the exit code is 0 and the JUnit file exists.** The file from an earlier run is deleted first. If anything calls `SceneTree.quit()` during a test, the run ends there with exit code 0, without the file and without `post_run.gd` ([observed](test-cases.md#evidence)).
 - `--fixed-fps 60` removes the wait for real time, so a run of 3 minutes takes seconds.
 - `-d`, which GUT's documentation shows, is left out: it opens a console debugger, which could wait for input on an error. The editor build is a debug build in any case.
-- Target for the complete run: 5 minutes or less (H). #34 sets a hard limit.
+- Target for the complete run: 5 minutes or less (H). The hard limit is in the [workflow](../development/workflow.md#checks).
 
 `tests/gut_config.json`: directory `res://tests` with subdirectories, prefix `test_`, `failure_error_types` = `["engine", "gut", "push_error"]`, and these hooks:
 
 | Hook | Does |
 | --- | --- |
 | `tests/pre_run.gd` | Sets the process mode of the runner to `ALWAYS` and the window to 720 × 1280. Deletes and creates `user://tests/` |
-| `tests/post_run.gd` | Sets exit code 1 if fewer scripts ran than there are `test_*.gd` files, or if a test is pending |
+| `tests/post_run.gd` | Sets exit code 1 if fewer scripts ran than there are files with the prefix in use, or if a test is pending. The prefix comes from the environment variable `TEST_PREFIX`; without it, `test_` |
 
 An engine error therefore fails any test, which is the meaning of "no engine error" in this specification. A test that provokes an error on purpose must expect it with `assert_engine_error` or `assert_push_error`.
 
@@ -107,8 +107,8 @@ Each game has `tests/games/<id>/replays.json` with at least three entries:
 
 - At least one entry reaches the end of a run, and one reaches the highest difficulty.
 - A changed hash is a changed rule. The file is replaced only in the commit that changes the rule on purpose, and the message says why.
-- The replay at other frame rates is a second run of the scene replays only, with `--fixed-fps 30` (2 ticks per frame) and `--fixed-fps 7` (8 or more). The test asserts the number of ticks that a frame really had.
-- The test *500 ms frame runs 8 ticks* runs without `--fixed-fps`, because that option may change the limit. It blocks one frame with `OS.delay_msec(500)`.
+- The replay at other frame rates is a second run of the scene replays only, with `--fixed-fps 30` (2 ticks per frame) and `--fixed-fps 7` (8 or more). The test asserts the number of ticks that a frame really had. Its files begin with `rate_` and run with `-gprefix=rate_`, so the normal run leaves them out.
+- The test *500 ms frame runs 8 ticks* runs without `--fixed-fps`, because that option may change the limit. It blocks one frame with `OS.delay_msec(500)`. Its file begins with `real_`.
 
 ## What cannot be tested without a display
 

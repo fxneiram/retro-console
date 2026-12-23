@@ -4,7 +4,7 @@
 - **Decision:** [ADR-0012](../adr/ADR-0012-android-build.md)
 - **Depends on:** [ADR-0001](../adr/ADR-0001-godot-version.md), [ADR-0002](../adr/ADR-0002-ad-provider.md), [user flows](../product/user-flows.md), [game lifecycle](../architecture/game-lifecycle.md)
 - **Requirements:** FR-NAV-004, FR-ADS-007, NFR-COMPAT-001 to NFR-COMPAT-003, NFR-SEC-001
-- **Used by:** #3 (experiment), #19 (sound), #34 (automation), #35 (signing, versions, release), #38 (icons)
+- **Used by:** #3 (experiment), #19 (sound), [workflow](../development/workflow.md) (automation), #35 (signing, versions, release), #38 (icons)
 
 This document fixes the export presets and the behaviour that the app expects from Android. Permissions are in [permissions](permissions.md). No preset or project exists yet. **(H)** marks a project hypothesis.
 
@@ -76,7 +76,7 @@ Project settings that belong to the platform:
 
 ## The Gradle project
 
-- `android/` is generated from the engine's template and **never edited or committed**. The command-line option `--install-android-build-template`, used together with an export, creates it again. #34 defines the steps.
+- `android/` is generated from the engine's template and **never edited or committed**. The command-line option `--install-android-build-template`, used together with an export, creates it again ([steps](../development/workflow.md#package)).
 - Everything the manifest needs beyond the presets comes from one small export plugin of our own, `addons/app_export/`, which runs only in the editor:
 
 | Property | Value |
@@ -168,7 +168,7 @@ The native libraries come from the engine and possibly from the ad plugin. #35 i
 | `live_ads` exists only in `store`; no preset contains a password or key path | Same | FR-ADS-007 |
 | The manifest of the artifact shows minimum 24, target 36, category game, portrait, backup off, the right application ID, not debuggable in release | Review of `aapt2 dump badging` and `aapt2 dump xmltree`, or `bundletool dump manifest` | NFR-COMPAT-001 |
 | Permissions equal the list | [Permissions](permissions.md#validation) | NFR-SEC-001 |
-| The package contains neither `tests/`, `addons/gut/` nor `addons/app_export/` | File list (#34) | NFR-SEC-001 |
+| The package contains neither `tests/`, `addons/gut/` nor `addons/app_export/` | File list (TC-CHK-19, RV-03) | NFR-SEC-001 |
 | System bars, cutout, return from an ad | Device, DV-18 | NFR-COMPAT-002 |
 | Back by gesture and button on the reference device | Device, DV-06, DV-07 | FR-NAV-002, FR-NAV-004 |
 | Font size, display size, dark mode and language changed while *Paused* and in *Library* | Device, DV-20 | FR-LIFE-002, FR-LIFE-003, NFR-STAB-001 |

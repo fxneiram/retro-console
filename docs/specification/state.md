@@ -2,12 +2,12 @@
 
 Snapshot rewritten at the end of every run. History is in #1.
 
-- **Last run:** 2026-12-23 04:20 UTC
-- **Progress:** 30 of 37 work issues done (excludes the log and two epics). Both epics, #10 (architecture) and #25 (games), are closed
-- **Done:** #2, #4, #5, #6, #7, #8, #9, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #26, #27, #28, #29, #30, #31, #32, #33, #37
+- **Last run:** 2026-12-23 05:30 UTC
+- **Progress:** 32 of 37 work issues done (excludes the log and two epics). Both epics, #10 (architecture) and #25 (games), are closed
+- **Done:** #2, #4, #5, #6, #7, #8, #9, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #26, #27, #28, #29, #30, #31, #32, #33, #34, #36, #37
 - **In progress:** none
 - **Blocked:** #3. It needs an Android SDK and a phone. Its report ends in #39, #40 and the gate, so the specification cannot be finished without it. The owner's options are in the issue
-- **Next:** #36 (test cases, high) is ready now. Then #34 (workflow and CI, medium), which opens #35, and #38 (low).
+- **Next:** #35 (signing, versions and release, medium), then #38 (store listing and originality, low). After them only #39 and #40 remain, and both wait for #3
 
 ## Decisions in force
 
@@ -39,6 +39,9 @@ Snapshot rewritten at the end of every run. History is in #1.
 - [Data models](../architecture/data-models.md): typed objects between components, one owner for each piece of state, one `GameError` type
 - [Game lifecycle](../architecture/game-lifecycle.md): `App` reacts only to `FOCUS_OUT`, `FOCUS_IN` and Back; Back in the library moves the app to the background; one recorder per error category; leak check with pass criteria
 - [Project structure](../architecture/project-structure.md): folders by feature with a table of allowed dependencies; one text file for all languages. **The MVP is in Spanish only**, ready for more, with no text in code ([languages](../architecture/project-structure.md#languages))
+- [Test cases](../testing/test-cases.md) and [acceptance matrix](../testing/acceptance-matrix.md): 296 test IDs; each of the 82 requirements has at least one; seven have only manual tests
+- [Workflow](../development/workflow.md): one permanent branch, pull requests with squash, all checks as scripts in `ci/` that GitHub Actions only calls; no secret and no `store` build on GitHub; engine warnings are errors; gdtoolkit 4.8.0
+- `App` never calls `SceneTree.quit`; on a computer Back in the library does nothing
 - Back resumes a paused game; the consent form opens only over the library ([user flows](../product/user-flows.md))
 - Layout: 720 × 1280 reference with `canvas_items` and `expand`; every game uses a fixed 672 × 960 playfield ([screens](../design/screens.md))
 - Requirements baseline: 82 requirements, 39 critical, in [requirements.md](../product/requirements.md)
@@ -61,7 +64,8 @@ Snapshot rewritten at the end of every run. History is in #1.
 - A scene with a missing asset loads without an error in an exported package, so only an automated test can catch it.
 - Threaded loading was tried on Linux only; Android behaviour and times are unmeasured (DV-02, DV-03).
 - The export preset must include all resources, because scenes are named by path (set in the [presets](../android/configuration.md#common-values)).
-- GUT was chosen from its documentation and not run on 4.7.2; checks FW-01 to FW-09 come first in development.
+- GUT 9.7.1 ran simple tests on 4.7.2; checks FW-01 to FW-09 come first in development.
+- No Android export and no workflow on GitHub has been tried; times and use of minutes are estimates.
 - Android 7 (API 24) cannot be tested on the available phone (#35).
 - One new game instance per run costs an instantiation at *Play again*; target 50 ms or less, unmeasured (DV-03).
 - Muting during a call banner relies on `AudioManager.getMode()`, not tried on a device (DV-09). Nobody has heard the sounds (DV-22).
