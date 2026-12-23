@@ -211,7 +211,7 @@ Exactly one component may change each item. "Read by" lists everyone else who se
 | --- | --- | --- | --- |
 | Valid game definitions and their order | `GameRegistry` | Process, fixed after start | `Shell`, screens, `GameSession` |
 | Loads in progress and the wanted one | [`GameLoader`](game-loading.md#state) | Process | None; it emits a signal |
-| Setting values | `Settings` | Stored | Screens, `App`, `AudioService`, `GameSession`, effects (#8) |
+| Setting values | `Settings` | Stored | Screens, `App`, `AudioService`, `GameSession`, [`EffectLayer`](scene-architecture.md#effectlayer) |
 | Current locale of the engine | `App` | Process | Engine |
 | Best scores | `Records` | Stored | `LibraryScreen`, `GameSession` |
 | Counters and recent errors | `Diagnostics` | Stored | None in the app |

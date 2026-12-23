@@ -103,7 +103,7 @@ A game chooses from these four and states the choice in its specification. Thres
 
 Shake, particles, moving backgrounds and pulses are **decoration** and disappear with reduced motion. The movement of the player, targets and obstacles is part of the rules and never changes.
 
-These limits serve NFR-ACC-005: nothing flashes more than three times in any second. The 350 ms of MO-11 have the same purpose. #8 must keep them for the screen effects too, and each game specification shows the worst case at its highest difficulty.
+These limits serve NFR-ACC-005: nothing flashes more than three times in any second. The 350 ms of MO-11 have the same purpose. The [screen effects](visual-system.md#screen-effects) are static. Each game specification shows the worst case at its highest difficulty.
 
 ## Sound cues
 

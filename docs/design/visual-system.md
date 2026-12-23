@@ -3,9 +3,10 @@
 - **Issue:** #7
 - **Depends on:** [requirements](../product/requirements.md), [screens](screens.md)
 - **Requirements:** NFR-ACC-001, NFR-ACC-002, NFR-ACC-004, NFR-ACC-008, NFR-IP-001, FR-LOC-004
-- **Used by:** #8 (CRT effects), #9 (motion and sound), #27 to #31 (games), #38 (assets and listing)
+- **Decision on effects:** [ADR-0013](../adr/ADR-0013-screen-effects-and-renderer.md) (#8)
+- **Used by:** #9 (motion and sound), #27 to #31 (games), #38 (assets and listing)
 
-This document fixes colours, type, spacing, shapes and symbols. Sizes are in units (u) of the [reference resolution](screens.md#reference-and-stretch-settings). **(H)** marks a project hypothesis: the look has not been tried on users or on the reference device. The effects themselves belong to #8.
+This document fixes colours, type, spacing, shapes and symbols. Sizes are in units (u) of the [reference resolution](screens.md#reference-and-stretch-settings). **(H)** marks a project hypothesis: the look has not been tried on users or on the reference device.
 
 ## Direction
 
@@ -73,7 +74,7 @@ A game that needs other categories, such as numbers or pairs of symbols, tells t
 
 ## Effect budget
 
-This is a contract for #8. It lets contrast be calculated before the effects exist.
+The contract that the [screen effects](#screen-effects) obey. The contrast tables are calculated from it, so they stay valid if the effects change inside it.
 
 > At full strength, and for every pixel of a text or a control, the combination of all effects multiplies the linear luminance of the foreground by **at least 0.60** and adds **at most 0.02** to the linear luminance of its background.
 
@@ -84,7 +85,86 @@ light on dark:  (0.60 × L_fg + 0.05) / (L_bg + 0.02 + 0.05)
 dark on light:  (0.60 × L_fill + 0.05) / (L_ink + 0.02 + 0.05)
 ```
 
-where `L` is the relative luminance of WCAG 2. The background is not darkened in the formula, although effects would darken it too; the result is therefore on the safe side. If #8 cannot stay inside the budget, it reduces the effect, not the contrast. The background beyond the content may be darkened without limit.
+where `L` is the relative luminance of WCAG 2. The background is not darkened in the formula, although effects would darken it too; the result is therefore on the safe side. An effect that does not fit is reduced, not the contrast. The outer 20 u of the display, which [contain no text or control](screens.md#common-regions), may be darkened without limit.
+
+## Screen effects
+
+Two static effects in one drawing: **scanlines** and **edge shading**. Glow, colour distortion, curvature and flicker are rejected; the reasons, the costs and the renderer are in [ADR-0013](../adr/ADR-0013-screen-effects-and-renderer.md). They cover every screen, dialog and game alike.
+
+### Drawing
+
+`EffectRect` ([node](../architecture/scene-architecture.md#effectlayer)) covers the whole display, including the area behind cutouts. For each pixel, in sRGB values from 0 to 1:
+
+```text
+p    = position in u from the top left corner of the display
+q    = min(p, display_u - p)                       distance to the nearest edges
+d    = edge_u - length(max(edge_u - q, 0))         0 at the edge, edge_u inside
+e    = mix(edge_factor, 1, smoothstep(0, edge_u, d))
+dark = (pixel row mod period_px) < dark_px
+
+result = screen × (dark ? line_factor : 1) × e  +  (dark ? 0 : lift) × e
+```
+
+With `blend_premul_alpha` this is: colour = the second term, alpha = 1 minus the factor of the first. The pixel row is the integer part of `FRAGCOORD.y`. The lift makes the lines visible on the dark background, where darkening alone cannot be seen.
+
+### Inputs
+
+| Input | Type | Full | Reduced | Origin |
+| --- | --- | --- | --- | --- |
+| `line_factor` | float | 0.84 | 0.92 | Constant (H) |
+| `lift` | vec3 | (6, 8, 12) / 255 | (3, 4, 6) / 255 | Constant (H) |
+| `edge_factor` | float | 0.30 | 0.30 | Constant (H) |
+| `edge_u` | float | 20 | 20 | Constant; may not grow |
+| `display_u` | vec2 | Visible size in units | Same | Display |
+| `period_px` | int | `max(3, round(4 × s))` | Same | Display |
+| `dark_px` | int | `max(1, period_px / 3)`, integer division | Same | Display |
+
+`s` = window width in pixels / visible width in units. Whole pixels avoid uneven bands. Results: 480 px wide, 3 and 1; 720 px, 4 and 1; 1080 px, 6 and 2. The shader's own defaults are the *Full* column for a display of 720 × 1280 px.
+
+### Levels
+
+| *Screen effects* | Scanlines | Edge shading | Drawing |
+| --- | --- | --- | --- |
+| **Full** (default) | Full | Yes | One |
+| **Reduced** | Half | Yes | One; same cost as *Full* |
+| **Off** | None | None | **None** |
+
+A change applies at once, so *Settings* shows its own result. Motion follows its [own rules](interactions.md#when-motion-is-allowed). Nothing in either effect changes with time, so they cannot flash.
+
+### Measuring the budget
+
+**Effect card.** A test scene shows a filled rectangle of each foreground on each background it is used on, all at least 20 u from the edges. It is drawn with *Off* and then with each level, at 1080 × 2400, 720 × 1280, 480 × 854 and 1536 × 2048 px, and both pictures are compared pixel by pixel:
+
+- smallest ratio of the luminance of a foreground to its value with *Off*: at least 0.60;
+- largest difference of a background: at most 0.02;
+- smallest contrast from any foreground pixel to any pixel of its background: the limits of [foregrounds and contrast](#foregrounds-and-contrast).
+
+It needs a renderer, but a virtual display with software OpenGL is enough. Measured on 2026-12-22 with a trial of these values, equal at all four sizes:
+
+| | Limit | Full | Reduced |
+| --- | --- | --- | --- |
+| Foreground, smallest ratio | 0.60 | 0.675 (`danger`) | 0.828 (`text_dim`) |
+| Background, largest addition | 0.020 | 0.010 (`raised`) | 0.005 (`raised`) |
+| Smallest text contrast (`text_dim` on `surface`) | 4.5 | 6.3 | 7.9 |
+| `line` on `surface` | 3.0 | 4.5 | 5.6 |
+
+Dark text on a bright fill is included, because `ink` has the value of `bg`: the pair of luminances is the same.
+
+### Performance budget and fallback
+
+| Limit | Value | Checked by |
+| --- | --- | --- |
+| Draw calls added | 1; 0 with *Off* | Effect card |
+| Texture reads, screen copies, `SubViewport` | 0 | Automated search |
+| Smooth frames with *Full* | At least 95 % (NFR-PERF-001) | DV-04 |
+| Loss of smooth frames against *Off* | At most 2 percentage points (H) | DV-21 |
+
+For a player with a slow phone the fallback is *Off*, which removes the whole drawing (NFR-PERF-005). If the **reference device** exceeds a limit, these steps are tried in order, and the first that passes is recorded in ADR-0013:
+
+1. If *Off* also fails DV-04, the effects are not the cause: the game's drawing is examined first.
+2. Hide the effects while a run is active, and keep them in the library and all other screens.
+3. Measure the Mobile renderer.
+4. Make *Off* the default and leave the others as a choice.
 
 ## Type
 
@@ -214,7 +294,10 @@ This list reduces risk. It is not a legal opinion.
 | Check | Method | Requirement |
 | --- | --- | --- |
 | The contrast of every pair in the tables is recalculated from the theme's colours | Unit | NFR-ACC-001, NFR-ACC-002 |
-| The effect budget: a test card with every pair is rendered at full strength and measured | Defined by #8 | NFR-ACC-001 |
+| The [effect card](#measuring-the-budget) at four sizes and both levels | Review, on a computer | NFR-ACC-001 |
+| `period_px`, `dark_px` for windows 480, 720, 1080 and 1440 px wide | Unit | NFR-ACC-001 |
+| *Off* hides `EffectLayer`; *Full* and *Reduced* show it, with their values | Scene | NFR-PERF-005, NFR-ACC-006 |
+| The shader of the effects does not use `TIME` | Automated search | NFR-ACC-005 |
 | No colour value outside the theme | Automated search | NFR-ACC-001 |
 | No text below 32 u | Scene | NFR-ACC-008 |
 | Every character of `texts.csv` exists in the font | Unit | FR-LOC-001 |
@@ -228,4 +311,4 @@ This list reduces risk. It is not a legal opinion.
 
 **Not verified:** the original font file in the Google Fonts repository, which must be compared with the packaged one when it is added; the origin of the look of Press Start 2P and VT323, which is general knowledge.
 
-**Assumptions:** the palette and the font are pleasant and evoke the era; `amber` and `cyan` keep their effect on the reference display. The owner sees both in the first development build and can change any value in the theme, if the contrast table is recalculated.
+**Assumptions:** the strength of the effects is attractive on a phone, where the lines are about 0.4 mm apart; the palette and the font are pleasant and evoke the era; `amber` and `cyan` keep their effect on the reference display. The owner sees both in the first development build and can change any value in the theme, if the contrast table is recalculated.

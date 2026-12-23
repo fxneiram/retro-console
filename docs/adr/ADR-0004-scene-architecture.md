@@ -67,7 +67,7 @@ The base is one variable that holds either the library or a session, and a sessi
 - The library is rebuilt on return. It has five entries, so the cost is small; `Shell` remembers which game to highlight.
 - Navigation signals may not be emitted from `_enter_tree`, `_ready` or `_exit_tree`.
 - Signals that come from a game are handled in two steps, because they may come from a physics callback. #13 defines this.
-- Global effects are drawn by one layer at the end of `Shell` (#8), so screens do not know about them.
+- Global effects are drawn by one layer at the end of `Shell` ([ADR-0013](ADR-0013-screen-effects-and-renderer.md)), so screens do not know about them.
 
 ## Risks
 

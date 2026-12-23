@@ -23,7 +23,8 @@ root (Window)
         ├── ModalBlocker   ColorRect, full display, stops touches; visible only with a modal
         ├── ModalColumn    SafeColumn, ignores touches itself
         │   └── modal      [0..1] LoadingPanel or DialogPanel
-        └── EffectLayer    CanvasLayer, above everything; content defined by #8
+        └── EffectLayer    CanvasLayer, layer 1, above everything
+            └── EffectRect ColorRect, full display, ignores touches
 
 GameSession                Control, fills ScreenColumn
 ├── PlayView               Control (SC-05)
@@ -124,6 +125,20 @@ It translates notifications into `Shell.handle_back()`, `Shell.foreground_lost()
 | Consumes | All signals of the scenes it creates; storage failure from `LocalStore`, also checked once at creation ([persistence](../services/persistence.md#who-hears-about-a-failure)); `loaded` and `failed` of [`GameLoader`](game-loading.md#loading); `consent_form_ready` and `privacy_options_finished` of [`AdsService`](../services/advertising.md#adsservice) |
 | State | `base`, `covers`, `modal`, last played game ID, one pending storage notice |
 | Entry, exit | Step 8 of the [initialization order](component-responsibilities.md#initialization-order); process end |
+
+### `EffectLayer`
+
+| | |
+| --- | --- |
+| Purpose | Draw the [screen effects](../design/visual-system.md#screen-effects) ([ADR-0013](../adr/ADR-0013-screen-effects-and-renderer.md)) |
+| Root and script | `CanvasLayer`, `effect_layer.gd`; part of the scene of `Shell` |
+| Nodes | `EffectRect`: `ColorRect`, colour `Color(0, 0, 0, 0)`, `mouse_filter` *Ignore*, material with `shared/shaders/screen_effects.gdshader` |
+| Dependencies | `setup(settings: Settings)`, called by `Shell` |
+| Emits | Nothing |
+| Consumes | `Settings.changed` for `screen_effects`; `size_changed` of the root window, to calculate the display inputs again |
+| Entry, exit | As `Shell` |
+
+It sets `visible` and the shader inputs, nothing else. It is the only `CanvasLayer` of the app. The transparent colour matters: if the shader cannot be compiled, the engine draws the rectangle in its own colour.
 
 ### `LibraryScreen`
 

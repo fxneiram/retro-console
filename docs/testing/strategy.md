@@ -111,7 +111,7 @@ Each game has `tests/games/<id>/replays.json` with at least three entries:
 
 ## What cannot be tested without a display
 
-`--headless` uses a display driver that draws nothing. Not covered there: the look of the CRT effects, shader errors, contrast, colours and text rendering. These belong to *Review*, on a computer with a display or on the device. Layout sizes, visibility of nodes and the absence of an effect pass (NFR-PERF-005) are properties of nodes and are tested without one.
+`--headless` uses a display driver that draws nothing. Not covered there: the look of the CRT effects, shader errors, contrast, colours and text rendering. These belong to *Review*, on a computer with a display or on the device. For the [effect card](../design/visual-system.md#measuring-the-budget) a virtual display with software OpenGL is enough. Layout sizes, visibility of nodes and the absence of an effect pass (NFR-PERF-005) are properties of nodes and are tested without one.
 
 ## Test app
 
@@ -199,6 +199,7 @@ These cannot be replaced by a test on a computer. They are done by a person with
 | DV-18 | Screens with cutout and both kinds of system navigation; no symbol under a rounded corner | NFR-COMPAT-002 |
 | DV-19 | All tests of this table without a crash or an ANR | NFR-STAB-001 |
 | DV-20 | Change font size, display size, dark mode and language of Android in *Library*, *Paused* and, from the quick settings if offered, *Playing*; return. The same screen or a normal start at the library ([accepted results](../android/configuration.md#changes-of-the-device-configuration)) | FR-LIFE-002, FR-LIFE-003 |
+| DV-21 | Repeat DV-04 with *Screen effects* off, for the game with the lowest share in DV-04. The share with *Full* is at most 2 percentage points lower (H). Otherwise the [fallback steps](../design/visual-system.md#performance-budget-and-fallback) | NFR-PERF-001, NFR-PERF-005 |
 
 **Not covered by the device:** API 24 to the version before that of the phone, weak processors, small and wide screens. #35 decides whether an emulator with API 24 and the pre-launch report of Google Play are used; until then NFR-COMPAT-001 is proved only by the manifest.
 
@@ -208,7 +209,7 @@ For DV-19 the log is examined after the session with `adb logcat -b crash -d`, a
 
 1. The complete automatic set runs at every push. There is no reduced set, because it is short.
 2. A corrected fault gets a test that failed before the correction, at the lowest level that shows it. If only the device shows it, it gets a row in the table above.
-3. DV-01 to DV-20 are repeated for every release. After a change that touches only one game, DV-04 is limited to that game.
+3. DV-01 to DV-21 are repeated for every release. After a change that touches only one game, DV-04 is limited to that game.
 4. A new version of Godot, GUT or the ad plugin requires FW-01 to FW-08, all automatic tests and all device tests.
 5. A failing or unreliable test is corrected or its fault is. It is not disabled and not repeated until it passes.
 

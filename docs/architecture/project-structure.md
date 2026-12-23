@@ -24,7 +24,7 @@ res://
 ├── export_presets.cfg          no secrets; values in android/configuration.md
 ├── .gitignore  .gitattributes
 ├── app/                        app.tscn, app.gd
-├── shell/                      shell.tscn, shell.gd, game_loader.gd
+├── shell/                      shell.tscn, shell.gd, game_loader.gd, effect_layer.gd
 │   ├── library/                library_screen.*, library_entry.*
 │   ├── settings/               settings_screen.*, setting_selector.*
 │   ├── credits/                credits_screen.*
@@ -126,7 +126,7 @@ The first group follows the [Godot style guide](https://github.com/godotengine/g
 | Game ID, folder and scene | The same word | `reflex_grid/reflex_grid.tscn` |
 | Images | Subject, then state or size | `icon.png`, `tile_flipped.png` |
 | Sounds and music | Cue or place. Formats by #19 | `match_found`, `library_theme` |
-| Shaders | Effect, `.gdshader` | `scanlines.gdshader` |
+| Shaders | Effect, `.gdshader` | `screen_effects.gdshader` |
 | Tests | `test_` and the file under test; functions `test_`, condition, result | `test_records.gd`, `test_equal_score_is_not_new` |
 | Fakes | `Fake` and the class they replace | `fake_local_store.gd` |
 | Text keys | See below | `REFLEX_GRID_GOAL` |

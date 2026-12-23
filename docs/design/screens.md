@@ -78,6 +78,8 @@ The function returns a rectangle of size zero while Android has not yet delivere
 | Middle | Between the other two | Screen content, side margins 24 u |
 | Actions | Bottom of the safe area, margin 24 u | Buttons 672 u wide, stacked, 24 u apart |
 
+**Edge zone.** The outer 20 u of the display belong to the [edge shading](visual-system.md#screen-effects). No text, symbol or outline of a control enters them. A screen without actions, such as *Settings* and *Credits*, ends its scrolling region 24 u above the bottom of the safe area. The pressed fill of a top bar button may enter the zone, because its symbol does not.
+
 ### Playfield
 
 All games play inside one logical rectangle of **672 × 960 u**, whatever the device.

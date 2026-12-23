@@ -56,13 +56,15 @@ They are equal in the four presets. An option that is not listed keeps the engin
 | `version/code`, `version/name` | #35 | |
 | `keystore/*` | **Empty in Git.** Supplied by environment variables | #35 |
 | `xr_features/xr_mode` | Regular | No XR |
-| `shader_baker/enabled` | Decided with the renderer, #8 | |
+| `shader_baker/enabled` | false | Not supported by the [renderer](../adr/ADR-0013-screen-effects-and-renderer.md) |
 | Export mode | *Export all resources in the project* | [ADR-0006](../adr/ADR-0006-game-registration.md) |
 
 Project settings that belong to the platform:
 
 | Setting | Value |
 | --- | --- |
+| `rendering/renderer/rendering_method`, `rendering_method.mobile` | `gl_compatibility` ([ADR-0013](../adr/ADR-0013-screen-effects-and-renderer.md)) |
+| `rendering/viewport/hdr_2d` | false |
 | `display/window/handheld/orientation` | Portrait (1) |
 | `display/window/energy_saving/keep_screen_on` | false ([lifecycle](../architecture/game-lifecycle.md#keeping-the-screen-on)) |
 | `application/config/quit_on_go_back` | false |
