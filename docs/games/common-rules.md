@@ -137,7 +137,7 @@ The player never sees a seed, and a finished run keeps none.
 
 ## Difficulty
 
-A game's difficulty is a **level**, an integer from 0, which depends only on ticks, score or completed boards. Every parameter that changes is one row of this table in the game's specification. A sentence such as "gets faster" is not enough.
+A game's difficulty is a **level**, an integer from 0, which depends only on ticks, score, moves or completed boards. Every parameter that changes is one row of this table in the game's specification. A sentence such as "gets faster" is not enough.
 
 | Column | Content |
 | --- | --- |
