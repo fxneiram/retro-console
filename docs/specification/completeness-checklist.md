@@ -27,8 +27,8 @@ Mirrors section 11 of the [charter](agent-charter.md). Tick an item only with a 
 - [x] Memory Grid: [specification](../games/memory-grid.md)
 - [x] Pixel Runner: [specification](../games/pixel-runner.md)
 - [x] Number Merge: [specification](../games/number-merge.md)
-- [ ] Neon Dodge
-- [ ] Contracts consistent across all five
+- [x] Neon Dodge: [specification](../games/neon-dodge.md)
+- [x] Contracts consistent across all five: each specification has its *Contract* section without an exception; cues, text keys and length limits were compared by a script (#25). The contract tests CT-01 to CT-20 prove it in development
 
 ## Services
 - [x] Persistence: [local persistence](../services/persistence.md)
