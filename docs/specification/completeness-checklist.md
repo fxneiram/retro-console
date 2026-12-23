@@ -25,7 +25,7 @@ Mirrors section 11 of the [charter](agent-charter.md). Tick an item only with a 
 ## Games
 - [x] Reflex Grid: [specification](../games/reflex-grid.md)
 - [x] Memory Grid: [specification](../games/memory-grid.md)
-- [ ] Pixel Runner
+- [x] Pixel Runner: [specification](../games/pixel-runner.md)
 - [ ] Number Merge
 - [ ] Neon Dodge
 - [ ] Contracts consistent across all five
