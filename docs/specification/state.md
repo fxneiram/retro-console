@@ -2,12 +2,12 @@
 
 Snapshot rewritten at the end of every run. History is in #1.
 
-- **Last run:** 2026-12-23 01:05 UTC
-- **Progress:** 25 of 37 work issues done (excludes the log and two epics)
-- **Done:** #2, #4, #5, #6, #7, #8, #9, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #26, #27, #32, #33, #37
+- **Last run:** 2026-12-23 02:00 UTC
+- **Progress:** 27 of 37 work issues done (excludes the log and two epics). The epic of the architecture, #10, is closed
+- **Done:** #2, #4, #5, #6, #7, #8, #9, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #26, #27, #28, #32, #33, #37
 - **In progress:** none
 - **Blocked:** #3. It needs an Android SDK and a phone. Its report ends in #39, #40 and the gate, so the specification cannot be finished without it. The owner's options are in the issue
-- **Next:** #28 to #31 (games) and #34 (workflow and CI) are ready; #24 (overview, high priority) is ready now that #19 is done and goes first. #38 is ready too.
+- **Next:** #29, #30 and #31 (games) and #34 (workflow and CI) are ready, all of medium priority; the games open #36 (high). #38 (low) is ready too. #35 waits for #34.
 
 ## Decisions in force
 
@@ -27,6 +27,8 @@ Snapshot rewritten at the end of every run. History is in #1.
 - ADR-0014 (Accepted): touches through the engine's interface, no input manager; each game uses one `GameTouch`, which gives encoded actions per tick ([input](../architecture/contracts.md#input))
 - [Interactions](../design/interactions.md): tap on release, swipe 48 u, scroll 24 u; motion only on arrival, 120 ms, never blocking input; nine console sound cues; limits for flashes in games
 - [Audio](../services/audio.md): three buses; music only in the library and while playing; a game's cue finds its file by name; the app mutes itself during a call by asking for Android's audio mode; **provisional**: sounds generated from recipes (Q-012)
+- [Overview](../architecture/overview.md): the whole system on one page; components in eight layers, each naming only lower ones ([dependencies](../architecture/component-responsibilities.md#dependencies))
+- [Memory Grid](../games/memory-grid.md): boards from 3 × 4 to 5 × 6 cards, a number of tries for each board, no time limit and no points for speed, 24 symbols in 12 families
 - [Reflex Grid](../games/reflex-grid.md): 4 × 6 cells, three lives, decoys, score from reaction and streak
 - [Diagnostics](../services/diagnostics.md): local counters only, one write at the end of a run, no analytics SDK and no screen; local data cannot measure retention
 - [Privacy](../product/privacy-and-compliance.md): no age question; **provisional**: non-personalized ads for everyone (`TEEN`), no age signal SDK, first release without Brazil and the United States (owner); there is no budget for a lawyer
@@ -60,7 +62,7 @@ Snapshot rewritten at the end of every run. History is in #1.
 - Android 7 (API 24) cannot be tested on the available phone (#35).
 - One new game instance per run costs an instantiation at *Play again*; target 50 ms or less, unmeasured (DV-03).
 - Muting during a call banner relies on `AudioManager.getMode()`, not tried on a device (DV-09). Nobody has heard the sounds (DV-22).
-- The numbers of Reflex Grid come from a simulation with invented players.
+- The numbers of Reflex Grid and Memory Grid come from simulations with invented players. A run of Memory Grid without a press never ends and keeps the screen on.
 - The only test device is a Galaxy S21 FE, so low-end performance stays unvalidated.
 - A new personal Google Play account adds at least 14 days of closed testing with 12 testers before production.
 

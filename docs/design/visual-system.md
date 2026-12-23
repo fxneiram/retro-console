@@ -49,6 +49,7 @@ Each cell gives the contrast **without effects / in the worst case** allowed by 
 | `ink` on `text` | 17.0 / 7.7 |
 | `ink` on `cyan` | 12.2 / 5.6 |
 | `ink` on `danger` | 11.2 / 5.2 |
+| `ink` on `good` | 12.8 / 5.9 |
 
 Rules:
 
