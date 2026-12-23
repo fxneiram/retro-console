@@ -236,6 +236,8 @@ Four units are at least 1.8 dp on the narrowest phone, so outlines never fall be
 | Library entry | Fill `surface`, outline `line` | Outline `amber`, 8 u | Does not occur |
 | Last played | As normal, outline `cyan` 8 u and the marker symbol | As above | |
 
+The engine leaves a button in the state *hover* after a touch. The styles for *hover* and *hover pressed* are therefore equal to *normal* and *pressed*. No control shows a focus frame, because none takes the [focus](../architecture/contracts.md#rules-for-nodes).
+
 A dialog is `surface` with an outline in `line`; everything behind it is covered by `bg` at 80 % opacity.
 
 ### Background

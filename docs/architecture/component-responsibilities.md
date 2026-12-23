@@ -94,7 +94,7 @@ A test does the same with fakes and needs no global preparation.
 | Game Result Processor | No component | Processing is one short sequence, submit to `Records` and record in `Diagnostics`, done by `GameSession` |
 | Local Storage Manager | Kept as `LocalStore` | Reduced to file access so that it holds no domain rules |
 | Audio Manager, Ads Manager | Kept as services | See the table above |
-| Input Manager | Not a service for now | No state needs to outlive a screen; #17 makes the final decision |
+| Input Manager | No component | The engine already decides which control a touch belongs to; games share the class `GameTouch` ([ADR-0014](../adr/ADR-0014-input-handling.md)) |
 | Configuration Manager | Merged into `Settings` | There is no other runtime configuration, and remote configuration is out of scope |
 | Analytics or diagnostics | Kept as `Diagnostics` | Local only |
 | Event bus | Rejected | It hides who depends on whom; direct signals between parent and child are enough |

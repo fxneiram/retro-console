@@ -26,7 +26,7 @@ func step(actions: PackedInt32Array) -> void   # exactly one tick
 func snapshot() -> Dictionary                  # everything that affects rules or score
 ```
 
-- `step` first applies the actions in the order given and then advances one tick. What an action number means, and how a position is packed into it, is defined by #17 and by the game.
+- `step` first applies the actions in the order given and then advances one tick. What an action number means, and how a position is packed into it, is defined by [`GameTouch`](../architecture/contracts.md#gametouch); each game states the gesture it uses.
 - What happened in a tick is read afterwards from typed properties of the rules, for example `score` and `is_over`. The rules emit no signals.
 - `MiniGame.debug_snapshot()` returns `snapshot()`.
 - There is no shared base class. Nothing outside a game calls its rules, except its own tests.

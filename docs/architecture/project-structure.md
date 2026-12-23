@@ -38,7 +38,7 @@ res://
 │   ├── audio/                  audio_service.gd, buses and players (#19)
 │   └── ads/                    ads_service.gd, ad_policy.gd, ad_provider.gd, ad_units.gd,
 │   │                           mock_ad_provider.gd, ad_mob_provider.gd
-├── contract/                   mini_game.gd, game_context.gd, game_result.gd,
+├── contract/                   mini_game.gd, game_context.gd, game_touch.gd, game_result.gd,
 │                               result_detail.gd, game_error.gd, game_definition.gd
 ├── ui/                         screen.gd, safe_column.gd, reusable controls
 ├── shared/                     read-only assets

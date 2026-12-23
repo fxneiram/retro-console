@@ -17,3 +17,4 @@ Statuses: **Proposed** (not yet binding), **Accepted**, **Superseded**. New reco
 | [ADR-0011](ADR-0011-test-framework.md) | GUT for automated tests, with hand-written fakes | Accepted; first-run checks pending |
 | [ADR-0012](ADR-0012-android-build.md) | Four export presets, a generated Gradle project and an exact permission list | Accepted; first export pending in #3 |
 | [ADR-0013](ADR-0013-screen-effects-and-renderer.md) | Compatibility renderer and one static overlay for the CRT effects | Accepted; speed on the device pending |
+| [ADR-0014](ADR-0014-input-handling.md) | Touch through the interface of the engine, without an input manager | Accepted |

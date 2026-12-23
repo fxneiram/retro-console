@@ -25,7 +25,7 @@ This document fixes the gestures, the motion and the sound cues of the shell, an
 | **Back** | Android's gesture or button | [Back table](../architecture/game-lifecycle.md#back) |
 
 - Buttons use the engine's normal mode, *action on release*. The pressed look appears in the first frame after the touch.
-- 24 u is the `scroll_deadzone` of every `ScrollContainer`. A tap with a small slip therefore stays a tap.
+- The engine setting for the 24 u is in [input](../architecture/contracts.md#rules-for-nodes). A tap with a small slip therefore stays a tap.
 - Lists slow down with the engine's own scrolling. There are no pages and no swipe between screens.
 - A selector changes one step for each tap. Holding does not repeat: the longest way is 10 steps.
 - Taps are not limited in rate. A second tap has no effect after navigation, because the old screen [accepts no input](../architecture/scene-architecture.md#common-rules-for-screens).
@@ -45,8 +45,9 @@ A game chooses from these four and states the choice in its specification. Thres
 - A press answers sooner than a tap, which matters in games of reaction. It is safe because nothing scrolls there.
 - A swipe that stays between the axes waits until one is clearly longer. It has no time limit, so slow fingers are not punished.
 - A game uses *press* **or** *swipe* for its main action, not both: every swipe begins with a press.
-- Only the first finger counts. Others are ignored until all are lifted (#17).
-- A touch cancelled by Android ends without an action.
+- **Fingers:** in a game that uses only *press*, each finger counts, because two thumbs often overlap. A swipe, a drag and a press with *release* follow the first finger; others are ignored until all are lifted.
+- A touch cancelled by Android gives no new action. If the game uses *release*, it receives it, because the touch has ended.
+- Recognition, encoding and the forgetting of touches are in one shared class, [`GameTouch`](../architecture/contracts.md#gametouch).
 - A touch held during a pause is forgotten (CT-11).
 
 **Edges.** An inward swipe from the left or right edge is Android's Back gesture. In play it pauses the game, which loses nothing. The app does not ask Android to exclude these areas. No game may **require** a swipe or drag to begin within **56 u** (H) of the sides of the playfield; presses are allowed there.
@@ -167,7 +168,7 @@ Music is not a cue. Which music plays in which state belongs to #19.
 | Check | Method | Requirement |
 | --- | --- | --- |
 | In a list that scrolls: a slip of 23 u still activates the entry; 24 u scrolls and activates nothing | Scene | NFR-ACC-007 |
-| Swipe: 47 u gives nothing, 48 u one direction; 48 by 32 u is accepted, 48 by 33 u is not; a second direction in the same touch is ignored | Unit, for the shared function that #17 defines | NFR-ACC-007 |
+| Swipe: 47 u gives nothing, 48 u one direction; 48 by 32 u is accepted, 48 by 33 u is not; a second direction in the same touch is ignored | Unit, `GameTouch.swipe_direction` | NFR-ACC-007 |
 | A tap in the first frame that accepts input, during MO-01, works; no error follows | Scene | FR-LIB-003 |
 | Ten taps in one second on a selector button: ten steps, and at most 3 changes of its look | Scene | NFR-ACC-005 |
 | With *Reduced* and *Off* no shell tween is created, and countdown, card and guard keep their time | Scene | NFR-ACC-006 |

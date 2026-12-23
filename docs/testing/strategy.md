@@ -38,7 +38,7 @@ GUT means GUT 9.7.1 on Godot 4.7.2. "Automatic" means at every push (#34).
 | 11 | Android device | Test app, product app, a person | [Device-only tests](#device-only-tests) | `tests/device/` | Before a release |
 | 12 | Regression | All of the above | [Regression](#regression) | As above | Automatic; before a release |
 
-The contract tests CT-01 to CT-18 are of types 3 and 4. They are in `tests/contract/`, receive the games from `GameList` as parameters and need no change for a new game.
+The contract tests CT-01 to CT-20 are of types 3 and 4. They are in `tests/contract/`, receive the games from `GameList` as parameters and need no change for a new game.
 
 ## Running the tests
 
@@ -57,7 +57,7 @@ godot --headless --path . --fixed-fps 60 -s addons/gut/gut_cmdln.gd \
 
 | Hook | Does |
 | --- | --- |
-| `tests/pre_run.gd` | Sets the process mode of the runner to `ALWAYS`. Deletes and creates `user://tests/` |
+| `tests/pre_run.gd` | Sets the process mode of the runner to `ALWAYS` and the window to 720 × 1280. Deletes and creates `user://tests/` |
 | `tests/post_run.gd` | Sets exit code 1 if fewer scripts ran than there are `test_*.gd` files, or if a test is pending |
 
 An engine error therefore fails any test, which is the meaning of "no engine error" in this specification. A test that provokes an error on purpose must expect it with `assert_engine_error` or `assert_push_error`.
@@ -90,7 +90,7 @@ An engine error therefore fails any test, which is the meaning of "no engine err
 
 A fake extends the class it replaces, so a changed signature is an error when the script loads. `tests/support.gd` holds the helpers `wait_real`, `tap`, `drag` and `TestPlayfield`.
 
-**Touch.** `tap(position)` and `drag(...)` send `InputEventScreenTouch` and `InputEventScreenDrag` through `Input.parse_input_event`, then call `Input.flush_buffered_events()`. This is the route that applies the project's touch settings; `Viewport.push_input` skips them. Tests use one finger (NFR-ACC-007). "Ten taps in one frame" are ten calls without a wait.
+**Touch.** `tap(position)` and `drag(...)` send `InputEventScreenTouch` and `InputEventScreenDrag` through `Input.parse_input_event`, then call `Input.flush_buffered_events()`. This is the route that applies the project's touch settings; `Viewport.push_input` skips them. Both take an optional finger, 0 by default; other fingers are used only by the tests of [input](../architecture/contracts.md#validation-of-input). Without a display the window measures 64 × 64 pixels and touches miss their targets, so `pre_run.gd` sets it to 720 × 1280, and a test that needs another size restores this one. "Ten taps in one frame" are ten calls without a wait.
 
 ### Replays
 
@@ -210,7 +210,7 @@ For DV-19 the log is examined after the session with `adb logcat -b crash -d`, a
 1. The complete automatic set runs at every push. There is no reduced set, because it is short.
 2. A corrected fault gets a test that failed before the correction, at the lowest level that shows it. If only the device shows it, it gets a row in the table above.
 3. DV-01 to DV-21 are repeated for every release. After a change that touches only one game, DV-04 is limited to that game.
-4. A new version of Godot, GUT or the ad plugin requires FW-01 to FW-08, all automatic tests and all device tests.
+4. A new version of Godot, GUT or the ad plugin requires FW-01 to FW-09, all automatic tests and all device tests.
 5. A failing or unreliable test is corrected or its fault is. It is not disabled and not repeated until it passes.
 
 ## Verified facts and assumptions
@@ -228,7 +228,7 @@ For DV-19 the log is examined after the session with `adb logcat -b crash -d`, a
 
 | Assumption | Checked by |
 | --- | --- |
-| GUT behaves as documented on 4.7.2 | FW-01 to FW-08 |
+| GUT behaves as documented on 4.7.2 | FW-01 to FW-09 |
 | The simulated touch reaches the interface without a display | FW-04. Otherwise the helper sends touch and mouse events with `push_input` |
 | The main scene can be overridden by a feature | First export of the test app. Otherwise the setting is changed for that export only |
 | `var_to_bytes` gives equal bytes on Linux and Android for dictionaries of integers | DV-01, which compares the score separately from the hash |

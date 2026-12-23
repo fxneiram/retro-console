@@ -94,7 +94,8 @@ var animated: bool = false             # set by the owner before add_child: not 
 2. `accepts_input` becomes true in the next frame, or after 0.5 s for `ResultScreen`. The [entrance motion](../design/interactions.md#transitions) does not delay it. While it is false, pointer input is disabled for the whole screen (`mouse_behavior_recursive`) and the owner drops Back.
 3. A screen emits at most one navigation signal in its life, except those that open a cover or a dialog. After emitting, it sets `accepts_input` to false. The owner restores it with `restore_input()` when the screen is uncovered or an action is cancelled.
 4. Leaving is immediate. Motion belongs to the arriving screen and never delays the removal of the old one.
-5. A missing `setup` is detected by an assertion in `_ready` (ADR-0003).
+5. Mouse filters, focus and held touches follow the [input rules](contracts.md#input).
+6. A missing `setup` is detected by an assertion in `_ready` (ADR-0003).
 
 ## Scene specifications
 

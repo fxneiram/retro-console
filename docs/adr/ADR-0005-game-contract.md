@@ -85,6 +85,6 @@ The common faults of small game collections are incomplete resets, timers that i
 
 ## Validation requirements
 
-- The contract tests CT-01 to CT-18 pass for all five games without exceptions (FR-GAME-008).
+- The contract tests CT-01 to CT-20 pass for all five games without exceptions (FR-GAME-008).
 - Automated check: only `game_session.gd` writes `paused`, and the forbidden calls above do not appear under the games directory.
 - Unit tests cover every cell of the state and event table with a fake game.

@@ -2,12 +2,12 @@
 
 Snapshot rewritten at the end of every run. History is in #1.
 
-- **Last run:** 2026-12-22 23:06 UTC
-- **Progress:** 21 of 37 work issues done (excludes the log and two epics)
-- **Done:** #2, #4, #5, #6, #7, #9, #11, #12, #13, #14, #15, #16, #18, #20, #21, #22, #23, #26, #32, #33, #37
+- **Last run:** 2026-12-23 00:05 UTC
+- **Progress:** 23 of 37 work issues done (excludes the log and two epics)
+- **Done:** #2, #4, #5, #6, #7, #8, #9, #11, #12, #13, #14, #15, #16, #17, #18, #20, #21, #22, #23, #26, #32, #33, #37
 - **In progress:** none
 - **Blocked:** none
-- **Next:** #8 CRT effects (high; needs official sources). Then #17 input (high, ready since #9), whose last criterion depends on the effects chosen in #8. #19, #34 and #38 are also ready. After #17, the five games are ready. #3 is ready but needs an Android SDK; the network of the scheduled runs does not reach Google's SDK download.
+- **Next:** the five games, #27 to #31, are ready now that #17 is done; #34 (workflow and CI), #19 (audio) and #38 (listing) are ready too. #3 is ready but needs an Android SDK; the network of the scheduled runs does not reach Google's SDK download.
 
 ## Decisions in force
 
@@ -23,10 +23,12 @@ Snapshot rewritten at the end of every run. History is in #1.
 - ADR-0010 (Accepted): 60 fixed ticks per second and integer rules in every game; no engine physics; one seed per run ([common rules](../games/common-rules.md))
 - ADR-0011 (Accepted, first-run checks pending): GUT 9.7.1 with hand-written fakes; the test runner is `ALWAYS`; a separate test app for the phone ([testing strategy](../testing/strategy.md))
 - ADR-0012 (Accepted, first export pending): presets `dev`, `device_tests`, `release_check`, `store`; generated Gradle project; the permissions of the artifact must equal a list ([configuration](../android/configuration.md), [permissions](../android/permissions.md)). No audio focus in the MVP
+- ADR-0013 (Accepted, speed on the device pending): Compatibility renderer; scanlines and edge shading in one static overlay for the whole app; no glow, colour distortion, curvature or flicker ([screen effects](../design/visual-system.md#screen-effects))
+- ADR-0014 (Accepted): touches through the engine's interface, no input manager; each game uses one `GameTouch`, which gives encoded actions per tick ([input](../architecture/contracts.md#input))
 - [Interactions](../design/interactions.md): tap on release, swipe 48 u, scroll 24 u; motion only on arrival, 120 ms, never blocking input; nine console sound cues; limits for flashes in games
 - [Diagnostics](../services/diagnostics.md): local counters only, one write at the end of a run, no analytics SDK and no screen; local data cannot measure retention
 - [Privacy](../product/privacy-and-compliance.md): no age question; **provisional**: non-personalized ads for everyone (`TEEN`), no age signal SDK, first release without Brazil and the United States (owner); there is no budget for a lawyer
-- [Visual system](../design/visual-system.md): colour tokens, one font (Share Tech Mono), square flat shapes, and an effect budget that #8 must respect
+- [Visual system](../design/visual-system.md): colour tokens, one font (Share Tech Mono), square flat shapes, an effect budget, and the effects that respect it
 - [Data models](../architecture/data-models.md): typed objects between components, one owner for each piece of state, one `GameError` type
 - [Game lifecycle](../architecture/game-lifecycle.md): `App` reacts only to `FOCUS_OUT`, `FOCUS_IN` and Back; Back in the library moves the app to the background; one recorder per error category; leak check with pass criteria
 - [Project structure](../architecture/project-structure.md): folders by feature with a table of allowed dependencies; one text file for all languages. **The MVP is in Spanish only**, ready for more, with no text in code ([languages](../architecture/project-structure.md#languages))
@@ -52,12 +54,15 @@ Snapshot rewritten at the end of every run. History is in #1.
 - A scene with a missing asset loads without an error in an exported package, so only an automated test can catch it.
 - Threaded loading was tried on Linux only; Android behaviour and times are unmeasured (DV-02, DV-03).
 - The export preset must include all resources, because scenes are named by path (set in the [presets](../android/configuration.md#common-values)).
-- GUT was chosen from its documentation and not run on 4.7.2; checks FW-01 to FW-08 come first in development.
+- GUT was chosen from its documentation and not run on 4.7.2; checks FW-01 to FW-09 come first in development.
 - Android 7 (API 24) cannot be tested on the available phone (#35).
 - One new game instance per run costs an instantiation at *Play again*; target 50 ms or less, unmeasured (DV-03).
 - A call shown as a banner does not pause the activity; #19 must decide what happens to sound.
 - The only test device is a Galaxy S21 FE, so low-end performance stays unvalidated.
 - A new personal Google Play account adds at least 14 days of closed testing with 12 testers before production.
+
+- Speed and look of the screen effects were never seen on a phone; DV-04 and DV-21 decide, with four fallback steps. The Compatibility renderer has no Swappy frame pacing.
+- Touch behaviour was observed on Linux with simulated touches only.
 
 ## Owner input
 

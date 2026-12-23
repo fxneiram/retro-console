@@ -67,6 +67,7 @@ Project settings that belong to the platform:
 | `rendering/viewport/hdr_2d` | false |
 | `display/window/handheld/orientation` | Portrait (1) |
 | `display/window/energy_saving/keep_screen_on` | false ([lifecycle](../architecture/game-lifecycle.md#keeping-the-screen-on)) |
+| `input_devices/pointing/emulate_mouse_from_touch`, `emulate_touch_from_mouse` | true, true ([input](../architecture/contracts.md#rules-for-nodes)) |
 | `application/config/quit_on_go_back` | false |
 | `application/run/main_scene.device_tests` | The menu of the test app |
 | AdMob, Android, *Enabled* and *App Id* (set by the plugin's page) | See below |

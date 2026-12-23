@@ -63,6 +63,7 @@ First task of development, before any feature. On 4.7.2, without a display:
 | FW-06 | A test script with a syntax error | The run ends with exit code 1 |
 | FW-07 | A test with parameters built from `GameList` when the script is created | One execution for each entry |
 | FW-08 | A run with and without `--fixed-fps 60` | Same results |
+| FW-09 | A `ScrollContainer` with buttons set to *Pass* and `scroll_deadzone` 23; the finger moves 23 u, then 24 u | 23 u: the button acts, no scrolling. 24 u: the list scrolls, the button does not act |
 
 ## Sources
 
