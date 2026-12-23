@@ -50,7 +50,7 @@ Only `GameSession` calls them, except the last. Conditions are in [lifecycle ope
 | --- | --- | --- |
 | `score_changed` | The current total, not a difference | 0 to 9,999,999; emitted when the value changes |
 | `status_changed` | One secondary value for the centre of the HUD, such as time left | `label_key` is a translation key of the game, with at most 12 characters in each language; `value` has at most 10 characters and no words. Optional. The session draws it |
-| `sound_requested` | A sound effect should play now | `cue` is a name that the game's definition declares in `sound_cues` ([data models](data-models.md#gamedefinition-resource), #19) |
+| `sound_requested` | A sound effect should play now | `cue` is a name that the game's definition declares in `sound_cues` ([data models](data-models.md#gamedefinition-resource), [audio](../services/audio.md#cues-of-games)) |
 | `finished` | The run ended by its rules | Once. The score equals the last `score_changed`, or 0 |
 | `failed` | The run cannot continue | Once, instead of `finished` |
 
@@ -83,7 +83,7 @@ A result is **valid** when it is not null, the score is between 0 and 9,999,999,
 | `preload` of its own scripts; assets named in its scenes and resources | `preload` or `load` of anything else | A preloaded asset stays in memory for the whole process ([ADR-0007](../adr/ADR-0007-game-loading.md)) |
 | Memory only | Threads, files, `user://`, network | Nothing to end when the run is discarded; FR-DIAG-002 |
 | `_gui_input` of its root, passed to one [`GameTouch`](#gametouch) | `_input`, `_unhandled_input`, the `Input` singleton, `InputMap`, any other recognition of gestures | [Input](#input) |
-| `sound_requested` | Its own audio players, `AudioServer` | Levels and pause belong to `AudioService` (#19) |
+| `sound_requested` | Its own audio players, `AudioServer` | Levels and pause belong to [`AudioService`](../services/audio.md) |
 | Collisions calculated by its own rules ([common rules](../games/common-rules.md#numbers)) | Physics bodies, areas and queries; `SceneTree.paused`, `process_mode`, `Engine.time_scale`, project or window settings | Not exactly reproducible; owned by the session or fixed |
 | Logical coordinates 672 × 960 | The display size or safe area | Equal conditions on every device |
 | `tr()` and automatic translation of its own keys | Text inside code | FR-LOC-001 |
@@ -218,7 +218,7 @@ Final signatures belong to the issue shown. These are the minimum semantics that
 | --- | --- | --- |
 | `Records` | `submit(game_id, score) -> RecordView`; `best(game_id) -> int` ([data models](data-models.md#records)) | #14, #20 |
 | `AdsService` | `run_finished() -> bool`, `show_ad() -> bool`, signal `ad_finished()` ([advertising](../services/advertising.md#adsservice)) | #22 |
-| `AudioService` | Play a cue; learn that a run is frozen, resumed or over | #19 |
+| `AudioService` | `play_cue`, `set_music`, `open_game`, `play_game_cue`, `stop_game_cues`, `close_game` ([audio](../services/audio.md#interface)) | #19 |
 | `Diagnostics` | `run_ended(game_id, outcome)`, `replay_chosen(game_id)`, `record_error(code, message)` ([diagnostics](../services/diagnostics.md#interface)) | #23 |
 | `Settings` | `reduced_motion() -> bool` ([data models](data-models.md#settings)) | #14 |
 | `SeedSource` | `next_seed() -> int`, once for each run; replaceable in tests ([common rules](../games/common-rules.md#source-of-seeds)) | #26 |

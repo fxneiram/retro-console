@@ -52,7 +52,7 @@ An exact list of the result is the only check that also covers libraries whose m
 ## Risks
 
 - Removing a permission could affect the ads. Google documents the removal of the three Privacy Sandbox permissions; #3 tries it.
-- Without audio focus the app plays over other players and during a call shown as a banner (#19).
+- Without audio focus the app plays over other players. During a call shown as a banner it [mutes itself](../services/audio.md#calls).
 
 ## Validation requirements
 

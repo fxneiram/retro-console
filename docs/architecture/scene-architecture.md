@@ -227,14 +227,14 @@ These are all transitions that `Shell` performs. An event not listed for a state
 
 | # | State | Event | Effect | New state |
 | --- | --- | --- | --- | --- |
-| N1 | Start | `App` step 8 | Create `LibraryScreen` | Library |
+| N1 | Start | `App` step 8 | Create `LibraryScreen`; [library music](../services/audio.md#which-music-plays-when), as in N6 and N7 | Library |
 | N2 | Library | `play_requested` | Create `LoadingPanel`; start the loader | Loading |
 | N3 | Loading | Loader succeeded | Free `LoadingPanel` and `LibraryScreen`; create `GameSession` | Session |
 | N4 | Loading | Loader failed | Free `LoadingPanel`; record the error; dialog ES-04 | Library with dialog |
 | N5 | Loading | `cancelled` | Cancel the loader; free `LoadingPanel`; restore the library's input | Library |
 | N6 | Session | `closed` | Remember the game ID; free the session; create `LibraryScreen` | Library |
 | N7 | Session | `failed` | As N6, and record the error; dialog ES-04 if `before_first_run`, otherwise ES-05 | Library with dialog |
-| N8 | Library or Session | `settings_requested` | Create `SettingsScreen` as cover | Settings |
+| N8 | Library or Session | `settings_requested` | Create `SettingsScreen` as cover; library music, also over a session | Settings |
 | N9 | Settings | `closed` | Free it; reveal the base; restore its input, or call `settings_closed()` | As before N8 |
 | N10 | Settings | `credits_requested`; later `closed` | Create `CreditsScreen` as cover; free it when closed | Credits; Settings |
 | N11 | Settings | `erase_requested` | Dialog TX-08 with *Cancel* and *Erase records* | Settings with dialog |

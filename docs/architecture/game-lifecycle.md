@@ -66,6 +66,7 @@ The state table refers to these. Each runs without waiting. If a **latch** happe
 
 - *Restart* calls `Diagnostics.run_ended` with `RESTARTED` before **prepare**; *Play again* calls `Diagnostics.replay_chosen` before it. [Diagnostics](../services/diagnostics.md) defines what is counted.
 - `before_first_run` is true until **go** runs for the first time in the session. It selects between ES-04 and ES-05.
+- **Sound:** **go** requests the game's music, **freeze** and **latch** request silence, and **freeze**, **discard** and **conclude** call `stop_game_cues`. The cues of the session are loaded before the first **prepare** and released on entering CLOSED ([audio](../services/audio.md#which-music-plays-when)).
 - Entering CLOSED sets `SceneTree.paused` to false, so that nothing outside a session depends on it.
 - When the session enters the tree it pauses the tree, does **prepare** and shows `ReadyScreen`, all in the same frame.
 - Entering COUNTDOWN also frees the session screen and shows `PlayView`.
@@ -93,7 +94,7 @@ The state table refers to these. Each runs without waiting. If a **latch** happe
 | Game `failed` | **latch** | **latch** | cancel, **latch** | **latch** | illegal | n/a | n/a | n/a | n/a |
 | Game `score_changed` | illegal | update HUD | illegal | illegal | ignore | n/a | n/a | n/a | n/a |
 | Game `status_changed` | update HUD | update HUD | illegal | illegal | ignore | n/a | n/a | n/a | n/a |
-| Game `sound_requested` | illegal | forward to `AudioService` | illegal | illegal | ignore | n/a | n/a | n/a | n/a |
+| Game `sound_requested` | illegal | `AudioService.play_game_cue` | illegal | illegal | ignore | n/a | n/a | n/a | n/a |
 | `AdsService.ad_finished` | ignore | ignore | ignore | ignore | ignore | ignore | **show result** | ignore | ignore |
 | Run-over card elapsed | n/a | illegal | illegal | illegal | illegal | `show_ad()`: true → AD; false → **show result** | illegal | illegal | ignore |
 | Return timer elapsed | n/a | n/a | n/a | n/a | n/a | n/a | **show result** | n/a | n/a |
@@ -106,7 +107,7 @@ Notes:
 4. Screen signals carry no state check of their own. `Screen.accepts_input` already limits them (scene architecture), and it provides the 0.5 s guard of *Result*.
 5. In **ENDING** a pause, Back or loss of the foreground has no effect: a finished run cannot be paused.
 6. `ad_finished` is ignored outside AD. An ad that opens late covers RESULT, or takes the foreground from a new run, and that pauses it.
-7. With *Settings* open the session is in PAUSED, or not present at all. On `settings_closed()` it restores the input of `PauseScreen`.
+7. With *Settings* open the session is in PAUSED, or not present at all. On `settings_closed()` it restores the input of `PauseScreen` and requests silence, because the library music may play over the pause while *Settings* is open.
 
 ### An ad before the result
 
@@ -180,7 +181,7 @@ sequenceDiagram
 | `Timer` nodes | Their parent leaves the tree | They are children of the scene that uses them. `SceneTree.create_timer` is not used anywhere in the app |
 | Tweens | The bound node is freed; they already halt outside the tree | Created with `create_tween()` of a node. `SceneTree.create_tween` is not used anywhere in the app |
 | Suspended functions (`await`) | The instance is freed; the rest of the function never runs | No cleanup or navigation is placed after an `await`. `Shell` and `GameSession` do not use `await` |
-| Sounds of a run | The run is over, by result, failure or discard | `GameSession` tells `AudioService`, which owns all players (#19) |
+| Sounds of a run | The run is over, by result, failure or discard | `GameSession` calls [`AudioService.stop_game_cues`](../services/audio.md#cues-of-games); the service owns all players |
 | Pending load | Collected and dropped when it finishes | `GameLoader.cancel()` ([game loading](game-loading.md#behaviour)) |
 | `PackedScene`, textures, resources of the game | The session drops its last reference | Games `preload` only scripts |
 | `RefCounted` objects of a game | The last reference goes | No object refers back to its owner, directly or in a ring |
@@ -198,8 +199,8 @@ A game therefore needs `_exit_tree` only for something outside this table. None 
 
 | Notification | Android cause | What `App` does |
 | --- | --- | --- |
-| `NOTIFICATION_APPLICATION_FOCUS_OUT` | Activity `onPause` | If the app had the foreground: 1. `Shell.foreground_lost()`; 2. suspend `AudioService`; 3. `Diagnostics.set_foreground(false)` |
-| `NOTIFICATION_APPLICATION_FOCUS_IN` | Activity `onResume` | If the app did not have the foreground: 1. `Shell.refresh_safe_area()`; 2. restore `AudioService`; 3. `Shell.foreground_gained()`; 4. `Diagnostics.set_foreground(true)` |
+| `NOTIFICATION_APPLICATION_FOCUS_OUT` | Activity `onPause` | If the app had the foreground: 1. `Shell.foreground_lost()`; 2. `AudioService.suspend()`; 3. `Diagnostics.set_foreground(false)` |
+| `NOTIFICATION_APPLICATION_FOCUS_IN` | Activity `onResume` | If the app did not have the foreground: 1. `Shell.refresh_safe_area()`; 2. `AudioService.restore()`; 3. `Shell.foreground_gained()`; 4. `Diagnostics.set_foreground(true)` |
 | `NOTIFICATION_WM_GO_BACK_REQUEST` | Back gesture or button | `Shell.handle_back()` |
 | `NOTIFICATION_APPLICATION_PAUSED`, `..._RESUMED` | Same callbacks | Nothing. They repeat the first pair, and the order on return depends on the renderer |
 | `NOTIFICATION_WM_WINDOW_FOCUS_OUT`, `..._IN` | Same callbacks | Nothing |

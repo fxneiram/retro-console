@@ -58,7 +58,7 @@ One file per game. Read-only at run time. Written by the game's developer; valid
 
 - The lengths follow from the [text budget](../design/screens.md#text-fitting): 320 u at 40 u allows 13 characters, and at 32 u allows 16.
 - `scene_path` is declared with `@export_file_path`. A `PackedScene` field would load the whole game together with the library.
-- `sound_cues` holds names only. #19 decides how a cue finds its sound.
+- `sound_cues` holds names only. A cue finds its file [by its name](../services/audio.md#cues-of-games).
 - **What is checked when.** At start-up `GameRegistry` checks everything that costs no loading: identifiers, uniqueness, empty fields, title length, icon and the existence of the scene. Text lengths, the presence of translations and the type of the scene's root are checked by automated tests. A failure at start-up excludes the entry (FR-LIB-005).
 
 ### `GameContext` (`RefCounted`)
@@ -217,7 +217,7 @@ Exactly one component may change each item. "Read by" lists everyone else who se
 | Counters and recent errors | `Diagnostics` | Stored | None in the app |
 | Which documents are damaged, locked or at risk; failures already reported | `LocalStore` | Process | `Shell`, `App` |
 | Storage notice already shown | `Shell` | Process | None |
-| Bus levels, current music | `AudioService` | Process | None |
+| Bus levels, wanted music, loaded cues, suspended or in a call | [`AudioService`](../services/audio.md) | Process | None |
 | Ad readiness, frequency history, consent status | `AdsService` | Process; [never stored](../services/advertising.md#policy) | `Shell` learns that a form is pending and whether the privacy entry is needed |
 | Visible base, covers, modal; last game played | `Shell` | Process | `LibraryScreen` receives the last game |
 | Loaded `PackedScene` of the open game | `GameSession` | Session | None |

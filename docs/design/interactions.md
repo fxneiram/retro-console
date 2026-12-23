@@ -108,7 +108,7 @@ These limits serve NFR-ACC-005: nothing flashes more than three times in any sec
 
 ## Sound cues
 
-A cue is the request for a sound effect. #19 decides format, volume and how many sound at once.
+A cue is the request for a sound effect. Format, volume and how many sound at once are in [audio](../services/audio.md).
 
 ### Cues of the console
 
@@ -148,7 +148,7 @@ A game declares its cues in [`sound_cues`](../architecture/data-models.md#gamede
 - A game requests **no** cue for the end of a run; the console does.
 - At most one request of the same cue in a tick, and at most 300 ms of sound for a cue that can occur more than once a second (H).
 
-Music is not a cue. Which music plays in which state belongs to #19.
+Music is not a cue. Which music plays in which state is in [audio](../services/audio.md#which-music-plays-when).
 
 ## Loading, error and empty states
 

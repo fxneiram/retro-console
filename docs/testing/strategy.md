@@ -187,7 +187,7 @@ These cannot be replaced by a test on a computer. They are done by a person with
 | DV-06 | Back by gesture and by button, on every screen | FR-NAV-002 |
 | DV-07 | Back in the library, then return | FR-NAV-004 |
 | DV-08 | Home, screen lock and full-screen call during play and during the countdown | FR-LIFE-001, FR-AUD-002 |
-| DV-09 | Call banner and notification shade during play | FR-LIFE-001 |
+| DV-09 | Call banner, ringing and then answered, during play and in *Library*: silent within 1 s, sound afterwards. Notification shade during play | FR-LIFE-001, FR-AUD-002 |
 | DV-10 | One minute in the background on each screen | FR-LIFE-002 |
 | DV-11 | End the process from Android while *Result* is visible and during a run; start again | FR-REC-001, FR-LIFE-003 |
 | DV-12 | First start after installation: no step before the library, except a consent form | FR-LIFE-004 |
@@ -200,6 +200,7 @@ These cannot be replaced by a test on a computer. They are done by a person with
 | DV-19 | All tests of this table without a crash or an ANR | NFR-STAB-001 |
 | DV-20 | Change font size, display size, dark mode and language of Android in *Library*, *Paused* and, from the quick settings if offered, *Playing*; return. The same screen or a normal start at the library ([accepted results](../android/configuration.md#changes-of-the-device-configuration)) | FR-LIFE-002, FR-LIFE-003 |
 | DV-21 | Repeat DV-04 with *Screen effects* off, for the game with the lowest share in DV-04. The share with *Full* is at most 2 percentage points lower (H). Otherwise the [fallback steps](../design/visual-system.md#performance-budget-and-fallback) | NFR-PERF-001, NFR-PERF-005 |
+| DV-22 | [Listening](../services/audio.md#validation): every cue and both tracks at levels 1, 6 and 10; delay between touch and sound | FR-AUD-001 |
 
 **Not covered by the device:** API 24 to the version before that of the phone, weak processors, small and wide screens. #35 decides whether an emulator with API 24 and the pre-launch report of Google Play are used; until then NFR-COMPAT-001 is proved only by the manifest.
 
@@ -209,7 +210,7 @@ For DV-19 the log is examined after the session with `adb logcat -b crash -d`, a
 
 1. The complete automatic set runs at every push. There is no reduced set, because it is short.
 2. A corrected fault gets a test that failed before the correction, at the lowest level that shows it. If only the device shows it, it gets a row in the table above.
-3. DV-01 to DV-21 are repeated for every release. After a change that touches only one game, DV-04 is limited to that game.
+3. DV-01 to DV-22 are repeated for every release. After a change that touches only one game, DV-04 is limited to that game.
 4. A new version of Godot, GUT or the ad plugin requires FW-01 to FW-09, all automatic tests and all device tests.
 5. A failing or unreliable test is corrected or its fault is. It is not disabled and not repeated until it passes.
 

@@ -33,7 +33,7 @@ Mirrors section 11 of the [charter](agent-charter.md). Tick an item only with a 
 ## Services
 - [x] Persistence: [local persistence](../services/persistence.md)
 - [x] Advertising: [advertising](../services/advertising.md)
-- [ ] Audio
+- [x] Audio: [audio](../services/audio.md)
 - [x] Diagnostics: [diagnostics](../services/diagnostics.md)
 - [x] Android integration: [configuration](../android/configuration.md), [permissions](../android/permissions.md); signing and release are under *Build and CI/CD* (#35)
 

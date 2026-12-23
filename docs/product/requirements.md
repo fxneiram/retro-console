@@ -76,7 +76,7 @@
 | ID | Priority | Requirement | Acceptance criterion | Verify | Detail |
 | --- | --- | --- | --- | --- | --- |
 | FR-AUD-001 | High | Music and effects have independent levels. | Each has 11 steps, 0 to 10; 0 is silent. | Unit | #19 |
-| FR-AUD-002 | Critical | The app is silent when it is not in the foreground. | No app audio is audible after Home, screen lock or an incoming call. | Device | #19 |
+| FR-AUD-002 | Critical | The app is silent when it is not in the foreground. | No app audio is audible after Home, screen lock or an incoming call. During a call shown only as a banner, which leaves the app in front, it is silent within 1 s (H). | Device | #19 |
 | FR-AUD-003 | High | App audio stops while an ad is shown. | No app sound plays between ad open and ad close; audio then returns to its previous state. | Scene, Device | #19 |
 | FR-AUD-004 | High | Sound is never the only signal. | Every sound cue has a simultaneous visual cue. | Review | #9 |
 

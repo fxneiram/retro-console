@@ -144,14 +144,14 @@ If DV-20 finds a fault, the remedy is a declaration in the manifest, which the e
 
 | Option | Advantages | Disadvantages |
 | --- | --- | --- |
-| **A. No request** | Nothing to maintain. The user's own music continues, which is common in casual games | The game's music plays over it until the user sets *Music* to 0. Automatic muting during a call cannot be expected |
+| **A. No request** | Nothing to maintain. The user's own music continues, which is common in casual games | The game's music plays over it until the user sets *Music* to 0. Android does not mute the app during a call; the app [does it itself](../services/audio.md#calls) |
 | B. Request through `AndroidRuntime` | Correct behaviour with other players | Native calls with a listener that nobody has tried on this engine; stops the user's music |
 | C. A native plugin | Complete control | A second native part to maintain |
 
 | Event | Result |
 | --- | --- |
 | Home, lock, full-screen call, ad | *Foreground lost*: the app is silent (FR-AUD-002, FR-AUD-003) |
-| Call shown as a banner | The activity stays in front, so the app keeps playing. #19 defines the final behaviour. DV-09 records what the reference device does |
+| Call shown as a banner | The activity stays in front, so the app would keep playing. `AudioService` asks for the [audio mode](../services/audio.md#calls) and mutes itself within 1 s. DV-09 confirms it |
 | Headphones unplugged | Not handled. Android sends the sound to the speaker |
 
 ## 16 KB pages

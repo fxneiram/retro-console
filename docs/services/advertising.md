@@ -289,7 +289,7 @@ The consent page of the plugin mentions only `OBTAINED` as the value that permit
 ## Application lifecycle
 
 - `AdsService` does not react to the foreground. Its calls start from the end of a run or from an answer of the provider.
-- An ad runs in its own activity, so `App` receives *foreground lost* and suspends the sound (FR-AUD-003). #3 confirms it on the device; #19 adds a direct rule only if that fails.
+- An ad runs in its own activity, so `App` receives *foreground lost* and suspends the sound (FR-AUD-003). #3 confirms it on the device. The app is silent even without that, because an open game has [no music outside play](audio.md#interruptions).
 - While the engine is stopped, answers wait and are delivered in the first frame after the return. If the open limit ends in that same frame, the outcome is the same: *Result*.
 - If Android ends the process during an ad, the record is already saved and the next start is ordinary.
 

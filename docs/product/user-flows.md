@@ -237,7 +237,7 @@ Rules:
 2. A transition already accepted finishes. If it ends in *Playing* or *Countdown* without the foreground, the state becomes *Paused*.
 3. Returning to the app never shows an ad (FR-ADS-002).
 4. If the app regains the foreground after an ad and the provider has not reported that it closed within 1 s (H), *Result* appears. *Assumption:* the ad runs in its own activity, so the app cannot be in the foreground while it is visible. #3 verifies this.
-5. **Calls.** A full-screen call takes the foreground and pauses the game. A call shown only as a banner does not pause the activity, so the game continues until the user opens the call or pauses. #19 decides what happens to sound meanwhile.
+5. **Calls.** A full-screen call takes the foreground and pauses the game. A call shown only as a banner does not pause the activity, so the game continues until the user opens the call or pauses. The app [mutes itself](../services/audio.md#calls) meanwhile.
 6. **Notification shade.** Opening it does not pause the activity, and Godot forwards no event for it. The game continues; the player can pause first.
 7. **Screen timeout.** The screen is kept on during *Playing* and *Countdown* only (FR-LIFE-005). In other states Android may turn it off, which is the *screen lock* case.
 8. **Language or time changed in Android while the app lives.** *Automatic* language is evaluated at process start and when the user selects *automatic*. A clock change has no visible effect.

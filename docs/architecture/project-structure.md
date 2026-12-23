@@ -21,6 +21,7 @@ The Godot project root is the repository root.
 ```text
 res://
 ├── project.godot
+├── default_bus_layout.tres    three buses, see services/audio.md
 ├── export_presets.cfg          no secrets; values in android/configuration.md
 ├── .gitignore  .gitattributes
 ├── app/                        app.tscn, app.gd
@@ -35,7 +36,7 @@ res://
 ├── services/                   app_services.gd, local_store.gd, settings.gd, records.gd,
 │   │                           record_view.gd, diagnostics.gd, game_registry.gd,
 │   │                           seed_source.gd, languages.gd
-│   ├── audio/                  audio_service.gd, buses and players (#19)
+│   ├── audio/                  audio_service.gd
 │   └── ads/                    ads_service.gd, ad_policy.gd, ad_provider.gd, ad_units.gd,
 │   │                           mock_ad_provider.gd, ad_mob_provider.gd
 ├── contract/                   mini_game.gd, game_context.gd, game_touch.gd, game_result.gd,
@@ -125,7 +126,7 @@ The first group follows the [Godot style guide](https://github.com/godotengine/g
 | Identifiers in data | `^[a-z][a-z0-9_]{0,31}$` ([rules](data-models.md#general-rules)) | `reflex_grid`, `load_failed` |
 | Game ID, folder and scene | The same word | `reflex_grid/reflex_grid.tscn` |
 | Images | Subject, then state or size | `icon.png`, `tile_flipped.png` |
-| Sounds and music | Cue or place. Formats by #19 | `match_found`, `library_theme` |
+| Sounds and music | Exactly the cue, or the place; [formats](../services/audio.md#files) | `level_up.wav`, `library_theme.ogg` |
 | Shaders | Effect, `.gdshader` | `screen_effects.gdshader` |
 | Tests | `test_` and the file under test; functions `test_`, condition, result | `test_records.gd`, `test_equal_score_is_not_new` |
 | Fakes | `Fake` and the class they replace | `fake_local_store.gd` |

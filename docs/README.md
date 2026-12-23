@@ -10,7 +10,7 @@ Only documents that exist are linked. Planned documents are listed with the issu
 | Design | [Screens and responsive layout](design/screens.md), [Visual system](design/visual-system.md), [Interactions, motion and feedback](design/interactions.md) |
 | Architecture | [Component responsibilities](architecture/component-responsibilities.md) (partial), [Scene architecture](architecture/scene-architecture.md), [Game lifecycle](architecture/game-lifecycle.md), [Contracts](architecture/contracts.md), [Data models and state ownership](architecture/data-models.md), [Game registration and loading](architecture/game-loading.md), [Project structure and naming](architecture/project-structure.md) |
 | Games | [Common rules](games/common-rules.md) |
-| Services | [Local persistence](services/persistence.md), [Advertising](services/advertising.md), [Diagnostics](services/diagnostics.md) |
+| Services | [Local persistence](services/persistence.md), [Advertising](services/advertising.md), [Diagnostics](services/diagnostics.md), [Audio](services/audio.md) |
 | Android | [Configuration](android/configuration.md), [Permissions](android/permissions.md) |
 | Testing | [Strategy](testing/strategy.md) |
 | Owner decisions | [Unresolved questions](specification/unresolved-questions.md) |

@@ -17,12 +17,12 @@ None. The process-lifetime components below belong to `App`, the main scene.
 | `Settings` | RefCounted | Used by every screen and by audio | The current setting values | `LocalStore` | read value, change value, signal when changed | [Data models](data-models.md#settings), [persistence](../services/persistence.md) |
 | `Records` | RefCounted | Shown in the library and compared after every run | Best score per game | `LocalStore` | get record, submit score, erase all | [Data models](data-models.md#records), [persistence](../services/persistence.md) |
 | `Diagnostics` | RefCounted | Counts across screens and runs | Bounded counters and recent errors | `LocalStore`, clocks | count a run, a replay and an ad event; record error; foreground; erase all | [Diagnostics](../services/diagnostics.md) |
-| `AudioService` | Node | Music continues across screens; owns bus levels | Current music and bus levels | `Settings` | play music, play effect, stop, suspend, restore | #19 |
+| `AudioService` | Node | Music continues across screens; owns bus levels | Wanted music, bus levels, cues of the open game, call state | `Settings`, call source | set music, play a cue, load and release the cues of a game, stop them, suspend, restore | [Audio](../services/audio.md) |
 | `AdsService` | Node | Loading and frequency history span many runs | Provider, readiness, frequency history, consent status | `Diagnostics`, ad provider, clock | begin, count a finished run and decide, show, consent and privacy forms, signal when over | [Advertising](../services/advertising.md) |
 | `GameRegistry` | RefCounted | Immutable list used by the library | The ordered valid definitions; fixed after start | none | list games, find by ID, list rejected entries | [Game loading](game-loading.md#registration) |
 | `SeedSource` | RefCounted | One generator gives unrelated seeds to all runs | Its generator | none | next seed | [Common rules](../games/common-rules.md#source-of-seeds) |
 
-The eight components form no cycle: `LocalStore`, `GameRegistry` and `SeedSource` depend on nothing, `Settings`, `Records` and `Diagnostics` depend only on `LocalStore` and the clock, and the two nodes depend only on those, the ad provider and the clock.
+The eight components form no cycle: `LocalStore`, `GameRegistry` and `SeedSource` depend on nothing, `Settings`, `Records` and `Diagnostics` depend only on `LocalStore` and the clock, and the two nodes depend only on those, the ad provider, the clock and the call source.
 
 No service holds a reference to `App`, a screen or a game. This also prevents reference cycles, which `RefCounted` objects do not release.
 
@@ -34,7 +34,7 @@ No service holds a reference to `App`, a screen or a game. This also prevents re
 | `Settings` | A fake store | Apply a setting to audio, language or effects; consumers react to its signal |
 | `Records` | A fake store and constructed results | Calculate a score or decide navigation |
 | `Diagnostics` | A fake store and a fake clock | Send data anywhere or influence behaviour |
-| `AudioService` | A fake `Settings`, then bus levels are inspected | Decide when a game event deserves a sound |
+| `AudioService` | Real `Settings` on a fake store and a fake call source, then buses and players are inspected | Decide when a game event deserves a sound |
 | `AdsService` | The mock provider and a fake clock | Navigate, or know about a particular game |
 | `SeedSource` | 1,000 seeds: all in range, none repeated in sequence | Be used by a game directly |
 | `GameRegistry` | A registry with valid and invalid entries | Load or instantiate a game scene |
