@@ -1,7 +1,8 @@
 # Component responsibilities
 
-- **Status:** partial. This version covers global lifetime and dependency access (#11). #24 completes it with the remaining components and the full dependency diagram.
-- **Decision:** [ADR-0003](../adr/ADR-0003-autoload-strategy.md)
+- **Issues:** #11 for global lifetime and dependency access; #24 for the other components and the dependencies
+- **Decisions:** [ADR-0003](../adr/ADR-0003-autoload-strategy.md), [ADR-0004](../adr/ADR-0004-scene-architecture.md)
+- **Whole system on one page:** [overview](overview.md)
 
 ## Autoloads
 
@@ -9,7 +10,7 @@ None. The process-lifetime components below belong to `App`, the main scene.
 
 ## Process-lifetime components
 
-"API" lists the intent of each public operation. Final typed signatures belong to the issue in the last column. A component is a `Node` only when it needs the scene tree; otherwise it is a `RefCounted` object, which `App` keeps alive by holding a reference.
+"API" lists the intent of each public operation. The typed signatures are in the documents of the last column. A component is a `Node` only when it needs the scene tree; otherwise it is a `RefCounted` object, which `App` keeps alive by holding a reference.
 
 | Component | Type | Why it lives for the whole process | State it owns | Depends on | API | Detail |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -77,24 +78,91 @@ Android may end the process without notice, so nothing relies on a shutdown step
 ```text
 # Pseudocode: contract illustration, not product code
 screen = SCREEN_SCENE.instantiate()
-screen.setup(records, settings)      # stores references only
 screen.play_requested.connect(...)   # child informs parent through signals
+screen.setup(records, settings)      # stores references only
 container.add_child(screen)          # _ready may now use the dependencies
 ```
 
 A test does the same with fakes and needs no global preparation.
 
-## Rejected candidates
+## Components below `App`
 
-| Candidate from the charter | Outcome | Reason |
+These live shorter than the process or serve one owner only. Nodes, signals and `setup` of the scenes are in [scene architecture](scene-architecture.md#scene-specifications).
+
+| Component | Type | Decides | Depends on | Must never |
+| --- | --- | --- | --- | --- |
+| `Shell` | Scene, process lifetime | Which base, cover and modal exist; dialogs and notices; library music; the cues of its screens | `AppServices`, `GameLoader`, `EffectLayer`, its screens, `GameSession` | Know the state of a run, a rule about ads, or a particular game |
+| `GameLoader` | `Node`, child of `Shell` | Whether a finished load is still wanted | `GameError` | Instantiate a scene or show anything |
+| `EffectLayer` | `CanvasLayer`, child of `Shell` | Visibility and inputs of the shader | `Settings` | Hold information that the user needs |
+| `LibraryScreen` | Screen | Nothing; shows games and records | `Records`, `GameDefinition` | Load a game |
+| `SettingsScreen` | Screen | Nothing; writes the chosen value | `Settings` | Apply a setting |
+| `CreditsScreen`, `LoadingPanel`, `DialogPanel` | Screens | Nothing | None | Know why they were opened |
+| `GameSession` | Scene, one open game | State of the session, `SceneTree.paused`, screen kept on, the moment to save a record and to ask for an ad | `AppServices`, `GameDefinition`, `MiniGame`, its views and screens | Know a rule of a game or why an ad is not allowed |
+| `ReadyScreen`, `PauseScreen`, `ResultScreen` | Screens | Nothing | `GameDefinition`, `GameResult`, `RecordView` | Receive a service |
+| `PlayView`, `Hud`, `CountdownView`, `RunOverView` | Parts of the scene of `GameSession` | Placement and display | None | Change the state of the session |
+| A game: view | Scene that extends `MiniGame` | How the run looks and sounds | `GameContext`, `GameTouch`, `GameResult`, its rules | Anything in [not allowed](contracts.md#what-a-game-may-use) |
+| A game: rules | `RefCounted` | Score, difficulty, chance, end of the run | Nothing | Use nodes, floating point or the clock |
+| `GameTouch` | `RefCounted`, one per game instance | Which gesture a touch is | Nothing | Know a rule of a game |
+| `AdPolicy` | Static function | Whether an ad may appear now | Nothing | Hold state |
+| `AdProvider` and its two implementations | `Node`, child of `AdsService` | Nothing; translates one ad system | The plugin, only in `AdMobProvider` | Decide about frequency |
+| `Screen`, `SafeColumn` | Base class and helper in `ui/` | When input is accepted; the safe rectangle | Nothing | Hold content |
+
+## Dependencies
+
+A component names only components of a **lower** layer, so a cycle is impossible. Parts that belong to one component are in its row.
+
+| Layer | Components | Uses |
 | --- | --- | --- |
-| Console Shell | Not a service | It is `Shell`, the scene under `App` that owns navigation; see [scene architecture](scene-architecture.md) |
-| Game Session Manager, Game Lifecycle Manager | Merged into `GameSession`, not process-lifetime | Their state belongs to one open game and must end with it; see [game lifecycle](game-lifecycle.md) |
-| Game Loader | Not a service; `GameLoader`, a permanent child of `Shell` | Only `Shell` uses it, but a cancelled load can outlive *Loading*; see [game loading](game-loading.md) |
-| Game Result Processor | No component | Processing is one short sequence, submit to `Records` and record in `Diagnostics`, done by `GameSession` |
-| Local Storage Manager | Kept as `LocalStore` | Reduced to file access so that it holds no domain rules |
-| Audio Manager, Ads Manager | Kept as services | See the table above |
-| Input Manager | No component | The engine already decides which control a touch belongs to; games share the class `GameTouch` ([ADR-0014](../adr/ADR-0014-input-handling.md)) |
-| Configuration Manager | Merged into `Settings` | There is no other runtime configuration, and remote configuration is out of scope |
-| Analytics or diagnostics | Kept as `Diagnostics` | Local only |
-| Event bus | Rejected | It hides who depends on whom; direct signals between parent and child are enough |
+| 0 | Types of `contract/`, `Screen`, `SafeColumn`, `AdPolicy`, `Languages`, `GameList` | The engine |
+| 1 | `LocalStore`, `GameRegistry`, `SeedSource`, `GameLoader`, `AdProvider`; each game | 0 |
+| 2 | `Settings`, `Records`, `Diagnostics` | `LocalStore` |
+| 3 | `AudioService`, `AdsService` | `Settings`, `GameDefinition`; `Diagnostics`, `AdProvider`, `AdPolicy` |
+| 4 | `AppServices`; screens; `EffectLayer` | It holds the eight services; `Records`, `Settings`, types of layer 0 |
+| 5 | `GameSession` | `AppServices`, `Screen` classes of its own, `MiniGame` |
+| 6 | `Shell` | `AppServices`, `GameLoader`, `EffectLayer`, screens, `GameSession` |
+| 7 | `App` | `Shell`, all services, `AdMobProvider`, `MockAdProvider`, `Languages`, `GameList` |
+
+A game is in layer 1 because it names only `contract/`. `GameSession` names `MiniGame`, never a particular game.
+
+**Information that travels upward** uses signals or return values, and the lower side never knows the listener ([patterns](../adr/ADR-0005-game-contract.md#signal-patterns-for-the-whole-app)). Three chains return to where they began and end by a rule:
+
+| Chain | Why it ends |
+| --- | --- |
+| `LocalStore.failed` → `App` → `Diagnostics.record_error` → `LocalStore.write_document` | `failed` is emitted [once per process for each document and code](../services/persistence.md#who-hears-about-a-failure) |
+| `SettingsScreen` → `Settings.changed` → `App`, `AudioService`, `EffectLayer`, `Shell` | No listener writes a setting |
+| `GameSession` → `AdsService.show_ad` → `ad_finished` → `GameSession` | The signal never arrives inside the call, and only the state AD reacts |
+
+**One order matters.** `ui_step` must sound at the new level, so `AudioService` has to hear `Settings.changed` before `Shell` does. Listeners are called in the order in which they connected (read in the source of 4.7.2: [object.cpp](https://github.com/godotengine/godot/blob/4.7.2-stable/core/object/object.cpp) walks a [map kept in insertion order](https://github.com/godotengine/godot/blob/4.7.2-stable/core/templates/hash_map.h); the manual does not promise it, so a test [checks the result](overview.md#validation)). `AudioService` connects in step 6 and `Shell` in step 8, and neither connects again later.
+
+### Boundaries that are easy to confuse
+
+| Question | Decided by | Not by |
+| --- | --- | --- |
+| Does Back leave the screen, the game or the app? | `Shell` picks the receiver; the receiver decides | `App`, which only forwards it |
+| Is the run over? | The rules of the game | `GameSession`, which only accepts the report |
+| Is it a new record? | `Records.submit` | The game, `GameSession`, `ResultScreen` |
+| May an ad appear? | `AdPolicy`, asked by `AdsService` | `GameSession`, which knows only the moment |
+| Which music plays? | `Shell` outside an open game and for *Settings*; `GameSession` inside | `AudioService`, which only plays it |
+| Is a definition valid? | `GameRegistry` | `GameLoader`, which reports only whether the scene loads |
+| Is a stored value valid? | `Settings`, `Records` or `Diagnostics` | `LocalStore`, which knows only whether the document is readable |
+| Who records an error? | The one component named in the [error table](game-lifecycle.md#errors) | Any component that passes it on |
+
+## Candidates from the charter
+
+Every component that section 6 of the charter proposes, and one more that is common in Godot projects.
+
+| Candidate | Outcome | Reason |
+| --- | --- | --- |
+| Console Shell | **Kept** as `Shell`, a scene and not a service | It owns navigation under `App`; see [scene architecture](scene-architecture.md) |
+| Game Registry | **Kept** as `GameRegistry` | A fixed, validated list; it never loads a game ([game loading](game-loading.md#registration)) |
+| Game Session Manager | **Kept** as `GameSession`, not process-lifetime | Its state belongs to one open game and must end with it; see [game lifecycle](game-lifecycle.md) |
+| Game Lifecycle Manager | **Merged** into `GameSession` | The life of a run is the state of the session; two owners would have to agree |
+| Game Loader | **Kept** as `GameLoader`, a permanent child of `Shell` | Only `Shell` uses it, but a cancelled load can outlive *Loading*; see [game loading](game-loading.md) |
+| Game Result Processor | **Rejected** | Processing is one short sequence, submit to `Records` and record in `Diagnostics`, done by `GameSession` |
+| Local Storage Manager | **Kept** as `LocalStore` | Reduced to file access so that it holds no domain rules; `Settings` and `Records` hold them |
+| Audio Manager | **Kept** as `AudioService` | One owner of players and levels ([audio](../services/audio.md)) |
+| Ads Manager | **Kept** as `AdsService` | With a pure policy and a replaceable provider ([advertising](../services/advertising.md)) |
+| Input Manager | **Rejected** | The engine already decides which control a touch belongs to; games share the class `GameTouch` ([ADR-0014](../adr/ADR-0014-input-handling.md)) |
+| Configuration Manager | **Merged** into `Settings` | There is no other runtime configuration, and remote configuration is out of scope |
+| Analytics or diagnostics | **Kept** as `Diagnostics` | Local only ([diagnostics](../services/diagnostics.md)) |
+| Event bus (not in the charter) | **Rejected** | It hides who depends on whom; direct signals between parent and child are enough |

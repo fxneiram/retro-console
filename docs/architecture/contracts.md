@@ -212,7 +212,7 @@ The signals and methods of `GameSession` are in [scene architecture](scene-archi
 
 ## What `GameSession` needs from the services
 
-Final signatures belong to the issue shown. These are the minimum semantics that the lifecycle relies on.
+The full signatures are in the linked documents. These are the minimum semantics that the lifecycle relies on.
 
 | Service | Needed | Issue |
 | --- | --- | --- |

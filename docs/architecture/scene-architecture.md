@@ -123,7 +123,7 @@ It translates notifications into `Shell.handle_back()`, `Shell.foreground_lost()
 | Root and script | `Control`, `shell.gd` |
 | Dependencies | `setup(services: AppServices)` |
 | Emits | `leave_requested()` |
-| Consumes | All signals of the scenes it creates; storage failure from `LocalStore`, also checked once at creation ([persistence](../services/persistence.md#who-hears-about-a-failure)); `loaded` and `failed` of [`GameLoader`](game-loading.md#loading); `consent_form_ready` and `privacy_options_finished` of [`AdsService`](../services/advertising.md#adsservice) |
+| Consumes | All signals of the scenes it creates; `Settings.changed`, for the cue `ui_step` while *Settings* is open; storage failure from `LocalStore`, also checked once at creation ([persistence](../services/persistence.md#who-hears-about-a-failure)); `loaded` and `failed` of [`GameLoader`](game-loading.md#loading); `consent_form_ready` and `privacy_options_finished` of [`AdsService`](../services/advertising.md#adsservice) |
 | State | `base`, `covers`, `modal`, last played game ID, one pending storage notice |
 | Entry, exit | Step 8 of the [initialization order](component-responsibilities.md#initialization-order); process end |
 

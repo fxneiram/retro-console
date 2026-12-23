@@ -13,14 +13,14 @@ Mirrors section 11 of the [charter](agent-charter.md). Tick an item only with a 
 - [x] Project structure: [project structure](../architecture/project-structure.md)
 - [x] Scene hierarchy: [scene architecture](../architecture/scene-architecture.md)
 - [x] Autoload responsibilities: [ADR-0003](../adr/ADR-0003-autoload-strategy.md)
-- [ ] Component ownership
+- [x] Component ownership: [component responsibilities](../architecture/component-responsibilities.md), [state ownership](../architecture/data-models.md#state-ownership)
 - [x] Game lifecycle: [game lifecycle](../architecture/game-lifecycle.md)
 - [x] Game loading and unloading: [game loading](../architecture/game-loading.md)
-- [ ] Cross-component contracts
+- [x] Cross-component contracts: [contracts](../architecture/contracts.md), [advertising](../services/advertising.md#adsservice), [audio](../services/audio.md#interface), [persistence](../services/persistence.md#localstore), [diagnostics](../services/diagnostics.md#interface)
 - [x] Data models: [data models](../architecture/data-models.md)
 - [x] Error handling: [game lifecycle](../architecture/game-lifecycle.md#errors)
 - [x] Resource management: [cleanup](../architecture/game-lifecycle.md#cleanup), [game loading](../architecture/game-loading.md#release)
-- [ ] ADRs for major decisions
+- [x] ADRs for major decisions: all twelve examples of the charter are covered by the [ADR index](../adr/README.md)
 
 ## Games
 - [x] Reflex Grid: [specification](../games/reflex-grid.md)
