@@ -2,7 +2,7 @@
 
 Snapshot rewritten at the end of every run. History is in #1.
 
-- **Last run:** 2026-12-23 05:30 UTC
+- **Last run:** 2026-12-23 05:08 UTC
 - **Progress:** 32 of 37 work issues done (excludes the log and two epics). Both epics, #10 (architecture) and #25 (games), are closed
 - **Done:** #2, #4, #5, #6, #7, #8, #9, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #26, #27, #28, #29, #30, #31, #32, #33, #34, #36, #37
 - **In progress:** none
