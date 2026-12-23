@@ -190,7 +190,7 @@ For a player with a slow phone the fallback is *Off*, which removes the whole dr
 | Author | Carrois Type Design, Ralph du Carrois, 2012 |
 | Licence | SIL Open Font License 1.1, which allows bundling with an application. The licence text ships in the app (SC-10) and next to the font file |
 | Reserved name | "Share". A **modified** font may not keep it, so the original file is used: no subsetting, conversion or added letters |
-| Source | Google Fonts repository, folder `ofl/sharetechmono`; the exact file and its checksum enter the asset register (#38) |
+| Source | Google Fonts repository, folder `ofl/sharetechmono`; the exact file and its checksum enter the [asset register](../product/store-and-ip.md#asset-register) |
 | File | `shared/fonts/share_tech_mono.ttf` (renaming the file does not modify the font) |
 | Fallback | The engine's default font for a missing sign. An automated test finds none missing in `texts.csv` |
 
@@ -268,7 +268,7 @@ The symbol drawing of a top bar button keeps 28 u from the edges of its target. 
 - **Subject:** an abstract scene of the game's own mechanic, made of the category shapes above. No faces, creatures or characters ([privacy](../product/privacy-and-compliance.md#what-follows-for-the-design)).
 - **Game art** is built from cells of **8 × 8 u**: the playfield has 84 × 120 cells. Shapes align to cells when at rest; moving objects may be at any position. Images are drawn at one pixel per cell and enlarged with nearest-neighbour filtering, or drawn directly as rectangles and polygons.
 - Text, symbols and interface are never drawn at low resolution.
-- **App icon and logo:** the letters "FR" built from 8 × 8 cells, in `amber` on `bg`, with one horizontal gap through both letters. The final files and store sizes belong to #38; the splash shows the same mark.
+- **App icon and logo:** the letters "FR" built from 8 × 8 cells, in `amber` on `bg`, with one horizontal gap through both letters. The bitmap, files and sizes are in [the mark](../product/store-and-ip.md#the-mark); the splash shows the same.
 
 ## Theme resource
 
@@ -279,7 +279,7 @@ The symbol drawing of a top bar button keeps 28 u from the edges of its target. 
 
 ## Originality checklist
 
-Applied to every image, font, sound and text before it enters the repository, and to the whole app before release (#38). Each answer must be *yes*.
+Applied to every image, font, sound and text before it enters the repository, and to the whole app and its store graphics before release. Each answer must be *yes*.
 
 - [ ] Made for this project, or its licence allows commercial use inside an app and is in the asset register
 - [ ] Contains no logo, name, colour scheme, body, controller, cartridge or start-up sequence of a real console, computer or arcade machine

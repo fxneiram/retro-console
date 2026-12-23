@@ -137,6 +137,7 @@ IDs are permanent, as for requirements. New cases take the next number.
 | TC-SET-02 | S | Real services | Change each setting by one step; then start again on the same directory | The bus or the effect layer has the new value in the same frame; no save button; the value is in force after the start |
 | TC-SET-03 | U | A document in which one field at a time has a wrong type, is out of range or is missing | Load | Only that field takes its default; nothing is written |
 | TC-SET-04 | U | Loaded settings | Assign the same value; assign an invalid value | No write and no signal; the second also gives an assertion |
+| TC-SET-05 | S | The real `credits.txt`, plugin list and register | Open *Credits*; count the sections added in each frame; wait for the last; open again and close after 2 frames | At most one new section in each frame; app title, version and publisher first; the text contains every `notice` of the register, every name of `addons/VERSIONS.md` that is in the package, `Engine.get_license_text()` and every name of `Engine.get_copyright_info()`; closing early gives no error |
 
 ## Audio
 
@@ -284,7 +285,8 @@ All are level C in `tests/checks/`. The precondition is the complete project, wi
 | TC-CHK-16 | Read `services/ads/ad_units.gd` | The test unit is Google's; the [consent test values](../services/advertising.md#consent-test-values) are off and empty |
 | TC-CHK-17 | Load every script of the project's own folders | No engine error; `can_instantiate()` is true, or `is_abstract()` is. The import does not report such faults ([evidence](../development/workflow.md#evidence)) |
 | TC-CHK-18 | Calculate the hash of each third-party folder in `addons/` | Equal to `addons/VERSIONS.md` |
-| TC-CHK-19 | Outside GUT, [step 6 of the checks](../development/workflow.md#checks): list the files of the exported project data | No `tests/`, `addons/gut/`, `addons/app_export/`, `docs/`, `ci/` or `source_assets/`; the definition and the scene of every line of `GameList` |
+| TC-CHK-19 | Outside GUT, [step 6 of the checks](../development/workflow.md#checks): list the files of the exported project data | No `tests/`, `addons/gut/`, `addons/app_export/`, `docs/`, `ci/` or `source_assets/`; `shell/credits/credits.txt`; the definition and the scene of every line of `GameList` |
+| TC-CHK-20 | Compare `source_assets/register.csv` with every image, font, sound and music file outside `addons/` and `tests/`, except originals in `source_assets/` that are not store graphics | One line for each file and one file for each line; every rule of the [columns](../product/store-and-ip.md#asset-register) holds; `credits.txt` has every `notice` |
 
 ## Device
 
@@ -329,7 +331,7 @@ All are level C in `tests/checks/`. The precondition is the complete project, wi
 | RV-04 | Artifact | Read the size of the download | 80 MB or less (H), always below 200 MB |
 | RV-05 | A computer with a display, real or virtual | Draw the [effect card](../design/visual-system.md#measuring-the-budget) at four sizes and both levels | Its limits |
 | RV-06 | Pictures of every screen and of each game at its highest difficulty, in colour and in grey, with *Full* | Measure the contrast of controls, targets, dangers and player; tell the categories apart in the grey ones | At least 3:1; every category is recognized without colour |
-| RV-07 | All images, fonts, sounds and texts | Complete the [originality checklist](../design/visual-system.md#originality-checklist) and compare with the asset register (#38) | Every answer is yes; every asset has a line with source and licence |
+| RV-07 | All images, fonts, sounds and texts | Complete the [originality checklist](../design/visual-system.md#originality-checklist) and compare with the [asset register](../product/store-and-ip.md#asset-register); include the store graphics | Every answer is yes; every asset has a line with source and licence |
 | RV-08 | A recording of each game at its highest difficulty and of all transitions, with each effects level | Examine it frame by frame at the places named in *Flashing* of each specification | No place flashes more than 3 times in a second, or its area is within the limit stated there |
 | RV-09 | Specifications and app | Perform every action with one finger | None needs a second finger, a tilt or a long press |
 | RV-10 | The cues of the console and of the five games | Play without sound | Each cue has its visible partner at the same moment |
@@ -342,7 +344,7 @@ All are level C in `tests/checks/`. The precondition is the complete project, wi
 | RV-17 | `MiniGame`, `GameContext` and their signals | Read the contract | No access to records, ads or a service |
 | RV-18 | App published for 28 days | Read Android vitals | Below 1.09 % crashes and 0.47 % ANRs, if there are enough data |
 | RV-19 | Artifact, if it is a bundle | Run the [examination](../android/release-process.md#b-bundle): validity, 16 KB pages, signature, fingerprint, name and code | Valid; `PAGE_ALIGNMENT_16K`; signed with the upload key; name and code equal the tag, and the code was never uploaded |
-| RV-20 | The entry of the app in the Play Console | Compare every declaration and the countries with the [list](../android/release-process.md#c-store-declarations) | Equal; the policy opens without a login; Brazil and the United States are not selected |
+| RV-20 | The entry of the app in the Play Console | Compare every declaration and the countries with the [list](../android/release-process.md#c-store-declarations), and texts and images with the [listing rules](../product/store-and-ip.md#listing) | Equal; every rule met; the pictures show the uploaded version; the policy opens without a login; Brazil and the United States are not selected |
 
 ## What cannot be tested automatically
 

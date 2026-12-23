@@ -294,7 +294,7 @@ ReflexGrid             Control, 672 × 960, extends MiniGame; owns rules and Gam
 
 ## Originality
 
-Tapping things that light up is a general idea, found in arcade machines, toys and laboratory tests. What is defined here by this project: absolute reaction in the score, the lock and the break after a mistake, the decoy as an empty triangle, the shrinking square, the name, the look and all numbers. There are no animals, holes, hammers or musical sequences. Against the [checklist](../design/visual-system.md#originality-checklist): every element is drawn for the project from basic shapes, no known title is imitated, nothing addresses children. The question to an outside person stays open until there is something to show (#38).
+Tapping things that light up is a general idea, found in arcade machines, toys and laboratory tests. What is defined here by this project: absolute reaction in the score, the lock and the break after a mistake, the decoy as an empty triangle, the shrinking square, the name, the look and all numbers. There are no animals, holes, hammers or musical sequences. Against the [checklist](../design/visual-system.md#originality-checklist): every element is drawn for the project from basic shapes, no known title is imitated, nothing addresses children. The question to an outside person stays open until there is something to show (RV-07). No other app with this name was found ([name check](../product/store-and-ip.md#names)).
 
 ## Simulation
 

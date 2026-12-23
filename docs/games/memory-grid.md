@@ -354,7 +354,7 @@ MemoryGrid             Control, 672 × 960, extends MiniGame; owns rules and Gam
 
 ## Originality
 
-Finding pairs of face-down cards is an old and general idea. What is defined here by this project: the tries for each board, the streak, families of symbols that differ by a hole, the way a third press ends the view, the drawings, the name, the look and all numbers. There are no pictures of animals, fruit or persons, no playing cards and no imitation of a known edition. Against the [checklist](../design/visual-system.md#originality-checklist): every symbol was drawn for this document from cells, nothing was traced, nothing addresses children. The question to an outside person stays open until there is something to show (#38).
+Finding pairs of face-down cards is an old and general idea. What is defined here by this project: the tries for each board, the streak, families of symbols that differ by a hole, the way a third press ends the view, the drawings, the look and all numbers. There are no pictures of animals, fruit or persons, no playing cards and no imitation of a known edition. Against the [checklist](../design/visual-system.md#originality-checklist): every symbol was drawn for this document from cells, nothing was traced, nothing addresses children. The question to an outside person stays open until there is something to show (RV-07). Another app on Google Play is also called *Memory Grid* ([name check](../product/store-and-ip.md#names), Q-013).
 
 ## Simulation
 

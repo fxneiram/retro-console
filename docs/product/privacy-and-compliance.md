@@ -18,7 +18,7 @@ This document sets the data boundaries of the app and lists what remains legally
 | PD-1 | The app is for a general audience of 13 and over and is not directed at children | Owner, Q-001 |
 | PD-2 | The app neither asks for nor stores an age | Decision |
 | PD-3 | Every ad request, for every user, carries the age treatment `TEEN`, so ads are **not personalized** | **Provisional**, Q-009 |
-| PD-4 | The highest content rating accepted for an ad is `PG` | Provisional; #38 confirms it with the content rating of the app |
+| PD-4 | The highest content rating accepted for an ad is `G` | Decision; it fits [every content rating](store-and-ip.md#content-rating-and-ads) that the app may get. Until 2026-12-23 it was `PG` |
 | PD-5 | Only the ad provider's SDKs (ads and consent) transmit data. No analytics, crash reporting or age signal SDK | Decision; age signals are reconsidered before Brazil or the United States is added |
 | PD-6 | Two consent messages are published: European regulations and US states | Decision |
 | PD-7 | One privacy policy in Spanish at one public address; other languages are added with the app's | Decision; address and contact are Q-011 |
@@ -115,7 +115,7 @@ Outside the app, Google Play supplies crash and installation statistics, and a u
 | Setting | Value |
 | --- | --- |
 | Age treatment | `TEEN` |
-| Maximum ad content rating | `PG` |
+| Maximum ad content rating | `G` |
 | Tag for under age of consent in the **consent** request | Not set. The app does not know that a user is under age |
 
 **Not verified:** whether plugin 5.1.0, with SDK 1.4.0, exposes the age treatment. #3 answers it. If it does not:
@@ -226,7 +226,7 @@ The text must contain:
 9. The audience: 13 and over, not directed at children, and what a parent can do.
 10. How changes are announced.
 
-#38 writes the draft texts. A lawyer's review is desirable but not available for now ([without a lawyer](#without-a-lawyer)).
+The [Spanish draft](privacy-policy-es.md) exists; the owner completes and publishes it. A lawyer's review is desirable but not available for now ([without a lawyer](#without-a-lawyer)).
 
 ### Handling requests
 
@@ -260,7 +260,7 @@ They do not block development: every answer that we can foresee changes a consta
 
 | Check | Method | Requirement |
 | --- | --- | --- |
-| The configuration has `TEEN` and `PG` and is set in `initialize`, before the first `load_ad` | Review; Device, in #3 and DV-16 | FR-PRIV-003 |
+| The configuration has `TEEN` and `G` and is set in `initialize`, before the first `load_ad` | Review; Device, in #3 and DV-16 | FR-PRIV-003 |
 | Every consent status and region setting of the provider: form, *Privacy options*, no request without permission | Device, DV-16 | FR-ADS-005, FR-PRIV-002 |
 | *Privacy options* absent only for "not required" | Scene, mock | FR-PRIV-002 |
 | The policy opens, or its address is shown | Device, DV-17 | FR-PRIV-001 |

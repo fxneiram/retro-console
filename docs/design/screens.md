@@ -269,7 +269,7 @@ Default values are in [data models](../architecture/data-models.md#settings).
 ### SC-10 Credits
 
 - **Purpose:** show the app version, authorship and licences.
-- **Elements:** a close button, the title and scrolling text: app title and version, publisher, asset credits from the asset register (#38), and the licences of Godot and other components.
+- **Elements:** a close button, the title and scrolling text: app title and version, publisher, credits of assets and the licences of Godot and other components, in the [order and manner](../product/store-and-ip.md#credits-and-licences) stated there.
 - **States:** one.
 - **Entry:** SC-09. **Exit:** SC-09.
 
@@ -321,6 +321,8 @@ Terms already in the [glossary](../product/requirements.md#user-facing-terms) ar
 | TX-15 | SC-09 | Privacy policy | Política de privacidad | Política de privacidade |
 | TX-16 | SC-09, SC-10 | Credits | Créditos | Créditos |
 | TX-17 | Dialog buttons | OK / Cancel / Close | Aceptar / Cancelar / Cerrar | OK / Cancelar / Fechar |
+| TX-18 | SC-10 | Games, images and sounds made for this app by Faxavi Games, except those listed below. | Juegos, imágenes y sonidos creados para esta app por Faxavi Games, salvo los que se indican abajo. | Jogos, imagens e sons criados para este app pela Faxavi Games, exceto os indicados abaixo. |
+| TX-19 | SC-10 heading | Other components and licences | Otros componentes y licencias | Outros componentes e licenças |
 
 Buttons drawn only with a symbol (settings, pause, library, close, previous, next) use the [symbols](visual-system.md#symbols) of the visual system.
 

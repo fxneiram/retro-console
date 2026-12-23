@@ -177,7 +177,7 @@ faxavi-retro_1.0.0_7_release-check_3f9c2ab.apk
 4. `ci/check.sh`. It is the same as on GitHub.
 5. Pull request; read the complete difference once; merge when green; close the issue with the evidence.
 
-**A change is finished when** the checks are green, its cases exist and pass, documents and the [acceptance matrix](../testing/acceptance-matrix.md) agree with it, new assets are in the register (#38), and DV cases that it affects are named in the issue.
+**A change is finished when** the checks are green, its cases exist and pass, documents and the [acceptance matrix](../testing/acceptance-matrix.md) agree with it, new assets are in the [register](../product/store-and-ip.md#asset-register), and DV cases that it affects are named in the issue.
 
 **The first task of development** is the empty project with `ci/`, `checks.yml` and FW-01 to FW-09. No feature begins before it is green.
 

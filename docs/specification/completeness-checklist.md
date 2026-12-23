@@ -41,7 +41,7 @@ Mirrors section 11 of the [charter](agent-charter.md). Tick an item only with a 
 - [x] Test strategy: [testing strategy](../testing/strategy.md)
 - [x] Critical requirements mapped to tests: [acceptance matrix](../testing/acceptance-matrix.md), [test cases](../testing/test-cases.md)
 - [x] Build and CI/CD: [workflow and automation](../development/workflow.md), [signing, versions and release](../android/release-process.md)
-- [x] Privacy and compliance questions identified: [privacy](../product/privacy-and-compliance.md#legal-questions)
+- [x] Privacy and compliance questions identified: [privacy](../product/privacy-and-compliance.md#legal-questions), [store listing and names](../product/store-and-ip.md)
 - [ ] No critical contradictions
 - [ ] Critical and high-priority issues complete
 - [ ] Remaining issues complete or accepted as out of scope

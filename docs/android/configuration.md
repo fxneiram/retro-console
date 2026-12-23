@@ -22,10 +22,11 @@ This document fixes the export presets and the behaviour that the app expects fr
 | **Custom features** | None | `device_tests` | None | None | `live_ads` |
 | **Ads** | Google test unit | Mock | Google test unit | Google test unit | Live unit |
 | **Exclusion filter** | A | B | A | A | A |
-| **Inclusion filter** | None | `*.json` | None | None | None |
+| **Inclusion filter** | C | C, `*.json` | C | C | C |
 | **Signature** | Debug key | Debug key | Debug key, given as release key; never uploaded | [Upload key](release-process.md#keys) | Upload key |
 
 - **Exclusion filter** A is `tests/*, addons/gut/*, addons/app_export/*`; B is `addons/app_export/*`.
+- **Inclusion filter** C is `shell/credits/*.txt`. A text file is not a resource and would otherwise be missing ([credits](../product/store-and-ip.md#credits-and-licences)).
 - The computer (editor, desktop, automated tests) needs no preset. It uses the mock provider.
 - The three application IDs can be installed side by side. `release_check`, `closed_test` and `store` share one, because the check must measure the product. `release_check` has another signature than an app from Google Play, so one must be uninstalled before the other is installed; this erases its records.
 - `release_check` differs from `store` only in format, architectures, feature and signature. It exists because a person who tests the product would otherwise see live ads.
@@ -51,7 +52,7 @@ They are equal in the five presets. An option that is not listed keeps the engin
 | `screen/background_color`, `splash_screen/background_color` | `#0B0E1A` | Token `bg`; no flash of another colour at the start |
 | `splash_screen/disable_godot_boot_splash` | false | SC-01. Both splashes show the same mark on the same colour |
 | `screen/support_small`, `normal`, `large`, `xlarge` | true | NFR-COMPAT-003 |
-| `launcher_icons/*` | Files by #38: 192 px, and adaptive foreground, background and monochrome of 432 px | |
+| `launcher_icons/*` | The [files of the mark](../product/store-and-ip.md#the-mark): 192 px, and adaptive foreground, background and monochrome of 432 px | |
 | `permissions/*` | [Permissions](permissions.md) | |
 | `version/code` | The same number in all presets | [Versions](release-process.md#versions) |
 | `version/name` | **Empty** | The engine then uses `application/config/version` |
@@ -66,6 +67,7 @@ Project settings that belong to the platform:
 | --- | --- |
 | `rendering/renderer/rendering_method`, `rendering_method.mobile` | `gl_compatibility` ([ADR-0013](../adr/ADR-0013-screen-effects-and-renderer.md)) |
 | `rendering/viewport/hdr_2d` | false |
+| `application/boot_splash/image`, `application/boot_splash/bg_color` | The [splash file](../product/store-and-ip.md#the-mark), `#0B0E1A` |
 | `display/window/handheld/orientation` | Portrait (1) |
 | `display/window/energy_saving/keep_screen_on` | false ([lifecycle](../architecture/game-lifecycle.md#keeping-the-screen-on)) |
 | `input_devices/pointing/emulate_mouse_from_touch`, `emulate_touch_from_mouse` | true, true ([input](../architecture/contracts.md#rules-for-nodes)) |

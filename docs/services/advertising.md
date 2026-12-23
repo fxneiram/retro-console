@@ -271,7 +271,7 @@ Names come from the plugin's [interstitial](https://poingstudios.github.io/godot
 | `show_consent_form` | `ConsentForm.show(on_dismissed)` |
 | `show_privacy_options` | `present_privacy_options_form`; arguments **not verified** |
 | `privacy_options_required` | Method name **not verified**. Until known, true |
-| `initialize` | First the [request configuration](../product/privacy-and-compliance.md#request-configuration): age treatment `TEEN`, content rating `PG`; plugin names **not verified**. Then `MobileAds.initialize()` with its completion callback. If the configuration cannot be set, `initialized(false)` |
+| `initialize` | First the [request configuration](../product/privacy-and-compliance.md#request-configuration): age treatment `TEEN`, content rating `G`; plugin names **not verified**. Then `MobileAds.initialize()` with its completion callback. If the configuration cannot be set, `initialized(false)` |
 | `load_ad` | `InterstitialAdLoader.new().load(unit_id, AdRequest.new(), callback)` |
 | `show_ad` | `show()` of the loaded ad, whose `full_screen_content_callback` was set when it was loaded |
 | `ad_opened`, `ad_closed`, `ad_open_failed` | `on_ad_showed_full_screen_content`, `on_ad_dismissed_full_screen_content`, `on_ad_failed_to_show_full_screen_content` |

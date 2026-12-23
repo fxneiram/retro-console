@@ -11,7 +11,7 @@ Each requirement is accepted when **all** tests of its row have passed on the sa
 - A requirement without an automatic test is marked **None**. These are visual, legal or device properties; the reasons are in [test cases](test-cases.md#what-cannot-be-tested-automatically).
 - A changed requirement or a new case changes this table in the same commit.
 
-**Checked by a script on 2026-12-23:** 82 requirements, of which 39 are critical, each with at least one test; 300 test IDs, all unique, each with precondition, action and expected result; every ID named here exists, and every test except FW is used at least once.
+**Checked by a script on 2026-12-23:** 82 requirements, of which 39 are critical, each with at least one test; 302 test IDs, all unique, each with precondition, action and expected result; every ID named here exists, and every test except FW is used at least once.
 
 ## Critical requirements
 
@@ -55,7 +55,7 @@ Each requirement is accepted when **all** tests of its row have passed on the sa
 | NFR-COMPAT-001 | The app supports Android 7.0 (API 24) and later and targets API 36. | TC-CHK-15 | DV-24, RV-01 |
 | NFR-SEC-001 | Only necessary permissions are requested. | TC-CHK-19 | RV-02, RV-03 |
 | NFR-MAINT-001 | Adding a game does not change the core. | TC-CHK-01, TC-CHK-02, TC-CHK-03, TC-CHK-05, TC-CHK-06, TC-LIB-02 | RV-12 |
-| NFR-IP-001 | All content is original or licensed. | **None** | RV-07 |
+| NFR-IP-001 | All content is original or licensed. | TC-CHK-20, TC-SET-05 | RV-07, RV-20 |
 
 ## High and medium requirements
 

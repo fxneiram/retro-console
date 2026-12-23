@@ -2,12 +2,13 @@
 
 Snapshot rewritten at the end of every run. History is in #1.
 
-- **Last run:** 2026-12-23 06:07 UTC
-- **Progress:** 33 of 37 work issues done (excludes the log and two epics). Both epics, #10 (architecture) and #25 (games), are closed
-- **Done:** #2, #4, #5, #6, #7, #8, #9, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37
+- **Last run:** 2026-12-23 07:01 UTC
+- **Progress:** 34 of 37 work issues done (excludes the log and two epics). Both epics, #10 (architecture) and #25 (games), are closed
+- **Done:** #2, #4, #5, #6, #7, #8, #9, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38
 - **In progress:** none
 - **Blocked:** #3. It needs an Android SDK and a phone. Its report ends in #39, #40 and the gate, so the specification cannot be finished without it. The owner's options are in the issue
-- **Next:** #38 (store listing and originality, low), the last issue that is ready. After it only #39 and #40 remain, and both wait for #3
+- **Next:** nothing is ready. #39 and #40 remain, and both wait for #3
+- **Runs in a row with nothing ready:** 0. After the third one the scheduled task pauses itself
 
 ## Decisions in force
 
@@ -39,9 +40,10 @@ Snapshot rewritten at the end of every run. History is in #1.
 - [Data models](../architecture/data-models.md): typed objects between components, one owner for each piece of state, one `GameError` type
 - [Game lifecycle](../architecture/game-lifecycle.md): `App` reacts only to `FOCUS_OUT`, `FOCUS_IN` and Back; Back in the library moves the app to the background; one recorder per error category; leak check with pass criteria
 - [Project structure](../architecture/project-structure.md): folders by feature with a table of allowed dependencies; one text file for all languages. **The MVP is in Spanish only**, ready for more, with no text in code ([languages](../architecture/project-structure.md#languages))
-- [Test cases](../testing/test-cases.md) and [acceptance matrix](../testing/acceptance-matrix.md): 300 test IDs; each of the 82 requirements has at least one; seven have only manual tests
+- [Test cases](../testing/test-cases.md) and [acceptance matrix](../testing/acceptance-matrix.md): 302 test IDs; each of the 82 requirements has at least one; six have only manual tests
 - [Workflow](../development/workflow.md): one permanent branch, pull requests with squash, all checks as scripts in `ci/` that GitHub Actions only calls; no secret and no `store` build on GitHub; engine warnings are errors; gdtoolkit 4.8.0
 - [Release process](../android/release-process.md): Google holds the app signing key, the owner alone the upload key; one upload = one commit, name, code and tag; the closed test uses a bundle with test ads; one check on an Android 7 emulator (DV-24)
+- [Store and names](../product/store-and-ip.md): Spanish listing texts, image sizes, bitmap of the mark, one line in `source_assets/register.csv` for each asset (TC-CHK-20), credits built from `credits.txt` and the engine; the highest ad rating is `G`. The [privacy policy](../product/privacy-policy-es.md) is a draft with empty fields
 - `App` never calls `SceneTree.quit`; on a computer Back in the library does nothing
 - Back resumes a paused game; the consent form opens only over the library ([user flows](../product/user-flows.md))
 - Layout: 720 × 1280 reference with `canvas_items` and `expand`; every game uses a fixed 672 × 960 playfield ([screens](../design/screens.md))
@@ -71,7 +73,7 @@ Snapshot rewritten at the end of every run. History is in #1.
 - One new game instance per run costs an instantiation at *Play again*; target 50 ms or less, unmeasured (DV-03).
 - Muting during a call banner relies on `AudioManager.getMode()`, not tried on a device (DV-09). Nobody has heard the sounds (DV-22).
 - The numbers of all five games come from simulations with invented players. Very good players may have runs of 10 minutes or more in Number Merge and Neon Dodge. A run of Memory Grid or Number Merge without a press never ends and keeps the screen on.
-- Neon Dodge: late in a run, a player far from the discs can be caught without a way out (5 to 8 % of random places in the model). Other small games already have this name (Q-013).
+- Neon Dodge: late in a run, a player far from the discs can be caught without a way out (5 to 8 % of random places in the model). Four of the five game names are already used on Google Play; *Pixel Runner* also in the same genre (Q-013).
 - The only test device is a Galaxy S21 FE, so low-end performance stays unvalidated.
 - A new personal Google Play account adds at least 14 days of closed testing with 12 testers before production; about 3 to 4 weeks in total.
 - AdMob limits ads until the app is public, reviewed and verified with `app-ads.txt` in the root of the developer's site.
@@ -81,4 +83,4 @@ Snapshot rewritten at the end of every run. History is in #1.
 
 ## Owner input
 
-Q-001 to Q-008 and Q-010 were answered on 2026-12-22. **Open:** Q-009 (non-personalized ads), Q-011 (responsible person, contact and address of the privacy policy), Q-012 (who makes music and sounds), Q-013 (whether Neon Dodge keeps its name), Q-014 (personal or organization account in Google Play). Provisional values are in [unresolved questions](unresolved-questions.md); nothing waits for them.
+Q-001 to Q-008 and Q-010 were answered on 2026-12-22. **Open:** Q-009 (non-personalized ads), Q-011 (responsible person, contact and address of the privacy policy), Q-012 (who makes music and sounds), Q-013 (whether four games keep their names), Q-014 (personal or organization account in Google Play), Q-015 (declaring store images as AI-generated). The owner also has to make the [name checks](../product/store-and-ip.md#checks-by-the-owner) for "Faxavi" before the app is created in the Play Console. Provisional values are in [unresolved questions](unresolved-questions.md); nothing waits for them.

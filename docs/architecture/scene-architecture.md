@@ -215,8 +215,8 @@ Its states and rules are in [game lifecycle](game-lifecycle.md). It is not a `Sc
 | | `CreditsScreen` | `DialogPanel` |
 | --- | --- | --- |
 | Root and script | `Control`, `credits_screen.gd` | `Control`, `dialog_panel.gd` |
-| Nodes | `TopBar`, `ScrollContainer` › label | `Panel` › message, one or two buttons |
-| `setup` | none; reads its text resource (#38) | `message: String, confirm_key: StringName, cancel_key: StringName = &""` |
+| Nodes | `TopBar`, `ScrollContainer` › `VBoxContainer` with one label for each section | `Panel` › message, one or two buttons |
+| `setup` | none; reads the settings of the project, `credits.txt` and the [licences of the engine](../product/store-and-ip.md#credits-and-licences), one section in each frame | `message: String, confirm_key: StringName, cancel_key: StringName = &""` |
 | Emits | `closed()` | `confirmed()`, `cancelled()` |
 | Back emits | `closed` | `cancelled`, or `confirmed` when there is only one button |
 | Entry, exit | From *Settings*; closed | Rows N4, N7 and N11 to N16 |

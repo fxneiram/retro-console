@@ -4,7 +4,7 @@
 - **Decision:** [ADR-0012](../adr/ADR-0012-android-build.md) (presets)
 - **Depends on:** [configuration](configuration.md), [permissions](permissions.md), [workflow](../development/workflow.md), [test cases](../testing/test-cases.md), [privacy](../product/privacy-and-compliance.md)
 - **Requirements:** FR-ADS-007, FR-PRIV-001, NFR-COMPAT-001, NFR-SEC-001, NFR-SIZE-001, NFR-STAB-001
-- **See also:** #38 (listing texts, images, asset register)
+- **See also:** [store listing, asset register and names](../product/store-and-ip.md)
 
 This document applies after the owner authorizes development. No key, account, package or tag exists yet. **(H)** marks a project hypothesis. Links after a statement are its official source; dates are under [Evidence](#evidence-and-assumptions).
 
@@ -101,7 +101,7 @@ The owner does this before the closed test. Order matters where one step needs a
 
 | # | Step | Note |
 | --- | --- | --- |
-| 1 | Settle Q-011 and Q-014, and the name check of #38 | The application ID is **permanent** from the creation of the app ([Google](https://support.google.com/googleplay/android-developer/answer/9859152?hl=en)) |
+| 1 | Settle Q-011, Q-013 and Q-014, and the [name checks](../product/store-and-ip.md#checks-by-the-owner) | The application ID is **permanent** from the creation of the app ([Google](https://support.google.com/googleplay/android-developer/answer/9859152?hl=en)) |
 | 2 | Public website with the privacy policy, and `app-ads.txt` in the **root** of its domain | See [website](#website) |
 | 3 | Play Console account, with a payments profile | Google Play shows the **legal name**, the country and the developer e-mail of a personal account. The full address is shown if the account sells apps or purchases, which this one does not ([account](https://support.google.com/googleplay/android-developer/answer/13628312?hl=en), [merchant accounts](https://support.google.com/googleplay/android-developer/answer/13634081?hl=en)) |
 | 4 | Verify the phone with the Play Console app | New personal accounts; a real phone with Android 10 or later that is not rooted ([Google](https://support.google.com/googleplay/android-developer/answer/14316361)). The reference device serves |
@@ -154,13 +154,13 @@ RV-20: open every item of *App content* and the store settings, also for an upda
 - [ ] Ads: yes
 - [ ] App access: everything is available without a login
 - [ ] Target age groups: 13–15, 16–17, 18 and over
-- [ ] Content rating: questionnaire answered; the ad rating `PG` fits its result
+- [ ] Content rating: questionnaire answered; the ad rating `G` fits [every result](../product/store-and-ip.md#content-rating-and-ads)
 - [ ] Data safety: equal to the [table](../product/privacy-and-compliance.md#data-safety), compared with Google's disclosure for the **shipped** SDK version
 - [ ] Advertising ID: used, for advertising and fraud prevention
 - [ ] Any other declaration that the console asks for, such as government, financial or health apps: the app has none of these functions. *These forms were not read*
 - [ ] Countries: the Spanish-speaking countries of Latin America; **not** Brazil, **not** the United States (Q-010). The closed track follows production unless it is separated ([Google](https://support.google.com/googleplay/android-developer/answer/7550024?hl=en))
 - [ ] LQ-2 and LQ-5 are answered, or the owner has [accepted the remaining risk](../product/privacy-and-compliance.md#without-a-lawyer) for each country. Only for production
-- [ ] Listing complete (#38): texts, images, contact e-mail, website
+- [ ] [Listing](../product/store-and-ip.md#listing) complete and true for this version: texts, images, alternative texts, declaration of AI-generated images, contact e-mail, website
 
 ### D. Upload
 

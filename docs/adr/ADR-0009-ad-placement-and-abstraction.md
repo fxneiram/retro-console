@@ -58,7 +58,7 @@ Ads are the only income, so losing the account or the store listing is the large
 ## Risks
 
 - **The numbers are hypotheses**: 3 and 2 runs, 180 s, 1 s. They are constants in one place.
-- **Policies change.** #38 repeats the check before the first upload.
+- **Policies change.** The check is repeated before the first upload.
 - **Behaviour of the plugin** is untested (#3).
 
 ## Validation requirements
