@@ -39,7 +39,7 @@ Mirrors section 11 of the [charter](agent-charter.md). Tick an item only with a 
 
 ## Quality
 - [x] Test strategy: [testing strategy](../testing/strategy.md)
-- [ ] Critical requirements mapped to tests
+- [x] Critical requirements mapped to tests: [acceptance matrix](../testing/acceptance-matrix.md), [test cases](../testing/test-cases.md)
 - [ ] Build and CI/CD
 - [x] Privacy and compliance questions identified: [privacy](../product/privacy-and-compliance.md#legal-questions)
 - [ ] No critical contradictions

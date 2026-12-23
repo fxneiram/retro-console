@@ -5,7 +5,7 @@
 - **Depends on:** [contracts](../architecture/contracts.md), [game lifecycle](../architecture/game-lifecycle.md), [common rules](../games/common-rules.md), [advertising](../services/advertising.md), [persistence](../services/persistence.md)
 - **Used by:** #32 (test app preset), #34 (automation), #35 (release), #36 (test cases)
 
-This document defines tools, levels and methods. The checks themselves are in the *Validation* section of each document; #36 turns them into numbered test cases. Code blocks are contract illustrations, not product code. **(H)** marks a project hypothesis.
+This document defines tools, levels and methods. The checks come from the *Validation* section of each document; [test cases](test-cases.md) gives them numbers, and the [acceptance matrix](acceptance-matrix.md) connects them with the requirements. Code blocks are contract illustrations, not product code. **(H)** marks a project hypothesis.
 
 ## Levels
 
@@ -49,6 +49,7 @@ godot --headless --path . --fixed-fps 60 -s addons/gut/gut_cmdln.gd \
 ```
 
 - The first command is needed after a fresh copy of the repository.
+- **A run has passed only if the exit code is 0 and the JUnit file exists.** The file from an earlier run is deleted first. If anything calls `SceneTree.quit()` during a test, the run ends there with exit code 0, without the file and without `post_run.gd` ([observed](test-cases.md#evidence)).
 - `--fixed-fps 60` removes the wait for real time, so a run of 3 minutes takes seconds.
 - `-d`, which GUT's documentation shows, is left out: it opens a console debugger, which could wait for input on an error. The editor build is a debug build in any case.
 - Target for the complete run: 5 minutes or less (H). #34 sets a hard limit.
@@ -175,32 +176,7 @@ Measured by the timings scene with `Time.get_ticks_usec()`, from the simulated t
 
 ## Device-only tests
 
-These cannot be replaced by a test on a computer. They are done by a person with the product app unless stated, before every release, in the debug build for ads (test ads only).
-
-| ID | Test | Requirement |
-| --- | --- | --- |
-| DV-01 | Test app, *Tests*: replays give the same score and hash as on Linux | FR-GAME-009 |
-| DV-02 | Test app, *Tests*: loader cases, contract tests, leak check | FR-GAME-008, FR-GAME-010, FR-NAV-005, NFR-PERF-004 |
-| DV-03 | Test app, *Timings* | NFR-PERF-003 |
-| DV-04 | Frames, five games | NFR-PERF-001 |
-| DV-05 | Cold start | NFR-PERF-002 |
-| DV-06 | Back by gesture and by button, on every screen | FR-NAV-002 |
-| DV-07 | Back in the library, then return | FR-NAV-004 |
-| DV-08 | Home, screen lock and full-screen call during play and during the countdown | FR-LIFE-001, FR-AUD-002 |
-| DV-09 | Call banner, ringing and then answered, during play and in *Library*: silent within 1 s, sound afterwards. Notification shade during play | FR-LIFE-001, FR-AUD-002 |
-| DV-10 | One minute in the background on each screen | FR-LIFE-002 |
-| DV-11 | End the process from Android while *Result* is visible and during a run; start again | FR-REC-001, FR-LIFE-003 |
-| DV-12 | First start after installation: no step before the library, except a consent form | FR-LIFE-004 |
-| DV-13 | Screen timeout of 15 s on each screen | FR-LIFE-005 |
-| DV-14 | Full session in airplane mode from the first start | NFR-OFF-001 |
-| DV-15 | Test ad: opens, closes, sound silent, Back, Home during the ad | FR-ADS-003, FR-AUD-003 |
-| DV-16 | Consent with the provider's test settings: required, refused, not required; *Privacy options*; ad requests carry the age treatment, by the method found in #3 | FR-ADS-005, FR-PRIV-002, FR-PRIV-003 |
-| DV-17 | Privacy policy opens; with the browser disabled, the address is shown | FR-PRIV-001 |
-| DV-18 | Screens with cutout and both kinds of system navigation; no symbol under a rounded corner | NFR-COMPAT-002 |
-| DV-19 | All tests of this table without a crash or an ANR | NFR-STAB-001 |
-| DV-20 | Change font size, display size, dark mode and language of Android in *Library*, *Paused* and, from the quick settings if offered, *Playing*; return. The same screen or a normal start at the library ([accepted results](../android/configuration.md#changes-of-the-device-configuration)) | FR-LIFE-002, FR-LIFE-003 |
-| DV-21 | Repeat DV-04 with *Screen effects* off, for the game with the lowest share in DV-04. The share with *Full* is at most 2 percentage points lower (H). Otherwise the [fallback steps](../design/visual-system.md#performance-budget-and-fallback) | NFR-PERF-001, NFR-PERF-005 |
-| DV-22 | [Listening](../services/audio.md#validation): every cue and both tracks at levels 1, 6 and 10; delay between touch and sound | FR-AUD-001 |
+These cannot be replaced by a test on a computer. They are done by a person before every release. DV-01 to DV-22 are defined in [test cases](test-cases.md#device), with the build that each one uses; all builds show test ads or none.
 
 **Not covered by the device:** API 24 to the version before that of the phone, weak processors, small and wide screens. #35 decides whether an emulator with API 24 and the pre-launch report of Google Play are used; until then NFR-COMPAT-001 is proved only by the manifest.
 
@@ -209,8 +185,8 @@ For DV-19 the log is examined after the session with `adb logcat -b crash -d`, a
 ## Regression
 
 1. The complete automatic set runs at every push. There is no reduced set, because it is short.
-2. A corrected fault gets a test that failed before the correction, at the lowest level that shows it. If only the device shows it, it gets a row in the table above.
-3. DV-01 to DV-22 are repeated for every release. After a change that touches only one game, DV-04 is limited to that game.
+2. A corrected fault gets a test that failed before the correction, at the lowest level that shows it. If only the device shows it, it gets a new DV case.
+3. DV-01 to DV-22 and the reviews named in the [regression set](test-cases.md#regression-set) are repeated for every release. After a change that touches only one game, DV-04 is limited to that game.
 4. A new version of Godot, GUT or the ad plugin requires FW-01 to FW-09, all automatic tests and all device tests.
 5. A failing or unreliable test is corrected or its fault is. It is not disabled and not repeated until it passes.
 
@@ -236,4 +212,4 @@ For DV-19 the log is examined after the session with `adb logcat -b crash -d`, a
 | `--fixed-fps` keeps the number of ticks per second | FW-08 and the tick count asserted by the replay test |
 | Histogram labels are whole milliseconds, not rounded up | First use: a 60 Hz screen must show its peak at 16 or 17 ms |
 
-Nothing in this document has been run. The tests of the engine described in earlier documents were made without GUT.
+Except for the small trial in [test cases](test-cases.md#evidence), nothing in this document has been run. The tests of the engine described in earlier documents were made without GUT.

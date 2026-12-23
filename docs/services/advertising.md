@@ -306,6 +306,19 @@ The consent page of the plugin mentions only `OBTAINED` as the value that permit
 - Both identifiers are constants in `services/ads/ad_units.gd`. They are not secret. Until the owner has an AdMob account the live one is empty, and an empty identifier means that no provider is contacted.
 - Google may suspend an account that tests with live ads ([Google](https://developers.google.com/admob/android/next-gen/interstitial)).
 
+### Consent test values
+
+Added by #36, because DV-16 needs a way to see the European form outside Europe. `ad_units.gd` also holds two constants:
+
+| Constant | Type | Value in Git |
+| --- | --- | --- |
+| `CONSENT_TEST_REGION` | `int`: 0 off, 1 EEA, 2 outside the EEA | 0 |
+| `CONSENT_TEST_DEVICES` | `Array[String]`, hashed device IDs that the consent SDK prints in the log | empty |
+
+- `AdMobProvider.update_consent` adds them to its request only in a **debug** build and only if the region is not 0. The tester changes them locally and does not commit them; TC-CHK-16 checks it.
+- In the plugin the names are `ConsentDebugSettings.debug_geography`, with `DebugGeography.Values` `DISABLED`, `EEA` and `NOT_EEA`, `test_device_hashed_ids`, and `consent_debug_settings` of the request ([plugin](https://poingstudios.github.io/godot-admob-plugin/privacy/user_messaging_tools/get_started), stored copy read on 2026-12-23; not run).
+- The plugin's `reset()` is not used. *Clear storage* gives the same first start without test code.
+
 ## Diagnostics
 
 `AdsService` reports these events: `requested`, `loaded`, `load_failed`, `shown` (on `ad_opened`), `open_failed`, `open_timeout`, `closed`. It calls [`Diagnostics.ad_event`](diagnostics.md#interface). Decisions are not counted. Advertising never calls `record_error`.

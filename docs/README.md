@@ -12,6 +12,6 @@ Only documents that exist are linked. Planned documents are listed with the issu
 | Games | [Common rules](games/common-rules.md), [Reflex Grid](games/reflex-grid.md), [Memory Grid](games/memory-grid.md), [Pixel Runner](games/pixel-runner.md), [Number Merge](games/number-merge.md), [Neon Dodge](games/neon-dodge.md) |
 | Services | [Local persistence](services/persistence.md), [Advertising](services/advertising.md), [Diagnostics](services/diagnostics.md), [Audio](services/audio.md) |
 | Android | [Configuration](android/configuration.md), [Permissions](android/permissions.md) |
-| Testing | [Strategy](testing/strategy.md) |
+| Testing | [Strategy](testing/strategy.md), [Test cases](testing/test-cases.md), [Acceptance matrix](testing/acceptance-matrix.md) |
 | Owner decisions | [Unresolved questions](specification/unresolved-questions.md) |
 | Architecture decisions | [ADR index](adr/README.md) |

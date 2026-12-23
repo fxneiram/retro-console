@@ -218,6 +218,8 @@ A game therefore needs `_exit_tree` only for something outside this table. None 
 
 The project setting `display/window/energy_saving/keep_screen_on` is false. `GameSession` calls `DisplayServer.screen_set_keep_on(true)` when it enters PLAYING or COUNTDOWN and `false` when it enters any other state (FR-LIFE-005). No other component calls it.
 
+The decision is one pure static function, `GameSession.keeps_screen_on(state: State) -> bool`, so that it can be tested: without a display the engine accepts the call, does nothing, and `screen_is_kept_on()` stays false. The effect is seen on the device (DV-13).
+
 ### Back
 
 The user-visible outcome of every state is in [user flows](../product/user-flows.md#android-back). This table says who produces it. `quit_on_go_back` is false.
@@ -246,7 +248,7 @@ The user-visible outcome of every state is in [user flows](../product/user-flows
 
 1. On `leave_requested`, `Shell` forwards the signal and then calls `restore_input()` on the library. The library must work when the user returns, because the process is still alive.
 2. `App` gets the activity from `Engine.get_singleton("AndroidRuntime")` and runs `moveTaskToBack(true)` on the Android UI thread, with the pattern of the Godot documentation (`runOnUiThread`).
-3. If the engine has no such singleton, as on a desktop or in tests, `App` calls `SceneTree.quit()`.
+3. If the engine has no such singleton, as on a desktop or in tests, `App` does nothing; the window is closed by its own button. *Changed by #36:* it called `SceneTree.quit()`, which would end a test run in the middle with exit code 0 ([observed](../testing/test-cases.md#evidence)). `quit` is not called anywhere in the app.
 4. Android then sends the ordinary *foreground lost*. A second Back before that repeats step 2 without harm.
 
 ## Errors
@@ -314,7 +316,7 @@ Validation of #16:
 | Leak check, all five games and all exits | Scene, Device | NFR-PERF-004 |
 | `FOCUS_OUT` twice, then `FOCUS_IN` twice, sent to `App`: one call of each kind | Scene | FR-LIFE-001 |
 | `FOCUS_OUT` in every state of the app gives the result of the user flows | Scene | FR-LIFE-001, FR-LIFE-002 |
-| `screen_set_keep_on` is requested as stated in every session state | Scene, Device | FR-LIFE-005 |
+| `keeps_screen_on` for every session state; the effect on the device | Unit, Device | FR-LIFE-005 |
 | Back in every row of the *Back* table | Scene, Device | FR-NAV-002 |
 | Back in the library, return: the library accepts a tap and no dialog or ad appears | Device | FR-NAV-004 |
 | Each error category produces its message and at most one record | Scene | FR-ERR-001, FR-GAME-010 |

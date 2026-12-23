@@ -13,6 +13,7 @@
 - **Revised on 2026-12-22 by [ADR-0009](../adr/ADR-0009-ad-placement-and-abstraction.md):** FR-ADS-002, FR-ADS-003 and FR-GAME-007. The only ad position moved from after the result buttons to before the result, to follow the store and AdMob rules.
 - **Added on 2026-12-22 by #37:** FR-PRIV-003.
 - **Revised on 2026-12-22 by the owner (Q-002):** the MVP ships in Spanish only, ready for more languages. FR-LOC-001 to FR-LOC-004 changed, FR-LOC-005 added.
+- **Clarified on 2026-12-23 by #36**, without a change of behaviour: the criterion of FR-ADS-001 and the *Verify* column of FR-REC-002, FR-ADS-001 to FR-ADS-003 and FR-LOC-002. The state of the app is not an input of the ad policy; the session simply never asks in those states.
 - *Reference device* means the Samsung Galaxy S21 FE (Q-006). *Active play* means that a game is accepting play input or advancing its simulation; the ready, paused and result states are not active play.
 
 ## Functional requirements
@@ -57,7 +58,7 @@
 | ID | Priority | Requirement | Acceptance criterion | Verify | Detail |
 | --- | --- | --- | --- | --- | --- |
 | FR-REC-001 | Critical | The app keeps the best score of each game on the device. | The record survives a normal restart and process death after the result was shown. | Unit, Device | #20 |
-| FR-REC-002 | Critical | Only a finished run can set a record. | Restarted, exited, failed and killed runs leave the record unchanged. | Unit | #14 |
+| FR-REC-002 | Critical | Only a finished run can set a record. | Restarted, exited, failed and killed runs leave the record unchanged. | Scene | #14 |
 | FR-REC-003 | High | A new record is strictly greater than the previous one. | An equal score is not a new record; with no record, any score above 0 is one; 0 never is. | Unit | #14 |
 | FR-REC-004 | Critical | Games report results but cannot write records. | No game dependency gives access to record storage. | Review, Unit | #13 |
 | FR-REC-005 | High | The user can erase records. | After one confirmation, all records and diagnostics are erased and settings are kept. Cancelling changes nothing. | Scene | #20 |
@@ -84,9 +85,9 @@
 
 | ID | Priority | Requirement | Acceptance criterion | Verify | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FR-ADS-001 | Critical | No ad appears during active play, the ready state, pause or the resume countdown. | The policy denies every request made in those states. | Unit | #22 |
-| FR-ADS-002 | Critical | An ad can appear only after a run has finished and before its result is shown. | Every other moment is denied, including *play again*, return to the library, app start, app exit, return to foreground, opening settings and leaving a paused game. | Unit | #22 |
-| FR-ADS-003 | Critical | Navigation never depends on an ad. | If no ad is ready, the result appears in the same frame. If showing fails, it appears within 1 s (H) of the attempt. | Unit, Scene | #22 |
+| FR-ADS-001 | Critical | No ad appears during active play, the ready state, pause or the resume countdown. | In those states the app never asks for an ad: neither `run_finished` nor `show_ad` is called. | Scene | #22 |
+| FR-ADS-002 | Critical | An ad can appear only after a run has finished and before its result is shown. | Every other moment is denied, including *play again*, return to the library, app start, app exit, return to foreground, opening settings and leaving a paused game. | Scene | #22 |
+| FR-ADS-003 | Critical | Navigation never depends on an ad. | If no ad is ready, the result appears in the same frame. If showing fails, it appears within 1 s (H) of the attempt. | Scene, Device | #22 |
 | FR-ADS-004 | Critical | Ad frequency is limited and deterministic. | The same history and clock always give the same decision. Values are set in #22. Two interstitials are never consecutive without a finished run between them. | Unit | #22 |
 | FR-ADS-005 | Critical | No ad is requested before the consent process allows it. | With consent unresolved or refused in a way that forbids requests, zero ad requests are made and the app works in full. | Unit, Device | #22, #37 |
 | FR-ADS-006 | Critical | Games know nothing about ads. | No game references an ad component or receives one. | Review | #13 |
@@ -107,7 +108,7 @@
 | ID | Priority | Requirement | Acceptance criterion | Verify | Detail |
 | --- | --- | --- | --- | --- | --- |
 | FR-LOC-001 | High | The interface is available in Spanish, and no user-visible text is written in code, scenes or resources. | Every text key has a value in each [active language](../architecture/project-structure.md#languages), today only `es`; an automated check finds no missing value and no text outside the text file. | Unit, Scene | #18 |
-| FR-LOC-002 | High | The initial language follows the device among the active languages. | A device language that is active is used; every other device gets the first active language, `es`. | Unit | #5 |
+| FR-LOC-002 | High | The initial language follows the device among the active languages. | A device language that is active is used; every other device gets the first active language, `es`. | Scene | #5 |
 | FR-LOC-003 | High | The user can override the language when there is a choice. | With one active language, *Settings* shows no language item. With two or more, the choice is *automatic* or any of them, and it applies without a restart. | Scene | #6 |
 | FR-LOC-004 | High | Text fits in every active language. | No text is cut or overlaps at the narrowest supported layout. | Scene, Review | #6 |
 | FR-LOC-005 | High | A language can be added without changing code. | A test language, added only as texts and one entry in the list of languages, works in every screen. | Scene | #18 |
