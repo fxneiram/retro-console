@@ -2,12 +2,12 @@
 
 Snapshot rewritten at the end of every run. History is in #1.
 
-- **Last run:** 2026-12-23 00:05 UTC
-- **Progress:** 23 of 37 work issues done (excludes the log and two epics)
-- **Done:** #2, #4, #5, #6, #7, #8, #9, #11, #12, #13, #14, #15, #16, #17, #18, #20, #21, #22, #23, #26, #32, #33, #37
+- **Last run:** 2026-12-23 01:05 UTC
+- **Progress:** 25 of 37 work issues done (excludes the log and two epics)
+- **Done:** #2, #4, #5, #6, #7, #8, #9, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #26, #27, #32, #33, #37
 - **In progress:** none
-- **Blocked:** none
-- **Next:** the five games, #27 to #31, are ready now that #17 is done; #34 (workflow and CI), #19 (audio) and #38 (listing) are ready too. #3 is ready but needs an Android SDK; the network of the scheduled runs does not reach Google's SDK download.
+- **Blocked:** #3. It needs an Android SDK and a phone. Its report ends in #39, #40 and the gate, so the specification cannot be finished without it. The owner's options are in the issue
+- **Next:** #28 to #31 (games) and #34 (workflow and CI) are ready; #24 (overview, high priority) is ready now that #19 is done and goes first. #38 is ready too.
 
 ## Decisions in force
 
@@ -26,6 +26,8 @@ Snapshot rewritten at the end of every run. History is in #1.
 - ADR-0013 (Accepted, speed on the device pending): Compatibility renderer; scanlines and edge shading in one static overlay for the whole app; no glow, colour distortion, curvature or flicker ([screen effects](../design/visual-system.md#screen-effects))
 - ADR-0014 (Accepted): touches through the engine's interface, no input manager; each game uses one `GameTouch`, which gives encoded actions per tick ([input](../architecture/contracts.md#input))
 - [Interactions](../design/interactions.md): tap on release, swipe 48 u, scroll 24 u; motion only on arrival, 120 ms, never blocking input; nine console sound cues; limits for flashes in games
+- [Audio](../services/audio.md): three buses; music only in the library and while playing; a game's cue finds its file by name; the app mutes itself during a call by asking for Android's audio mode; **provisional**: sounds generated from recipes (Q-012)
+- [Reflex Grid](../games/reflex-grid.md): 4 × 6 cells, three lives, decoys, score from reaction and streak
 - [Diagnostics](../services/diagnostics.md): local counters only, one write at the end of a run, no analytics SDK and no screen; local data cannot measure retention
 - [Privacy](../product/privacy-and-compliance.md): no age question; **provisional**: non-personalized ads for everyone (`TEEN`), no age signal SDK, first release without Brazil and the United States (owner); there is no budget for a lawyer
 - [Visual system](../design/visual-system.md): colour tokens, one font (Share Tech Mono), square flat shapes, an effect budget, and the effects that respect it
@@ -57,7 +59,8 @@ Snapshot rewritten at the end of every run. History is in #1.
 - GUT was chosen from its documentation and not run on 4.7.2; checks FW-01 to FW-09 come first in development.
 - Android 7 (API 24) cannot be tested on the available phone (#35).
 - One new game instance per run costs an instantiation at *Play again*; target 50 ms or less, unmeasured (DV-03).
-- A call shown as a banner does not pause the activity; #19 must decide what happens to sound.
+- Muting during a call banner relies on `AudioManager.getMode()`, not tried on a device (DV-09). Nobody has heard the sounds (DV-22).
+- The numbers of Reflex Grid come from a simulation with invented players.
 - The only test device is a Galaxy S21 FE, so low-end performance stays unvalidated.
 - A new personal Google Play account adds at least 14 days of closed testing with 12 testers before production.
 
@@ -66,4 +69,4 @@ Snapshot rewritten at the end of every run. History is in #1.
 
 ## Owner input
 
-Q-001 to Q-008 and Q-010 were answered on 2026-12-22. **Open:** Q-009 (non-personalized ads), Q-011 (responsible person, contact and address of the privacy policy). Provisional values are in [unresolved questions](unresolved-questions.md); nothing waits for them.
+Q-001 to Q-008 and Q-010 were answered on 2026-12-22. **Open:** Q-009 (non-personalized ads), Q-011 (responsible person, contact and address of the privacy policy), Q-012 (who makes music and sounds). Provisional values are in [unresolved questions](unresolved-questions.md); nothing waits for them.

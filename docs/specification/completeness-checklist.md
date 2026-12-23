@@ -23,7 +23,7 @@ Mirrors section 11 of the [charter](agent-charter.md). Tick an item only with a 
 - [ ] ADRs for major decisions
 
 ## Games
-- [ ] Reflex Grid
+- [x] Reflex Grid: [specification](../games/reflex-grid.md)
 - [ ] Memory Grid
 - [ ] Pixel Runner
 - [ ] Number Merge
