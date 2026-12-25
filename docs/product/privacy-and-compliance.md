@@ -55,7 +55,7 @@ Each file may have a temporary file and a backup with the same content and lifet
 | Request for the consent status | Consent SDK | Google | Find out whether a message applies | Every start |
 | An ordinary web request | Browser, after a tap on *Privacy policy* | Host of the page | Show the policy | On demand |
 
-**Fact:** the first four rows and TLS encryption in transit are Google's description of the Next-Gen SDK. ([Google](https://developers.google.com/admob/android/next-gen/privacy/play-data-disclosure)) **Not verified:** what the consent SDK sends, and whether the plugin's own code sends anything; #3 observes the traffic if it can.
+**Fact:** the first four rows and TLS encryption in transit are Google's description of the Next-Gen SDK. ([Google](https://developers.google.com/admob/android/next-gen/privacy/play-data-disclosure)) **Not verified:** what the consent SDK sends, and whether the plugin's own code sends anything. The traffic was not examined in #3.
 
 Outside the app, Google Play supplies crash and installation statistics, and a user may write to the contact address. The operator then holds that message; see [Handling requests](#handling-requests).
 
@@ -110,7 +110,7 @@ Outside the app, Google Play supplies crash and installation statistics, and a u
 
 ### Request configuration
 
-`AdMobProvider` applies it as part of `initialize`, so that it covers the first ad request. It is constant, does not depend on the consent answer and is never relaxed at run time.
+`AdMobProvider` applies it as part of `initialize`, directly **after** the SDK has started and before the first ad request. Set earlier, it would be lost ([how](../services/advertising.md#applying-the-request-configuration)). It is constant, does not depend on the consent answer and is never relaxed at run time.
 
 | Setting | Value |
 | --- | --- |
@@ -118,10 +118,13 @@ Outside the app, Google Play supplies crash and installation statistics, and a u
 | Maximum ad content rating | `G` |
 | Tag for under age of consent in the **consent** request | Not set. The app does not know that a user is under age |
 
-**Not verified:** whether plugin 5.1.0, with SDK 1.4.0, exposes the age treatment. #3 answers it. If it does not:
+**Observed in #3:** plugin 5.1.0 does not expose the age treatment, but SDK 1.4.0 has it, and it can be set from GDScript. A test ad loaded with `TEEN` and `G` ([experiment](../android/compatibility-experiment.md#request-configuration)). Order of preference:
 
-1. Use the older tag for age of consent with *true*, which Google treats as `CHILD`: stricter, never looser.
-2. If that is missing too, the build must not use live ads until the plugin or the provider is changed. Falling back to `UNSPECIFIED` is not allowed.
+1. `TEEN`, set directly in the SDK and read back.
+2. If that fails, for example after an update: the older tag for age of consent with *true*, which the plugin has and Google treats as `CHILD`: stricter, never looser. Also read back.
+3. If neither can be confirmed, no ad is requested. Falling back to `UNSPECIFIED` is not allowed.
+
+**Not verified:** the content of the encrypted request; the values were read from the SDK. The SDK starts a moment before it has the configuration. No ad is requested in that time, but what the SDK itself sends then was not examined.
 
 ## Consent
 
@@ -260,7 +263,7 @@ They do not block development: every answer that we can foresee changes a consta
 
 | Check | Method | Requirement |
 | --- | --- | --- |
-| The configuration has `TEEN` and `G` and is set in `initialize`, before the first `load_ad` | Review; Device, in #3 and DV-16 | FR-PRIV-003 |
+| The configuration has `TEEN` and `G`, or the stricter fallback, is set after the SDK has started and before the first `load_ad`, and is read back | Review; Device, DV-16 | FR-PRIV-003 |
 | Every consent status and region setting of the provider: form, *Privacy options*, no request without permission | Device, DV-16 | FR-ADS-005, FR-PRIV-002 |
 | *Privacy options* absent only for "not required" | Scene, mock | FR-PRIV-002 |
 | The policy opens, or its address is shown | Device, DV-17 | FR-PRIV-001 |

@@ -48,7 +48,7 @@ keytool -export -rfc -keystore faxavi-upload.keystore -alias upload -file faxavi
 1. The key, its password and account data are never in Git, in an issue, in a chat or on GitHub Actions.
 2. The keystore fields of the presets stay empty (TC-CHK-15). `.gitignore` contains `*.keystore`, `*.jks`, `*.pepk`, `*.p12`, `.godot/` and `android/`.
 3. `ci/package.sh` asks for the file and, without showing it, the password. It gives them to that one call of the engine as `GODOT_ANDROID_KEYSTORE_RELEASE_PATH`, `…_USER` and `…_PASSWORD`, and writes neither to a file.
-4. **The engine copies the key** to `.android/release.keystore` inside the Gradle project and does not delete it in the code read ([export_plugin.cpp](https://github.com/godotengine/godot/blob/4.7.2-stable/platform/android/export/export_plugin.cpp)). `package.sh` therefore deletes `android/` at the end, **also after a failure**.
+4. **The engine copies the key** to `.android/release.keystore` inside the Gradle project and does not delete it in the code read, although no copy was found after the export of #3 ([export_plugin.cpp](https://github.com/godotengine/godot/blob/4.7.2-stable/platform/android/export/export_plugin.cpp)). `package.sh` therefore deletes `android/` at the end, **also after a failure**.
 5. The engine passes the password to Gradle as an argument, so other programs on the computer can see it during the build. The build runs only on the owner's own computer, and the Gradle process is ended with `gradlew --stop` before the folder is deleted.
 
 ## Versions

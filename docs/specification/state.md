@@ -3,17 +3,18 @@
 Snapshot rewritten at the end of every run. History is in #1.
 
 - **Last run:** 2026-12-23 09:52 UTC
-- **Progress:** 34 of 37 work issues done (excludes the log and two epics). Both epics, #10 (architecture) and #25 (games), are closed
-- **Done:** #2, #4, #5, #6, #7, #8, #9, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38
+- **Progress:** 35 of 37 work issues done (excludes the log and two epics). Both epics, #10 (architecture) and #25 (games), are closed
+- **Done:** #2, #3, #4, #5, #6, #7, #8, #9, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38
 - **In progress:** none
-- **Blocked:** #3. It needs an Android SDK and a phone. Its report ends in #39, #40 and the gate, so the specification cannot be finished without it. The owner's options are in the issue
-- **Next:** nothing is ready. #39 and #40 remain, and both wait for #3
-- **Runs in a row with nothing ready:** 3. **The scheduled task is paused** since this run (operating note 10). Once #3 is `spec:done`, the owner turns it on again, and this count starts at 0
+- **Blocked:** none
+- **Changed outside a run, 2026-12-25:** #3 was done with the owner on a Mac and the reference phone ([experiment](../android/compatibility-experiment.md)), and its corrections were applied to the documents
+- **Next:** #39 is ready. #40 waits for #39
+- **Runs in a row with nothing ready:** 3. **The scheduled task is paused** since this run (operating note 10). #3 is `spec:done`, so the owner can turn it on again; this count then starts at 0
 
 ## Decisions in force
 
 - ADR-0001 (Accepted): Godot 4.7.2-stable, minimum SDK 24, target SDK 36
-- ADR-0002 (Accepted, untested): AdMob through the Poing Studios plugin 5.1.0, which uses the Next-Gen SDK of Google; ads may be requested only with consent status `NOT_REQUIRED` or `OBTAINED`
+- ADR-0002 (Accepted, confirmed on the device): AdMob through the Poing Studios plugin 5.1.0, which uses the Next-Gen SDK of Google; ads may be requested only with consent status `NOT_REQUIRED` or `OBTAINED`, and only after the request configuration was read back from the SDK
 - ADR-0003 (Accepted): no application Autoloads; `App` owns and injects the services
 - ADR-0004 (Accepted): `Shell` owns app navigation, `GameSession` owns one open game; the creator of a scene is its only owner
 - ADR-0005 (Accepted): games extend the abstract class `MiniGame`; one instance per run; `SceneTree.paused` freezes the game and only `GameSession` sets it
@@ -23,7 +24,7 @@ Snapshot rewritten at the end of every run. History is in #1.
 - ADR-0009 (Accepted): one ad position, after a run ends and before its result; `AdsService` with a replaceable provider and a mock ([advertising](../services/advertising.md)). It replaced the ad after *Play again* or *Library*
 - ADR-0010 (Accepted): 60 fixed ticks per second and integer rules in every game; no engine physics; one seed per run ([common rules](../games/common-rules.md))
 - ADR-0011 (Accepted, first-run checks pending): GUT 9.7.1 with hand-written fakes; the test runner is `ALWAYS`; a separate test app for the phone ([testing strategy](../testing/strategy.md))
-- ADR-0012 (Accepted, first export pending): presets `dev`, `device_tests`, `release_check`, `closed_test`, `store`; generated Gradle project; the permissions of the artifact must equal a list ([configuration](../android/configuration.md), [permissions](../android/permissions.md)). No audio focus in the MVP
+- ADR-0012 (Accepted, export confirmed, presets pending): presets `dev`, `device_tests`, `release_check`, `closed_test`, `store`; generated Gradle project; the permissions of the artifact must equal a list ([configuration](../android/configuration.md), [permissions](../android/permissions.md)). No audio focus in the MVP
 - ADR-0013 (Accepted, speed on the device pending): Compatibility renderer; scanlines and edge shading in one static overlay for the whole app; no glow, colour distortion, curvature or flicker ([screen effects](../design/visual-system.md#screen-effects))
 - ADR-0014 (Accepted): touches through the engine's interface, no input manager; each game uses one `GameTouch`, which gives encoded actions per tick ([input](../architecture/contracts.md#input))
 - [Interactions](../design/interactions.md): tap on release, swipe 48 u, scroll 24 u; motion only on arrival, 120 ms, never blocking input; nine console sound cues; limits for flashes in games
@@ -52,26 +53,26 @@ Snapshot rewritten at the end of every run. History is in #1.
 ## Main risks
 
 - **Laws on minors in apps** (Brazil's Law 15.211/2025, Texas, California from January 2027) may demand a local representative or the use of age signals. Legal questions LQ-1 to LQ-6 are open.
-- It is unknown whether plugin 5.1.0 exposes the age treatment `TEEN` (#3). Without it or the stricter older tag, live ads are not allowed.
+- Plugin 5.1.0 does not expose the age treatment `TEEN`; it is set directly in the SDK by class names that an update may change. If neither it nor the stricter older tag can be confirmed, no ad is requested.
 - Non-personalized ads probably earn less; the amount is unknown.
-- Ad frequency (3 runs first, 2 after, 180 s) is a hypothesis; opening an ad within 1 s and its effect on the foreground are untested on a device (#3).
+- Ad frequency (3 runs first, 2 after, 180 s) is a hypothesis. A test ad opened in about 0.1 s and took the foreground; slow networks are untested.
 - Equal results of the integer rules on Linux and Android are expected but not observed (DV-01 of the testing strategy).
-- Ad plugin on Godot 4.7.2 is documented but untested (#3). The test needs an Android SDK and preferably a device. The plugin has no `can_request_ads`, and part of its privacy interface is undocumented.
+- The ad plugin works on Godot 4.7.2 with test ads on one phone, in debug builds. It has no `can_request_ads`, and part of its privacy interface is undocumented.
 - Google ends support for its legacy Android ad SDK in June 2027; this rules out plugins that still use it.
-- File handling on Android was read from source, not observed (#3 or the first device test).
+- File handling on Android was read from source; only the replacement by rename was observed (#3).
 - Godot 4.7.2 has no screen reader support on Android; accepted by the owner for the MVP (Q-008).
-- Back on Android 16: Godot 4.7.2 uses the AndroidX callback, which stays supported when targeting API 36. Only the device check in #3 is pending, together with `moveTaskToBack` called from the engine.
+- Back on Android 16: Godot 4.7.2 uses the AndroidX callback, which stays supported when targeting API 36. The device check is pending (DV-06, DV-07), together with `moveTaskToBack` called from the engine; #3 did not try them.
 - Changing Android's font size while the app lives may recreate the activity; accepted results are defined and DV-20 checks them.
-- The real permissions of the built app are unknown until #3; background work permissions from an SDK are the likely surprise.
-- Google Play refuses updates without 16 KB page support from 1 February 2027; engine and plugin libraries must be checked (#3, then at every release).
+- `ACCESS_NETWORK_STATE` must stay: without it the app crashes from the second start on. `WAKE_LOCK` is removed; a rare need of it by a library would show as a crash (DV-19).
+- Google Play refuses updates without 16 KB page support from 1 February 2027; the files passed in #3 and are checked at every release; no phone with 16 KB pages is available.
 - A scene with a missing asset loads without an error in an exported package, so only an automated test can catch it.
 - Threaded loading was tried on Linux only; Android behaviour and times are unmeasured (DV-02, DV-03).
 - The export preset must include all resources, because scenes are named by path (set in the [presets](../android/configuration.md#common-values)).
 - GUT 9.7.1 ran simple tests on 4.7.2; checks FW-01 to FW-09 come first in development.
-- No Android export and no workflow on GitHub has been tried; times and use of minutes are estimates.
+- No workflow on GitHub has been tried; times and use of minutes are estimates.
 - Android 7 (API 24) cannot be tested on the available phone; whether an emulator draws the app is untried (DV-24).
 - One new game instance per run costs an instantiation at *Play again*; target 50 ms or less, unmeasured (DV-03).
-- Muting during a call banner relies on `AudioManager.getMode()`, not tried on a device (DV-09). Nobody has heard the sounds (DV-22).
+- Muting during a call banner relies on `AudioManager.getMode()`, which works while ringing; during a conversation it is unproved (DV-09). Nobody has heard the sounds (DV-22).
 - The numbers of all five games come from simulations with invented players. Very good players may have runs of 10 minutes or more in Number Merge and Neon Dodge. A run of Memory Grid or Number Merge without a press never ends and keeps the screen on.
 - Neon Dodge: late in a run, a player far from the discs can be caught without a way out (5 to 8 % of random places in the model). Four of the five game names are already used on Google Play; *Pixel Runner* also in the same genre (Q-013).
 - The only test device is a Galaxy S21 FE, so low-end performance stays unvalidated.

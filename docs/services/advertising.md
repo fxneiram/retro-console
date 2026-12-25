@@ -261,7 +261,7 @@ Used on the desktop and in all automated tests. It shows nothing on the screen.
 
 ### `AdMobProvider`
 
-Names come from the plugin's [interstitial](https://poingstudios.github.io/godot-admob-plugin/ad_formats/interstitial) and [consent](https://poingstudios.github.io/godot-admob-plugin/privacy/user_messaging_tools/get_started) pages and from ADR-0002. None has been run; #3 checks them.
+The names were run with plugin 5.1.0 on the reference device on 2026-12-25 ([experiment](../android/compatibility-experiment.md)), except the failure to open an ad, which did not occur.
 
 | Interface | Plugin |
 | --- | --- |
@@ -269,15 +269,33 @@ Names come from the plugin's [interstitial](https://poingstudios.github.io/godot
 | `consent_status` | `get_consent_status()`, translated by name; any other value is `UNKNOWN` |
 | `load_consent_form` | `get_is_consent_form_available()`; if true, `UserMessagingPlatform.load_consent_form(on_success, on_failure)`; if false, failure |
 | `show_consent_form` | `ConsentForm.show(on_dismissed)` |
-| `show_privacy_options` | `present_privacy_options_form`; arguments **not verified** |
-| `privacy_options_required` | Method name **not verified**. Until known, true |
-| `initialize` | First the [request configuration](../product/privacy-and-compliance.md#request-configuration): age treatment `TEEN`, content rating `G`; plugin names **not verified**. Then `MobileAds.initialize()` with its completion callback. If the configuration cannot be set, `initialized(false)` |
+| `show_privacy_options` | `UserMessagingPlatform.show_privacy_options_form(on_dismissed)`, which receives a `FormError` or null |
+| `privacy_options_required` | `get_privacy_options_requirement_status()` of `consent_information`: false only for `NOT_REQUIRED`; true for `REQUIRED` and `UNKNOWN` |
+| `initialize` | `MobileAds.initialize()` with its completion callback, **then** the [request configuration](#applying-the-request-configuration). `initialized(true)` only if the configuration was read back as expected; otherwise `initialized(false)` |
 | `load_ad` | `InterstitialAdLoader.new().load(unit_id, AdRequest.new(), callback)` |
 | `show_ad` | `show()` of the loaded ad, whose `full_screen_content_callback` was set when it was loaded |
 | `ad_opened`, `ad_closed`, `ad_open_failed` | `on_ad_showed_full_screen_content`, `on_ad_dismissed_full_screen_content`, `on_ad_failed_to_show_full_screen_content` |
-| `release_ad` | `destroy()`, which the plugin requires to avoid a memory leak |
+| `release_ad` | `destroy()`, which the plugin requires to avoid a memory leak. Harmless for an ad that never opened |
 
 The consent page of the plugin mentions only `OBTAINED` as the value that permits ads. ADR-0002 also accepts `NOT_REQUIRED`, following Google's definition.
+
+#### Applying the request configuration
+
+**Observed** ([experiment](../android/compatibility-experiment.md#request-configuration)): the plugin's `initialize` starts the SDK with an empty configuration. One that was set before is lost **without an error**. The plugin has no setting for the age treatment, but the SDK has, and the engine's `JavaClassWrapper` reaches it.
+
+| # | After the completion callback of `MobileAds.initialize()` |
+| --- | --- |
+| 1 | Build the configuration with `JavaClassWrapper`: age treatment `TEEN`, rating `G`. Give it to the SDK's `MobileAds.setRequestConfiguration` |
+| 2 | Read it back with `getRequestConfiguration()`. If both values are right, `initialized(true)` |
+| 3 | Otherwise use the plugin's `MobileAds.set_request_configuration` with the rating `G` and `tag_for_under_age_of_consent` true, which is stricter, and read back again. If both values are right, `initialized(true)` |
+| 4 | Otherwise `initialized(false)`: no ad is requested |
+
+- The classes are in `com.google.android.libraries.ads.mobile.sdk`: `MobileAds`, `common.RequestConfiguration$Builder`, `common.AgeRestrictedTreatment` and `common.RequestConfiguration$MaxAdContentRating`. The builder is created with `call("RequestConfiguration$Builder")`. Values come from `values()`, compared by their text, because the shipped class of the age treatment has no `valueOf`.
+- If the SDK has already started, a repeated `initialize` does not start it again and only repeats steps 1 to 4.
+- Steps 1 and 3 are never combined: each call replaces the whole configuration.
+- In a debug build the provider prints the values that it read back, for DV-16.
+- `load_ad` cannot come earlier, because `AdsService` waits for `initialized(true)`.
+- The class names belong to the SDK. An update of the plugin repeats DV-16.
 
 ## Consent
 
@@ -289,7 +307,8 @@ The consent page of the plugin mentions only `OBTAINED` as the value that permit
 ## Application lifecycle
 
 - `AdsService` does not react to the foreground. Its calls start from the end of a run or from an answer of the provider.
-- An ad runs in its own activity, so `App` receives *foreground lost* and suspends the sound (FR-AUD-003). #3 confirms it on the device. The app is silent even without that, because an open game has [no music outside play](audio.md#interruptions).
+- An ad runs in its own activity, so `App` receives *foreground lost* and suspends the sound (FR-AUD-003). [Observed](../android/compatibility-experiment.md#interstitial): the loss came before `ad_opened`, and `ad_closed` just after the return. The app is silent even without that, because an open game has [no music outside play](audio.md#interruptions).
+- If the player leaves during an ad and opens the app again from its icon, Android may end the ad. `ad_closed` then arrives, as after a normal closing (observed).
 - While the engine is stopped, answers wait and are delivered in the first frame after the return. If the open limit ends in that same frame, the outcome is the same: *Result*.
 - If Android ends the process during an ad, the record is already saved and the next start is ordinary.
 
@@ -316,7 +335,7 @@ Added by #36, because DV-16 needs a way to see the European form outside Europe.
 | `CONSENT_TEST_DEVICES` | `Array[String]`, hashed device IDs that the consent SDK prints in the log | empty |
 
 - `AdMobProvider.update_consent` adds them to its request only in a **debug** build and only if the region is not 0. The tester changes them locally and does not commit them; TC-CHK-16 checks it.
-- In the plugin the names are `ConsentDebugSettings.debug_geography`, with `DebugGeography.Values` `DISABLED`, `EEA` and `NOT_EEA`, `test_device_hashed_ids`, and `consent_debug_settings` of the request ([plugin](https://poingstudios.github.io/godot-admob-plugin/privacy/user_messaging_tools/get_started), stored copy read on 2026-12-23; not run).
+- In the plugin the names are `ConsentDebugSettings.debug_geography`, with `DebugGeography.Values` `DISABLED`, `EEA` and `NOT_EEA`, `test_device_hashed_ids`, and `consent_debug_settings` of the request ([plugin](https://poingstudios.github.io/godot-admob-plugin/privacy/user_messaging_tools/get_started), run on 2026-12-25). Without the ID of the phone in the list, the region has no effect and the status is `NOT_REQUIRED` (observed).
 - The plugin's `reset()` is not used. *Clear storage* gives the same first start without test code.
 
 ## Diagnostics
@@ -352,4 +371,6 @@ This service sends nothing by itself and stores nothing. What the SDK collects i
 
 The policy pages were read on 2026-12-22 as stored copies from December 2026.
 
-**Assumptions for #3:** the ad takes the foreground; an ad normally opens within 1 s of the call; `destroy()` on an ad that never opened is harmless; loading an ad at the end of a run causes no visible stutter in the next one.
+**Observed on the reference device, 2026-12-25** ([experiment](../android/compatibility-experiment.md)): the ad takes the foreground; it opened 68 to 101 ms after the call; `destroy()` on an ad that never opened is harmless; without a network each failure arrived in less than 0.4 s; callbacks come on the main thread. Loading took 1.2 to 6.5 s and caused no frame over 25 ms in an almost empty scene.
+
+**Assumptions left:** loading an ad causes no visible stutter in a real game (DV-04); an ad on a slow network behaves as one without a network, or is covered by the limits.

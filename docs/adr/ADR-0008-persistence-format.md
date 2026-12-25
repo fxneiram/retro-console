@@ -68,7 +68,7 @@ JSON is the only one of the three that is safe with a changed file and detects a
 ## Risks
 
 - **Power loss just after two quick writes** may damage both the main file and the backup. The document then starts from its defaults. Only settings are written in quick succession.
-- **Android behaviour is derived from source code**, not observed. #3 or the first device test repeats the check.
+- **Android behaviour is mostly derived from source code.** Observed in #3: `rename` replaces an existing file in `user://`. The rest is repeated in the first device test.
 
 ## Validation requirements
 

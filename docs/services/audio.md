@@ -149,7 +149,8 @@ in call = context.getSystemService("audio").getMode() != MODE_NORMAL (0)
 - The game is **not** paused: the player can still see it and pause it. Silence takes at most 1 s.
 - Every mode except *normal* counts, so the app is also silent during an internet call in another app (H).
 - No singleton, as on a computer, or no service: the timer is not started, and there is no call.
-- If #3 or DV-09 shows that the call does not work on the device, the timer is removed and FR-AUD-002 returns to the owner with the other two options.
+- [Observed](../android/compatibility-experiment.md#calls): while the phone rings, the call works without a permission and takes less than 1 ms. The mode during a conversation was not seen.
+- If DV-09 shows that it does not work during a conversation, the timer is removed and FR-AUD-002 returns to the owner with the other two options.
 
 ## Files
 
@@ -234,7 +235,7 @@ At level 10, two cues and music have together a peak of at most 0.355 + 0.355 + 
 
 | Assumption | Checked by |
 | --- | --- |
-| `MODE_NORMAL` is 0 and `getMode()` needs no permission; the page was cut before these details | DV-09, permission check |
+| `MODE_NORMAL` is 0 and `getMode()` needs no permission | Observed in #3: 0 at rest, 1 while ringing, no permission. During a conversation: DV-09 |
 | A phone that shows a call banner reports *ringing* | DV-09 |
 | Stopping and pausing a player makes no audible click | DV-22 |
 | The engine's default delay on Android is acceptable for *Reflex Grid*; it was not measured | DV-22 |

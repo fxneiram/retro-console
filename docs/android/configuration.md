@@ -6,7 +6,7 @@
 - **Requirements:** FR-NAV-004, FR-ADS-007, NFR-COMPAT-001 to NFR-COMPAT-003, NFR-SEC-001
 - **Used by:** #3 (experiment), #19 (sound), [workflow](../development/workflow.md) (automation), [release process](release-process.md) (signing, versions, release), #38 (icons)
 
-This document fixes the export presets and the behaviour that the app expects from Android. Permissions are in [permissions](permissions.md). No preset or project exists yet. **(H)** marks a project hypothesis.
+This document fixes the export presets and the behaviour that the app expects from Android. Permissions are in [permissions](permissions.md). No preset or project of the app exists yet; the main values were tried in the [compatibility experiment](compatibility-experiment.md). **(H)** marks a project hypothesis.
 
 ## Environments
 
@@ -191,4 +191,4 @@ The native libraries come from the engine and possibly from the ad plugin. A [ch
 
 **Not read:** the two manifest files of the engine's template; the fetch service was at its limit. That is why the [permission check](permissions.md#validation) compares the finished artifact and not the sources.
 
-**Not run:** no preset, export or device test. **Assumptions for #3:** the export plugin's removal lines work; the libraries of the ad plugin exist for `armeabi-v7a` or are free of native code; the engine hides the bars again after an ad. The commands of `bundletool` were confirmed in its help on 2026-12-23; those of `aapt2` are named from general knowledge.
+**Observed on 2026-12-25** in the [experiment](compatibility-experiment.md), with a disposable project: the Gradle export as APK and AAB, minimum 24 and target 36, category game, backup off, the removal lines of an export plugin, the version name taken from the project setting, and 16 KB alignment. The ad plugin has no native code. The engine hides the bars again after an ad, with three-button navigation. **Not run:** the five presets themselves, and a release build on a phone. The commands of `bundletool` were confirmed in its help on 2026-12-23; those of `aapt2` are named from general knowledge.

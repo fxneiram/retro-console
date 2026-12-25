@@ -183,7 +183,7 @@ Parts 4 and 5 come from the engine, so they are right after an update of the eng
 
 - **One label for each section, one new section in each frame.** The whole has about 87,000 characters in 21 sections. Laying it out at once took 0.6 to 0.7 s on a computer without a display, which would be a visible stop on a phone. The first section is there when the screen opens; the rest appears below while the player reads. Closing the screen ends the work.
 - `.txt` is not a resource, so the presets need the inclusion filter `shell/credits/*.txt`. Without it the file is missing in the package (observed).
-- **Android libraries.** The ad plugin brings libraries of Google and AndroidX. Which ones, and which notices they ask for, is read from the list of dependencies of the first Android build (#3) and entered in `credits.txt`. **Open until then.**
+- **Android libraries.** The ad plugin brings libraries of Google and AndroidX. The [list with versions and licences](../android/compatibility-experiment.md#libraries-and-licences) is from #3. **Open, before the first release:** the licence of 27 small libraries, and the complete notice texts for `credits.txt`.
 
 ## Names
 

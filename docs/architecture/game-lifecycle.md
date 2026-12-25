@@ -340,4 +340,4 @@ Validation of #16:
 - Between cycle 1 and cycle 20 the counts of objects, resources and nodes were equal, and static memory grew by 480 bytes.
 - A deliberately lost node appeared as one orphan. A deliberate reference ring did not, but raised the object count by one. The leak check therefore needs both measures.
 
-**Assumptions for the device test (#3):** `moveTaskToBack` works from the engine as described, and the return is warm. The engine's manifest does not list `fontScale` among the changes it handles, so changing Android's font size while the app lives may recreate the activity; the accepted results are in [Android configuration](../android/configuration.md#changes-of-the-device-configuration) and DV-20 checks them.
+**Assumptions for the device test (DV-07, DV-20), not tried in #3:** `moveTaskToBack` works from the engine as described, and the return is warm. The engine's manifest does not list `fontScale` among the changes it handles, so changing Android's font size while the app lives may recreate the activity; the accepted results are in [Android configuration](../android/configuration.md#changes-of-the-device-configuration) and DV-20 checks them.

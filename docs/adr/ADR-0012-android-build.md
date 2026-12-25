@@ -1,6 +1,6 @@
 # ADR-0012: Five export presets, a generated Gradle project and an exact permission list
 
-- **Status:** Accepted; the first real export is pending in #3
+- **Status:** Accepted; the Gradle export and the removal lines were confirmed on 2026-12-25 (#3, [experiment](../android/compatibility-experiment.md)). The five presets themselves have not been exported
 - **Date:** 2026-12-22; fifth preset added on 2026-12-23 (#35)
 - **Issue:** #32
 - **Requirements:** FR-ADS-007, NFR-COMPAT-001, NFR-SEC-001, FR-LIFE-004
@@ -51,12 +51,12 @@ An exact list of the result is the only check that also covers libraries whose m
 
 ## Risks
 
-- Removing a permission could affect the ads. Google documents the removal of the three Privacy Sandbox permissions; #3 tries it.
+- Removing a permission could affect the ads. The [removed ones](../android/permissions.md#removed) did not in #3, but `ACCESS_NETWORK_STATE` is indispensable, and its absence showed only from the second start on.
 - Without audio focus the app plays over other players. During a call shown as a banner it [mutes itself](../services/audio.md#calls).
 
 ## Validation requirements
 
-1. #3 exports with the removal lines and lists the real permissions.
+1. Done in #3: export with the removal lines and list of the real permissions.
 2. The checks of [configuration](../android/configuration.md#validation) and [permissions](../android/permissions.md#validation).
 
 ## Sources

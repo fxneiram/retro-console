@@ -75,7 +75,7 @@ A single exception uses `@warning_ignore` with a comment that gives the reason. 
 | Godot editor, Linux x86_64 | 4.7.2-stable | SHA-512 `9aa00f7a…ed54c65` from the release's `SHA512-SUMS.txt`; equal to the file downloaded on 2026-12-23 |
 | Godot export templates | 4.7.2-stable, 1.28 GB | SHA-512 `ca4d71c4…ccb84079` from the same list; not downloaded |
 | GUT | 9.7.1 | Copy in `addons/gut/` |
-| Ad plugin | 5.1.0 ([ADR-0002](../adr/ADR-0002-ad-provider.md)) | Copy in `addons/` |
+| Ad plugin | 5.1.0 ([ADR-0002](../adr/ADR-0002-ad-provider.md)), with its Android template for 4.7.2 | Copy in `addons/`, [native files included](#files-of-the-ad-plugin). SHA-256 of the downloads: `8c53ff52…355726f` and `f7fdf644…7ee05ee` |
 | bundletool | 1.18.3, for bundles only | SHA-256 `a099cfa1…1028e29` of the file downloaded on 2026-12-23 |
 | gdtoolkit | 4.8.0, Python 3.11 or later | `pip` with hashes, own virtual environment |
 | Runner | `ubuntu-24.04`, never `ubuntu-latest` | Label. GitHub changes its contents; the log prints the image version |
@@ -86,6 +86,14 @@ A single exception uses `@warning_ignore` with a comment that gives the reason. 
 - `versions.env` holds the complete checksums. A download that differs stops the run.
 - `addons/VERSIONS.md` records name, version, source, licence and one SHA-256 for each folder of third-party code. The hash is that of the sorted list of the SHA-256 and path of each file. TC-CHK-18 calculates it again, so a local change is noticed.
 - A version changes only in its own pull request, with the repetitions that the [regression rules](../testing/strategy.md#regression) ask for.
+
+### Files of the ad plugin
+
+**Observed in #3:** if Godot runs **without a window** and the native files of the plugin are missing, the plugin downloads them from its GitHub release and does not check them. That would happen in every run of the checks.
+
+- The Android template is unpacked in `addons/admob/android/bin/` and is in Git. The plugin's own `.gitignore` excludes that folder, so the files are added with `git add --force`.
+- For iOS, `addons/admob/ios/bin/package.gd` contains only the line `const VERSION := "5.1.0"`. The plugin then finds iOS "installed" and downloads nothing.
+- The checksums of the two downloads are compared once, when they are added; TC-CHK-18 guards the copy afterwards. `addons/VERSIONS.md` names the iOS file as our only addition.
 
 ## Checks
 
@@ -123,7 +131,7 @@ At 8 minutes for a run (H) that is 250 runs in a month, about 8 a day. No paymen
 
 ## Package
 
-`package.yml` builds and examines the `release_check` APK. **It is written only after #3 has proved the export**, because no command of this section has been run with a real Android build.
+`package.yml` builds and examines the `release_check` APK. #3 proved the export with these commands on a Mac, as debug APK and release AAB ([experiment](../android/compatibility-experiment.md)). A release APK and GitHub's runner have not been tried.
 
 | | |
 | --- | --- |
@@ -163,7 +171,7 @@ faxavi-retro_1.0.0_7_release-check_3f9c2ab.apk
 **Goal:** from a commit, anyone with the tools of `versions.env` gets a package with the same content.
 
 1. Only a clean copy of a pushed commit is packaged for others.
-2. Nothing generated is in Git, and nothing in the package comes from outside Git, `versions.env` or the libraries that the ad plugin names with exact versions. Whether it names them exactly is checked in #3.
+2. Nothing generated is in Git, and nothing in the package comes from outside Git, `versions.env` or the libraries that the ad plugin names with exact versions. It names two with exact versions, and the others follow from them ([list](../android/compatibility-experiment.md#libraries-and-licences)).
 3. The build writes no date, user name or path into the app. The commit is in the file name and the text, not in the app.
 4. The comparison is made with the project data: `--export-pack` of the same commit must give the same SHA-256. *Observed:* two exports of a small project on the same computer were identical.
 5. Equal APK or AAB files, byte for byte, are **not** promised: signature and Gradle may differ.

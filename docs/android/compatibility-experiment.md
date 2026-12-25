@@ -9,7 +9,7 @@ The experiment was a disposable project outside this repository. It had buttons 
 
 ## Result
 
-**ADR-0001 and ADR-0002 hold.** The combination exports, and the test ad and the consent form work. Two findings must change the specification before the real provider is written:
+**ADR-0001 and ADR-0002 hold.** The combination exports, and the test ad and the consent form work. Two findings changed the specification:
 
 1. **`ACCESS_NETWORK_STATE` is required.** Without it the app crashes when the ads are initialized, but not on its first start.
 2. **The request configuration is lost if it is set before `initialize`.** It must be set after the initialization callback and before the first ad request.
@@ -234,18 +234,19 @@ For 27 small libraries, mostly AndroidX, no description was available on the com
 - **Version 4.8.** Release 5.1.0 of the plugin contains `android-template-v4.8.0.zip`. ADR-0001 states that none was listed. It is byte for byte the same file as for 4.7.2. This removes one of the obstacles named there, but not the others.
 - **Content of the package.** With *Export all resources*, the plugin's editor code, mock ads and assets are also packed, about 0.3 MB. Only its sample was excluded here.
 
-## Changes proposed to other documents
+## Changes made in other documents
 
-None of these was made, because this report is the only deliverable of #3.
+These followed from the results and were made on the same day, after this report was accepted by the owner.
 
 | Document | Change |
 | --- | --- |
 | [Permissions](permissions.md) | `ACCESS_NETWORK_STATE` is confirmed as required. Move `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` to *Allowed*. Add `android.permission.AD_ID`, `READ_BASIC_PHONE_STATE`, `WAKE_LOCK` and `FOREGROUND_SERVICE` to *Removed* |
-| [Privacy](../product/privacy-and-compliance.md#request-configuration), [advertising](../services/advertising.md) | Apply the configuration after `initialize` has completed and before the first request, read it back, and allow no request if it is not as expected. Decide between `TEEN` through `JavaClassWrapper` and the older tag |
+| [Privacy](../product/privacy-and-compliance.md#request-configuration), [advertising](../services/advertising.md) | Apply the configuration after `initialize` has completed and before the first request, read it back, and allow no request if it is not as expected. `TEEN` through `JavaClassWrapper` first, the older tag as the stricter fallback |
 | [ADR-0002](../adr/ADR-0002-ad-provider.md) | Status, method names, and the results above |
 | [ADR-0001](../adr/ADR-0001-godot-version.md) | The plugin's template for 4.8.0 exists |
 | [Workflow](../development/workflow.md) | Verified plugin files before any run without a window |
-| [Test cases](../testing/test-cases.md) | Several starts after any change of permissions |
+| [Test cases](../testing/test-cases.md) | DV-09, DV-15 with several starts, and DV-16 with the read-back |
+| [User flows](../product/user-flows.md), [audio](../services/audio.md), [store](../product/store-and-ip.md), [state](../specification/state.md) and others | Assumptions replaced by what was observed |
 
 ## Not verified
 
