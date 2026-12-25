@@ -19,7 +19,7 @@ La app **Faxavi Retro Experience** la publica **Faxavi Games**.
 - Responsable: Faver Xavier Neira Molina, persona natural
 - Domicilio: Carrera 7 Este # 21-85, Conjunto Lima, Hacienda Los Sauces, Torre 8, Apartamento 202, Madrid, Cundinamarca, Colombia. Código postal 250038
 - Teléfono: +57 350 250 0386
-- Contacto para asuntos de privacidad: [CORREO ELECTRÓNICO]
+- Contacto para asuntos de privacidad: faxavigames@gmail.com
 
 ## 2. Lo que se queda en tu dispositivo
 
@@ -61,7 +61,7 @@ Donde corresponda, *Ajustes* muestra *Opciones de privacidad*. Ahí puedes revis
 
 ## 6. Tus derechos
 
-Según la ley de tu país, puedes pedir acceso a tus datos personales, su corrección o su eliminación, y oponerte a su uso. Escribe a [CORREO ELECTRÓNICO]. No tenemos datos tuyos de la app; te diremos cómo borrar los que están en tu dispositivo y cómo gestionar los que tiene Google. También puedes acudir a la autoridad de protección de datos de tu país.
+Según la ley de tu país, puedes pedir acceso a tus datos personales, su corrección o su eliminación, y oponerte a su uso. Escribe a faxavigames@gmail.com. No tenemos datos tuyos de la app; te diremos cómo borrar los que están en tu dispositivo y cómo gestionar los que tiene Google. También puedes acudir a la autoridad de protección de datos de tu país.
 
 Si nos escribes, usamos tu mensaje y tu dirección solo para responderte y los borramos cuando el asunto termina.
 
