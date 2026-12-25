@@ -18,7 +18,7 @@ La app **Faxavi Retro Experience** la publica **Faxavi Games**.
 
 - Responsable: Faver Xavier Neira Molina, persona natural
 - Domicilio: Carrera 7 Este # 21-85, Conjunto Lima, Hacienda Los Sauces, Torre 8, Apartamento 202, Madrid, Cundinamarca, Colombia. Código postal 250038
-- Teléfono: [TELÉFONO]
+- Teléfono: +57 350 250 0386
 - Contacto para asuntos de privacidad: [CORREO ELECTRÓNICO]
 
 ## 2. Lo que se queda en tu dispositivo
