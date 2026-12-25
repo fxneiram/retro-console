@@ -7,7 +7,7 @@ Snapshot rewritten at the end of every run. History is in #1.
 - **Done:** #2 to #9, #11 to #24, #26 to #40
 - **In progress:** none
 - **Blocked:** none
-- **Specification:** complete. The [completeness checklist](completeness-checklist.md) is fully evidenced; [traceability matrix](traceability-matrix.md), [architecture review](architecture-review.md) and [assumptions and risks](assumptions-and-risks.md) are written. The `[GATE]` issue waits for the owner's approval in a chat
+- **Specification:** complete. The [completeness checklist](completeness-checklist.md) is fully evidenced; [traceability matrix](traceability-matrix.md), [architecture review](architecture-review.md) and [assumptions and risks](assumptions-and-risks.md) are written. The `[GATE]` issue, #41, waits for the owner's approval in a chat
 - **Next:** nothing for the specification loop. Development starts only with the owner's explicit approval to Claude in a chat (operating note 7)
 - **Scheduled task:** paused since 2026-12-23 and left paused, because the `[GATE]` issue exists (operating note 10)
 
