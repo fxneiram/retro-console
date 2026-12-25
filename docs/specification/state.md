@@ -2,14 +2,14 @@
 
 Snapshot rewritten at the end of every run. History is in #1.
 
-- **Last run:** 2026-12-23 09:52 UTC
-- **Progress:** 35 of 37 work issues done (excludes the log and two epics). Both epics, #10 (architecture) and #25 (games), are closed
-- **Done:** #2, #3, #4, #5, #6, #7, #8, #9, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38
+- **Last run:** 2026-12-25 22:40 UTC, with the owner in a chat (not a scheduled run)
+- **Progress:** 37 of 37 work issues done (excludes the log and two epics). Both epics, #10 and #25, are closed
+- **Done:** #2 to #9, #11 to #24, #26 to #40
 - **In progress:** none
 - **Blocked:** none
-- **Changed outside a run, 2026-12-25:** #3 was done with the owner on a Mac and the reference phone ([experiment](../android/compatibility-experiment.md)), and its corrections were applied to the documents
-- **Next:** #39 is ready. #40 waits for #39
-- **Runs in a row with nothing ready:** 3. **The scheduled task is paused** since this run (operating note 10). #3 is `spec:done`, so the owner can turn it on again; this count then starts at 0
+- **Specification:** complete. The [completeness checklist](completeness-checklist.md) is fully evidenced; [traceability matrix](traceability-matrix.md), [architecture review](architecture-review.md) and [assumptions and risks](assumptions-and-risks.md) are written. The `[GATE]` issue waits for the owner's approval in a chat
+- **Next:** nothing for the specification loop. Development starts only with the owner's explicit approval to Claude in a chat (operating note 7)
+- **Scheduled task:** paused since 2026-12-23 and left paused, because the `[GATE]` issue exists (operating note 10)
 
 ## Decisions in force
 
@@ -51,6 +51,8 @@ Snapshot rewritten at the end of every run. History is in #1.
 - Requirements baseline: 82 requirements, 39 critical, in [requirements.md](../product/requirements.md)
 
 ## Main risks
+
+Consolidated with likelihood, impact and checks in [assumptions and risks](assumptions-and-risks.md). Review finding R-10 (a run without a press keeps the screen on) is proposed to the owner in the `[GATE]` issue.
 
 - **Laws on minors in apps** (Brazil's Law 15.211/2025, Texas, California from January 2027) may demand a local representative or the use of age signals. Legal questions LQ-1 to LQ-6 are open.
 - Plugin 5.1.0 does not expose the age treatment `TEEN`; it is set directly in the SDK by class names that an update may change. If neither it nor the stricter older tag can be confirmed, no ad is requested.

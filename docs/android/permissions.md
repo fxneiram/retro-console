@@ -37,6 +37,8 @@ The [export plugin](configuration.md#the-gradle-project) writes one line for eac
 
 **Fact:** Google's documentation says that the Next-Gen SDK declares the three `ADSERVICES` permissions by default. Version 1.4.0 did **not** add them, nor a location permission. Their lines stay, because they are harmless and cover a later version.
 
+**Consent form.** Every preset carries these removal lines, so DV-16 opens the consent form and the privacy options in a build without these permissions, and DV-19 then reads the crash log (review finding R-05 of [#40](../specification/architecture-review.md)).
+
 **Risk:** `androidx.work` might need `WAKE_LOCK` in a situation that the experiment did not produce. If the crash log of DV-19 names it, the permission moves to *Allowed* with that evidence.
 
 If the owner answers Q-009 with personalized ads, only the `TOPICS` line is examined again.

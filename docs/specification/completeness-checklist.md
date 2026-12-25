@@ -42,9 +42,9 @@ Mirrors section 11 of the [charter](agent-charter.md). Tick an item only with a 
 - [x] Critical requirements mapped to tests: [acceptance matrix](../testing/acceptance-matrix.md), [test cases](../testing/test-cases.md)
 - [x] Build and CI/CD: [workflow and automation](../development/workflow.md), [signing, versions and release](../android/release-process.md)
 - [x] Privacy and compliance questions identified: [privacy](../product/privacy-and-compliance.md#legal-questions), [store listing and names](../product/store-and-ip.md)
-- [ ] No critical contradictions
-- [ ] Critical and high-priority issues complete
-- [ ] Remaining issues complete or accepted as out of scope
+- [x] No critical contradictions: [architecture review](architecture-review.md#result), no critical or high finding open; [coherence checks](architecture-review.md#coherence-across-documents)
+- [x] Critical and high-priority issues complete: all closed as `spec:done`, the last ones #3, #39 and #40
+- [x] Remaining issues complete or accepted as out of scope: every medium and low issue is `spec:done`; residual items are in [assumptions and risks](assumptions-and-risks.md)
 
 ## Traceability
-- [ ] Every requirement maps to issue, document, component, criteria and test
+- [x] Every requirement maps to issue, document, component, criteria and test: [traceability matrix](traceability-matrix.md#checks)

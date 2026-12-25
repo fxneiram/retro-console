@@ -3,6 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-12-22
 - **Issue:** #2
+- **Requirements:** NFR-COMPAT-001 (supported and target Android versions), FR-ADS-005 and NFR-MAINT-002 (an ad plugin must exist for the pinned version); see the [traceability matrix](../specification/traceability-matrix.md)
 
 ## Context
 

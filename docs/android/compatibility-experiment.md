@@ -1,6 +1,7 @@
 # Compatibility experiment: Godot 4.7.2, AdMob plugin 5.1.0 and a real phone
 
 - **Issue:** #3
+- **Evidence for:** NFR-COMPAT-001, NFR-SEC-001, FR-ADS-003, FR-ADS-005, FR-AUD-003, FR-PRIV-002, FR-PRIV-003 and NFR-OFF-001; see the [traceability matrix](../specification/traceability-matrix.md)
 - **Date:** 2026-12-25
 - **Tests:** [ADR-0001](../adr/ADR-0001-godot-version.md), [ADR-0002](../adr/ADR-0002-ad-provider.md), [ADR-0012](../adr/ADR-0012-android-build.md)
 - **See also:** [permissions](permissions.md), [configuration](configuration.md), [advertising](../services/advertising.md), [privacy](../product/privacy-and-compliance.md)

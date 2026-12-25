@@ -1,6 +1,7 @@
 # Development workflow and automation
 
 - **Issue:** #34
+- **Requirements:** runs the automatic tests of every row of the [acceptance matrix](../testing/acceptance-matrix.md) at each push; its package job automates RV-01 to RV-03 for NFR-COMPAT-001, NFR-SEC-001 and NFR-SIZE-001
 - **Depends on:** [ADR-0001](../adr/ADR-0001-godot-version.md), [ADR-0011](../adr/ADR-0011-test-framework.md), [ADR-0012](../adr/ADR-0012-android-build.md), [project structure](../architecture/project-structure.md), [testing strategy](../testing/strategy.md), [test cases](../testing/test-cases.md)
 - **Used by:** #35 (signing, versions, release: [release process](../android/release-process.md))
 
