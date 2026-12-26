@@ -181,7 +181,7 @@ It sets `visible` and the shader inputs, nothing else. It is the only `CanvasLay
 
 Its states and rules are in [game lifecycle](game-lifecycle.md). It is not a `Screen`, because it decides about Back by itself in every state.
 
-`CountdownView` (part of the scene, `countdown_view.gd`): `begin(animated: bool)`, `cancel()`, emits `elapsed()`. `RunOverView` (`run_over_view.gd`) has the same three members; it lasts 1 s (H).
+`CountdownView` (part of the scene, `countdown_view.gd`): `begin(animated: bool)`, `cancel()`, emits `elapsed()`, and `number_shown(number: int)` for each number, on which the session requests `count_step`. `RunOverView` (`run_over_view.gd`) has `begin`, `cancel` and `elapsed`; it lasts 1 s (H). `Hud` (`hud.gd`) passes the press of `PauseButton` on as `pause_pressed()`. Both views and the session count with `Timer` children: `StepTimer`, `CardTimer`, and in `GameSession` the `ReturnTimer` of the ad and the `NewRecordTimer` of the cue `new_record`.
 
 ### Session screens
 

@@ -1,0 +1,100 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://session/screens/pause_screen.gd" id="1_r"]
+
+[node name="PauseScreen" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_r")
+
+[node name="Middle" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 24.0
+offset_top = 0.0
+offset_right = -24.0
+offset_bottom = -600.0
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Middle"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"TitleLabel"
+text = "UI_PAUSE"
+horizontal_alignment = 1
+
+[node name="Score" type="VBoxContainer" parent="Middle"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Middle/Score"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"DimLabel"
+text = "UI_SCORE"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="Middle/Score"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"ScoreLabel"
+text = "0"
+auto_translate_mode = 2
+horizontal_alignment = 1
+
+[node name="Warning" type="Label" parent="Middle"]
+layout_mode = 2
+mouse_filter = 2
+text = "MSG_SCORE_WILL_BE_LOST"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Actions" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -576.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="ResumeButton" type="Button" parent="Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 144)
+focus_mode = 0
+theme_type_variation = &"MainButton"
+text = "UI_RESUME"
+
+[node name="RestartButton" type="Button" parent="Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 112)
+focus_mode = 0
+text = "UI_RESTART"
+
+[node name="SettingsButton" type="Button" parent="Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 112)
+focus_mode = 0
+text = "UI_SETTINGS"
+
+[node name="LibraryButton" type="Button" parent="Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 112)
+focus_mode = 0
+text = "UI_EXIT_TO_LIBRARY"

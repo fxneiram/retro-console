@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/fakes/fake_game/fake_area_game.gd" id="1_r"]
+
+[node name="FakeAreaGame" type="Control"]
+custom_minimum_size = Vector2(672, 960)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 672.0
+offset_bottom = 960.0
+script = ExtResource("1_r")

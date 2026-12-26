@@ -37,9 +37,21 @@ func _ready() -> void:
 		create_tween().tween_property(self, ^"modulate:a", 1.0, ENTRANCE_SECONDS)
 	var delay := _input_delay_seconds()
 	if delay > 0.0:
-		await get_tree().create_timer(delay).timeout
+		# A Timer child, not SceneTree.create_timer, so that it ends with the screen
+		# (docs/architecture/game-lifecycle.md#cleanup).
+		var guard := Timer.new()
+		guard.name = "InputGuard"
+		guard.one_shot = true
+		guard.wait_time = delay
+		guard.timeout.connect(_open_input)
+		add_child(guard)
+		guard.start()
 	else:
 		await get_tree().process_frame
+		_open_input()
+
+
+func _open_input() -> void:
 	if is_inside_tree():
 		_set_input(true)
 
@@ -47,6 +59,11 @@ func _ready() -> void:
 ## Called by the owner when the screen is uncovered or an action is cancelled.
 func restore_input() -> void:
 	_set_input(true)
+
+
+## Called whenever accepts_input changes. A subclass may change its look.
+func _input_changed(_accepts: bool) -> void:
+	pass
 
 
 ## Called by a subclass right after it emits a navigation signal.
@@ -59,3 +76,4 @@ func _set_input(value: bool) -> void:
 	mouse_behavior_recursive = (
 		Control.MOUSE_BEHAVIOR_INHERITED if value else Control.MOUSE_BEHAVIOR_DISABLED
 	)
+	_input_changed(value)

@@ -100,7 +100,7 @@ Decision and evidence: [ADR-0014](../adr/ADR-0014-input-handling.md). Gestures a
 
 ```text
 Android → engine → for the first finger also mouse events, sent before the touch
-  1. _input              not used by the app
+  1. _input              read only by GameSession, to reset its idle count; never handled
   2. _gui_input          topmost control under the finger that does not ignore touches
                          controls of the shell, or the root of the game
   3. _unhandled_input    not used by the app; the event is dropped
