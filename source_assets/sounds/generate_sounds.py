@@ -140,7 +140,18 @@ def music(spec, game):
     return scale(mix, MUSIC_PEAK)
 
 
+# Sounds of one game, in games/<id>/sounds/ (docs/games/*.md, section Sound).
+GAME_CUES = {
+    "reflex_grid": {"empty": ("pulse", [(262, 50)])},
+}
+
+
 def main(root):
+    for game, cues in GAME_CUES.items():
+        folder = os.path.join(root, "games", game, "sounds")
+        os.makedirs(folder, exist_ok=True)
+        for name, (kind, notes) in cues.items():
+            write_wav(os.path.join(folder, name + ".wav"), cue(kind, notes))
     sounds = os.path.join(root, "shared", "sounds")
     tracks = os.path.join(root, "shared", "music")
     os.makedirs(sounds, exist_ok=True)

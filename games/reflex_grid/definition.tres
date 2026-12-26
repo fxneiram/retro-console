@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GameDefinition" format=3]
+
+[ext_resource type="Script" path="res://contract/game_definition.gd" id="1_def"]
+[ext_resource type="Texture2D" path="res://games/reflex_grid/icon.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"reflex_grid"
+title = "Reflex Grid"
+genre_key = &"REFLEX_GRID_GENRE"
+goal_key = &"REFLEX_GRID_GOAL"
+controls_key = &"REFLEX_GRID_CONTROLS"
+icon = ExtResource("2_icon")
+scene_path = "res://games/reflex_grid/reflex_grid.tscn"
+sound_cues = Array[StringName]([&"good", &"bad", &"empty"])

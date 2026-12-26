@@ -44,6 +44,8 @@ func _ready() -> void:
 	_services.ads.consent_form_ready.connect(_evaluate)
 	_services.ads.privacy_options_finished.connect(_on_privacy_options_finished)
 	_blocker.visible = false
+	# Colours come from the theme only (docs/design/visual-system.md#theme-resource).
+	($Background as ColorRect).color = get_theme_color(&"bg", &"Console")
 	_show_library()
 	for error in _services.registry.rejected():
 		_services.diagnostics.record_error(error.code, error.message)
