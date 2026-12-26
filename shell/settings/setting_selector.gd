@@ -7,6 +7,7 @@ signal value_changed(index: int)
 
 const SIZE := Vector2(672, 176)
 const BUTTON := Vector2(112, 112)
+const ICON_WIDTH := ShellLayout.ICON_WIDTH
 
 var index := 0
 var _label_key: StringName
@@ -54,6 +55,7 @@ func _symbol_button(node_name: String, icon_path: String, step: int) -> Button:
 	button.custom_minimum_size = BUTTON
 	button.focus_mode = Control.FOCUS_NONE
 	button.theme_type_variation = &"SymbolButton"
+	button.add_theme_constant_override(&"icon_max_width", ICON_WIDTH)
 	button.icon = load(icon_path)
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.mouse_filter = Control.MOUSE_FILTER_PASS
