@@ -40,3 +40,10 @@ MSG_OPEN_ADDRESS,Abre esta dirección en un navegador:
 MSG_ERASE_CONFIRM,¿Borrar todos los récords? No se puede deshacer.
 MSG_ERASED_IN_MEMORY,"Se borraron los récords, pero podrían volver al reiniciar la app."
 MSG_PRIVACY_NOT_AVAILABLE,Las opciones de privacidad no están disponibles ahora. Inténtalo más tarde.
+REFLEX_GRID_GENRE,Reacción
+REFLEX_GRID_GOAL,Toca cada cuadrado antes de que se apague y conserva tus 3 vidas.
+REFLEX_GRID_CONTROLS,Toca los cuadrados y evita los triángulos y las casillas vacías.
+REFLEX_GRID_LIVES,Vidas
+REFLEX_GRID_REACTION,Reacción media
+REFLEX_GRID_ACCURACY,Precisión
+REFLEX_GRID_BEST_STREAK,Mejor racha

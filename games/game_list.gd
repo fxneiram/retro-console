@@ -3,4 +3,6 @@ extends RefCounted
 ## The list of game definitions, as text, in library order
 ## (docs/architecture/game-loading.md#registration). One line per game.
 
-const DEFINITION_PATHS: Array[String] = []
+const DEFINITION_PATHS: Array[String] = [
+	"res://games/reflex_grid/definition.tres",
+]
