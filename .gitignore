@@ -10,3 +10,6 @@ export_credentials.cfg
 
 # Local outputs of ci/
 /build/
+
+# Python caches of the asset generators
+__pycache__/

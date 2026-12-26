@@ -144,6 +144,10 @@ def music(spec, game):
 GAME_CUES = {
     "reflex_grid": {"empty": ("pulse", [(262, 50)])},
     "memory_grid": {"flip": ("pulse", [(523, 30)])},
+    "pixel_runner": {
+        "jump": ("pulse", [(330, 30), (440, 30)]),
+        "drop": ("pulse", [(440, 30), (294, 30)]),
+    },
 }
 
 

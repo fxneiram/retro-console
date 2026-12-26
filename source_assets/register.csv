@@ -30,3 +30,6 @@ games/reflex_grid/sounds/empty.wav,Sound empty of Reflex Grid,generate_sounds.py
 games/memory_grid/icon.png,Memory Grid icon,generate_game_icons.py,generated,source_assets/images/generate_game_icons.py,Python 3.13,own,,,2026-12-26 Claude
 games/memory_grid/symbols.png,Memory Grid symbols,generate_game_icons.py,generated,source_assets/images/generate_game_icons.py,Python 3.13,own,,,2026-12-26 Claude
 games/memory_grid/sounds/flip.wav,Sound flip of Memory Grid,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
+games/pixel_runner/icon.png,Pixel Runner icon,generate_game_icons.py,generated,source_assets/images/generate_game_icons.py,Python 3.13,own,,,2026-12-26 Claude
+games/pixel_runner/sounds/drop.wav,Sound drop of Pixel Runner,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
+games/pixel_runner/sounds/jump.wav,Sound jump of Pixel Runner,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude

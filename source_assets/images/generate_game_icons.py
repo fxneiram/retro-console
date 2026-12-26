@@ -24,6 +24,7 @@ LINE = (0x97, 0xA3, 0xCE)
 AMBER = (0xFF, 0xC2, 0x4B)
 INK = (0x0B, 0x0E, 0x1A)
 DANGER = (0xFF, 0xB3, 0xA9)
+CYAN = (0x5C, 0xE1, 0xE6)
 
 
 def encode_png(width: int, height: int, colour_type: int, pixel) -> bytes:
@@ -151,7 +152,38 @@ def memory_grid() -> list:
     return cells
 
 
-ICONS = {"reflex_grid": reflex_grid, "memory_grid": memory_grid}
+def pixel_runner() -> list:
+    """The octagon between an obstacle on the floor and one from the ceiling."""
+    cells = [[SURFACE] * GRID for _ in range(GRID)]
+    for x in range(GRID):
+        cells[12][x] = LINE
+        cells[47][x] = LINE
+    # Octagon of 14 x 14 cells, corners cut by 3, standing on the floor.
+    x0, y0, side, cut = 23, 33, 14, 3
+    for y in range(side):
+        for x in range(side):
+            corner = min(x, side - 1 - x) + min(y, side - 1 - y)
+            if corner >= cut:
+                cells[y0 + y][x0 + x] = CYAN
+    # A low box with a tooth on the floor, a hanging box with a tooth from the ceiling.
+    for y in range(40, 47):
+        for x in range(44, 54):
+            if y in (40, 46) or x in (44, 53):
+                cells[y][x] = DANGER
+    for i in range(4):
+        for x in range(45 + i, 53 - i):
+            cells[39 - i][x] = DANGER
+    for y in range(13, 22):
+        for x in range(6, 16):
+            if y in (13, 21) or x in (6, 15):
+                cells[y][x] = DANGER
+    for i in range(4):
+        for x in range(7 + i, 15 - i):
+            cells[22 + i][x] = DANGER
+    return cells
+
+
+ICONS = {"reflex_grid": reflex_grid, "memory_grid": memory_grid, "pixel_runner": pixel_runner}
 
 
 def main() -> int:

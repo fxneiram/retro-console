@@ -54,3 +54,10 @@ MEMORY_GRID_TRIES,Intentos
 MEMORY_GRID_BOARDS,Tableros completos
 MEMORY_GRID_ACCURACY,Precisión
 MEMORY_GRID_BEST_STREAK,Mejor racha
+PIXEL_RUNNER_GENRE,Carrera
+PIXEL_RUNNER_GOAL,Llega lo más lejos posible con 3 vidas y recoge los discos.
+PIXEL_RUNNER_CONTROLS,Toca para saltar y toca otra vez en el aire para caer de golpe.
+PIXEL_RUNNER_LIVES,Vidas
+PIXEL_RUNNER_DISTANCE,Distancia
+PIXEL_RUNNER_DISCS,Discos
+PIXEL_RUNNER_BEST_STREAK,Mejor racha

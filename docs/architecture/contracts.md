@@ -78,7 +78,7 @@ A result is **valid** when it is not null, the score is between 0 and 9,999,999,
 | Allowed | Not allowed | Reason |
 | --- | --- | --- |
 | Its own nodes, scenes and resources; shared read-only assets | Any service, `Shell`, `GameSession`, or a lookup above its own root | FR-REC-004, FR-ADS-006 |
-| Ticks of `_physics_process` for the rules ([common rules](../games/common-rules.md#time)); for decoration also `Timer` nodes, `create_tween()` of its own nodes and `delta` | `SceneTree.create_timer`, `SceneTree.create_tween`, the system clock | They ignore the pause or outlive the game |
+| Ticks of `_physics_process` for the rules ([common rules](../games/common-rules.md#time)); for decoration also `Timer` nodes, `create_tween()` of its own nodes, `delta` and `Engine.get_physics_interpolation_fraction()` for drawing between steps (the only `Engine` call; added by #55) | `SceneTree.create_timer`, `SceneTree.create_tween`, the system clock | They ignore the pause or outlive the game |
 | One `RandomNumberGenerator` seeded with `run_seed` for the rules, and a separate one for decoration ([common rules](../games/common-rules.md#generators)) | `randi`, `randf`, `randomize`, `Array.shuffle`, `Array.pick_random` | Not reproducible (FR-GAME-009) |
 | `preload` of its own scripts; assets named in its scenes and resources | `preload` or `load` of anything else | A preloaded asset stays in memory for the whole process ([ADR-0007](../adr/ADR-0007-game-loading.md)) |
 | Memory only | Threads, files, `user://`, network | Nothing to end when the run is discarded; FR-DIAG-002 |
