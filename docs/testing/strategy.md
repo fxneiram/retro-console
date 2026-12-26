@@ -89,7 +89,7 @@ An engine error therefore fails any test, which is the meaning of "no engine err
 | `fake_audio_service.gd`, `fake_diagnostics.gd` | The services of the same name; they list the calls |
 | `fake_game/` | A `MiniGame` with scene and definition, on which a test triggers every signal, also illegal ones |
 
-A fake extends the class it replaces, so a changed signature is an error when the script loads. `tests/support.gd` holds the helpers `wait_real`, `tap`, `drag` and `TestPlayfield`.
+A fake extends the class it replaces, so a changed signature is an error when the script loads. `tests/support.gd` holds the helpers `wait_real`, `tap`, `drag`, `TestPlayfield`, and `process_frames` and `physics_frames`, which wait exactly the given number of frames: GUT's `wait_process_frames(n)` waits n + 1 (observed in #49). GUT draws its own window on a canvas layer of 128 over the top of the display, so a scene test that taps the top bar puts its scene on a canvas layer of 128 as well (`tests/scene/session_rig.gd`).
 
 **Touch.** `tap(position)` and `drag(...)` send `InputEventScreenTouch` and `InputEventScreenDrag` through `Input.parse_input_event`, then call `Input.flush_buffered_events()`. This is the route that applies the project's touch settings; `Viewport.push_input` skips them. Both take an optional finger, 0 by default; other fingers are used only by the tests of [input](../architecture/contracts.md#validation-of-input). Without a display the window measures 64 × 64 pixels and touches miss their targets, so `pre_run.gd` sets it to 720 × 1280, and a test that needs another size restores this one. "Ten taps in one frame" are ten calls without a wait.
 

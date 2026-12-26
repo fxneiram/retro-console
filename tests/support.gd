@@ -16,6 +16,19 @@ static func wait_real(tree: SceneTree, condition: Callable, timeout_ms: int) -> 
 	return true
 
 
+## Waits exactly [param count] process frames. GUT's wait_process_frames(n) waits
+## n + 1, which matters where a case counts frames.
+static func process_frames(tree: SceneTree, count: int) -> void:
+	for i in count:
+		await tree.process_frame
+
+
+## Waits exactly [param count] physics ticks.
+static func physics_frames(tree: SceneTree, count: int) -> void:
+	for i in count:
+		await tree.physics_frame
+
+
 ## A new, empty directory under user://tests/ for one test.
 static func new_directory() -> String:
 	_directories += 1

@@ -78,9 +78,16 @@ func _read() -> void:
 		_read_next_frame.call_deferred()
 
 
+## A one-shot connection rather than await: it disappears if the column is freed
+## first, while a suspended function would resume into a freed instance.
 func _read_next_frame() -> void:
 	if is_inside_tree():
-		await get_tree().process_frame
+		get_tree().process_frame.connect(_on_next_frame, CONNECT_ONE_SHOT)
+	else:
+		_waiting = false
+
+
+func _on_next_frame() -> void:
 	_waiting = false
 	if is_inside_tree():
 		_read()

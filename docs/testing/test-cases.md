@@ -281,7 +281,7 @@ All are level C in `tests/checks/`. The precondition is the complete project, wi
 | TC-CHK-11 | Search for `AudioServer` and `AudioStreamPlayer` | Only `services/audio/` |
 | TC-CHK-12 | Search rules and tuning scripts for the [forbidden types and calls](../games/common-rules.md#validation) | Absent; `randi_range` is the only random call |
 | TC-CHK-13 | Search shaders and scenes for `TIME`, `hint_screen_texture`, `SubViewport`, `BackBufferCopy`, and for colour values outside `shared/theme/` | Absent |
-| TC-CHK-14 | Search for `_input`, `_unhandled_input`, `_shortcut_input`, `Input` outside `tests/`, `InputMap`, and `focus_mode` other than *None* | Absent |
+| TC-CHK-14 | Search for `_input`, `_unhandled_input`, `_shortcut_input`, `Input` outside `tests/`, `InputMap`, and `focus_mode` other than *None* | Absent, except `_input` in `game_session.gd`, which only reads events for the [idle pause](../architecture/game-lifecycle.md#keeping-the-screen-on) |
 | TC-CHK-15 | Read `export_presets.cfg` | The values of both [tables](../android/configuration.md#environments); `live_ads` only in `store`; `version/code` equal in all; `version/name` empty; no password or key path |
 | TC-CHK-16 | Read `services/ads/ad_units.gd` | The test unit is Google's; the [consent test values](../services/advertising.md#consent-test-values) are off and empty |
 | TC-CHK-17 | Load every script of the project's own folders | No engine error; `can_instantiate()` is true, or `is_abstract()` is. The import does not report such faults ([evidence](../development/workflow.md#evidence)) |
