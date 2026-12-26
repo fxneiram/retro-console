@@ -83,10 +83,18 @@ func _create_services() -> AppServices:
 	return AppServices.new(store, settings, records, diagnostics, audio, ads, registry, seeds)
 
 
-## Step 7 (docs/services/advertising.md#which-provider-and-which-identifier). The
-## AdMob provider arrives with #58; until then every build uses the mock.
 func _choose_provider() -> AdProvider:
-	return MockAdProvider.new()
+	return choose_provider(
+		OS.has_feature("android"), OS.is_debug_build(), OS.has_feature("live_ads")
+	)
+
+
+## Step 7 (docs/services/advertising.md#which-provider-and-which-identifier): the mock
+## outside Android; on Android the AdMob provider with the unit that AdUnits selects.
+static func choose_provider(android: bool, debug_build: bool, live_ads: bool) -> AdProvider:
+	if not android:
+		return MockAdProvider.new()
+	return AdMobProvider.new(AdUnits.select(debug_build, live_ads), debug_build)
 
 
 static func _unix_seconds() -> int:
