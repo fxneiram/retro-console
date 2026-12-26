@@ -16,8 +16,11 @@ One owner and one coding agent need three things: the same tools everywhere, a c
 | `ci/versions.env` | The only list of tool versions and checksums |
 | `ci/setup.sh` | Downloads the tools into `~/.cache/retro-ci/`, compares checksums, prints versions |
 | `ci/check.sh` | [Steps 1 to 6](#checks) |
+| `ci/framework_check.sh` | FW-01, FW-03, FW-05, FW-06 and FW-08: the framework checks that need their own run of the engine; `check.sh` calls it after step 3 |
+| `ci/lib.sh`, `ci/addons_hash.sh` | Shared paths and the test command; the hash of a folder of third-party code |
+| `ci/gdtoolkit-requirements.txt` | gdtoolkit and its dependencies with hashes, for `pip --require-hashes` |
 | `ci/package.sh <preset>` | [Exports and examines](#package) one package |
-| `ci/gdlintrc` | Linter settings |
+| `ci/gdlintrc` | Linter settings. gdlint reads the file of its working directory, so `check.sh` runs it in `ci/` |
 | `.github/workflows/checks.yml`, `package.yml` | Call the scripts |
 
 `ci/` has a `.gdignore`, so the engine ignores it and it is in no package. The scripts are written for Bash on Linux; on Windows they run in WSL (assumption, not tried).

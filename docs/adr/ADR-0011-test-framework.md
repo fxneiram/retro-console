@@ -46,7 +46,7 @@ Doubles in 9.7.0 return a default value where they returned `null`, which its re
 
 ## Risks
 
-- **Not run yet.** Compatibility with 4.7.2 is documented, not observed. The checks below come first, before any other test is written. If one fails without a small remedy, option B is tried with the same checks. Test cases do not depend on the tool.
+- **Run on 2026-12-26:** the nine checks below passed on 4.7.2 (see *Result*). A new version of Godot or GUT repeats them.
 - **A test script that does not load is skipped silently.** The post-run hook counts the scripts.
 
 ## Validation requirements
@@ -64,6 +64,10 @@ First task of development, before any feature. On 4.7.2, without a display:
 | FW-07 | A test with parameters built from `GameList` when the script is created | One execution for each entry |
 | FW-08 | A run with and without `--fixed-fps 60` | Same results |
 | FW-09 | A `ScrollContainer` with buttons set to *Pass* and `scroll_deadzone` 23; the finger moves 23 u, then 24 u | 23 u: the button acts, no scrolling. 24 u: the list scrolls, the button does not act |
+
+### Result
+
+**All nine passed on 2026-12-26** with Godot 4.7.2 and GUT 9.7.1 without a display (#42). FW-02, FW-03 (expected forms), FW-04, FW-07 and FW-09 are `tests/checks/test_framework.gd`; FW-01, FW-03 (unexpected forms), FW-05, FW-06 and FW-08 run alone through `ci/framework_check.sh` on the fixtures of `tests/checks/fixtures/`, whose prefix `fixture_` keeps them out of the normal run. FW-06 writes its broken script only for the run. A failed `assert` in tested code counts as one engine error. FW-07 uses a stand-in list with the shape of `GameList` until the real list exists (#45).
 
 ## Sources
 
