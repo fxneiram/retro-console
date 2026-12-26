@@ -129,6 +129,8 @@ A single exception uses `@warning_ignore` with a comment that gives the reason. 
 
 ### What it costs
 
+**Since 2026-12-26 the repository is public**, so the standard runners cost nothing and have no monthly limit. The owner's free minutes for private repositories had run out in December 2026, which stopped the first check. The rest of this section describes the private case.
+
 GitHub's free plan includes 2,000 minutes each month on the 2-core Linux runner for private repositories, and 500 MB of artifacts. One page gives it as minutes, another as 12 USD at 0.006 USD a minute, which is the same. Without a payment method, use stops when it is consumed; nothing is charged. ([Included usage](https://docs.github.com/en/billing/reference/product-usage-included), [Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions))
 
 At 8 minutes for a run (H) that is 250 runs in a month, about 8 a day. No payment method is added. If the limit is reached, the scripts are run on a computer and the pull request says so.
