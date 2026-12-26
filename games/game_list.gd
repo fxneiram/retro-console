@@ -1,0 +1,6 @@
+class_name GameList
+extends RefCounted
+## The list of game definitions, as text, in library order
+## (docs/architecture/game-loading.md#registration). One line per game.
+
+const DEFINITION_PATHS: Array[String] = []

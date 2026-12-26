@@ -12,7 +12,7 @@ const VERSION := 1
 const MAX_LEVEL := 10
 const DEFAULT_MUSIC := 6
 const DEFAULT_EFFECTS := 8
-const AUTO := &"auto"
+const AUTO := Languages.AUTO
 const EFFECT_NAMES: Array[String] = ["full", "reduced", "off"]
 
 var music_level: int:

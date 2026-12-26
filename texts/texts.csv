@@ -1,0 +1,42 @@
+keys,es
+UI_LOADING,Cargando
+UI_EXIT_TO_LIBRARY,Salir a la biblioteca
+UI_LANGUAGE,Idioma
+UI_AUTOMATIC,Automático
+UI_EFFECTS_FULL,Completos
+UI_EFFECTS_REDUCED,Reducidos
+UI_EFFECTS_OFF,Desactivados
+UI_PRIVACY_POLICY,Política de privacidad
+UI_CREDITS,Créditos
+UI_OK,Aceptar
+UI_CANCEL,Cancelar
+UI_CLOSE,Cerrar
+UI_CREDITS_MADE_BY,"Juegos, imágenes y sonidos creados para esta app por Faxavi Games, salvo los que se indican abajo."
+UI_CREDITS_OTHERS,Otros componentes y licencias
+UI_LIBRARY,Biblioteca
+UI_PLAY,Jugar
+UI_PAUSE,Pausa
+UI_RESUME,Continuar
+UI_RESTART,Reiniciar
+UI_PLAY_AGAIN,Jugar otra vez
+UI_GAME_OVER,Fin de la partida
+UI_SCORE,Puntos
+UI_BEST,Récord
+UI_NEW_BEST,¡Nuevo récord!
+UI_NO_RECORD_YET,Sin récord
+UI_SETTINGS,Ajustes
+UI_MUSIC,Música
+UI_SOUND_EFFECTS,Efectos de sonido
+UI_SCREEN_EFFECTS,Efectos de pantalla
+UI_ERASE_RECORDS,Borrar récords
+UI_PRIVACY_OPTIONS,Opciones de privacidad
+UI_LANG_ES,Español
+MSG_LIBRARY_EMPTY,No hay juegos disponibles. Prueba a reinstalar la app.
+MSG_SCORE_WILL_BE_LOST,"Si reinicias o sales, pierdes estos puntos."
+MSG_GAME_NOT_OPENED,No se pudo abrir este juego.
+MSG_GAME_STOPPED,El juego se detuvo. Esta partida no se guardó.
+MSG_STORAGE_FAILED,Es posible que tu progreso no se guarde en este dispositivo.
+MSG_OPEN_ADDRESS,Abre esta dirección en un navegador:
+MSG_ERASE_CONFIRM,¿Borrar todos los récords? No se puede deshacer.
+MSG_ERASED_IN_MEMORY,"Se borraron los récords, pero podrían volver al reiniciar la app."
+MSG_PRIVACY_NOT_AVAILABLE,Las opciones de privacidad no están disponibles ahora. Inténtalo más tarde.
