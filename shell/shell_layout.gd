@@ -6,6 +6,10 @@ extends RefCounted
 const TOP_BAR_HEIGHT := 112.0
 const SIDE := 24.0
 const BOTTOM := 24.0
+## The smallest gap between two targets (docs/design/screens.md#minimum-sizes).
+const GAP := 16.0
+## Symbols of top bar buttons are drawn 56 u wide, as on the screens of the session.
+const ICON_WIDTH := 56
 
 
 ## A top bar with a symbol button at the left and a title.
@@ -21,6 +25,7 @@ static func top_bar(title_key: StringName, icon_path: String, pressed: Callable)
 	button.custom_minimum_size = Vector2(TOP_BAR_HEIGHT, TOP_BAR_HEIGHT)
 	button.focus_mode = Control.FOCUS_NONE
 	button.theme_type_variation = &"SymbolButton"
+	button.add_theme_constant_override(&"icon_max_width", ICON_WIDTH)
 	button.icon = load(icon_path)
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.pressed.connect(pressed)
@@ -35,14 +40,14 @@ static func top_bar(title_key: StringName, icon_path: String, pressed: Callable)
 	return bar
 
 
-## A ScrollContainer below the top bar, 24 u above the bottom, holding a column.
+## A ScrollContainer 16 u below the top bar and 24 u above the bottom, holding a column.
 static func scrolling_list(owner_control: Control) -> VBoxContainer:
 	var scroll := ScrollContainer.new()
 	scroll.name = "List"
 	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	scroll.offset_left = SIDE
 	scroll.offset_right = -SIDE
-	scroll.offset_top = TOP_BAR_HEIGHT
+	scroll.offset_top = TOP_BAR_HEIGHT + GAP
 	scroll.offset_bottom = -BOTTOM
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.scroll_deadzone = 23

@@ -13,7 +13,7 @@ var _items: VBoxContainer
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(ShellLayout.top_bar(&"UI_CREDITS", "res://shared/icons/close.png", _on_close))
 	_items = ShellLayout.scrolling_list(self)

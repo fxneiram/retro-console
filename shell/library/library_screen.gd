@@ -7,6 +7,7 @@ signal settings_requested
 signal leave_requested
 
 const APP_TITLE := "Faxavi Retro Experience"
+const ICON_WIDTH := ShellLayout.ICON_WIDTH
 
 var _games: Array[GameDefinition] = []
 var _records: Records
@@ -24,7 +25,7 @@ func setup(games: Array[GameDefinition], records: Records, last_played: StringNa
 
 func _ready() -> void:
 	assert(_configured, "LibraryScreen needs setup() before add_child")
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_top_bar())
 	if _games.is_empty():
@@ -82,6 +83,7 @@ func _top_bar() -> HBoxContainer:
 	settings.custom_minimum_size = Vector2(ShellLayout.TOP_BAR_HEIGHT, ShellLayout.TOP_BAR_HEIGHT)
 	settings.focus_mode = Control.FOCUS_NONE
 	settings.theme_type_variation = &"SymbolButton"
+	settings.add_theme_constant_override(&"icon_max_width", ICON_WIDTH)
 	settings.icon = load("res://shared/icons/settings.png")
 	settings.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	settings.pressed.connect(_on_settings_pressed)
