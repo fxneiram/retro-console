@@ -312,6 +312,8 @@ This list reduces risk. It is not a legal opinion.
 
 **Calculated, 2026-12-22.** The contrast tables, with the WCAG 2 formula, by a script. Widths, digits and character coverage were measured in the font files of the Fontsource packages 5.3.1 (IBM Plex Mono: 5.3.2), in the Latin subset. The licence and copyright lines come from the licence files of those packages.
 
-**Not verified:** the original font file in the Google Fonts repository, which must be compared with the packaged one when it is added; the origin of the look of Press Start 2P and VT323, which is general knowledge.
+**Added on 2026-12-26 (#46):** the original font file of the Google Fonts repository at a fixed commit, with its checksum in the [asset register](../product/store-and-ip.md#asset-register). Godot 4.7.2 measures an advance of 0.54 of the size for digits (at 48 u and above; 0.53 to 0.55 at 32 and 40 u, by rounding to whole units), as the packaged file did, and every character of `texts.csv` is in it (test).
+
+**Not verified:** the origin of the look of Press Start 2P and VT323, which is general knowledge.
 
 **Assumptions:** the strength of the effects is attractive on a phone, where the lines are about 0.4 mm apart; the palette and the font are pleasant and evoke the era; `amber` and `cyan` keep their effect on the reference display. The owner sees both in the first development build and can change any value in the theme, if the contrast table is recalculated.

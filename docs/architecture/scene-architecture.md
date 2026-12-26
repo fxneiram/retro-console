@@ -132,7 +132,7 @@ It translates notifications into `Shell.handle_back()`, `Shell.foreground_lost()
 | | |
 | --- | --- |
 | Purpose | Draw the [screen effects](../design/visual-system.md#screen-effects) ([ADR-0013](../adr/ADR-0013-screen-effects-and-renderer.md)) |
-| Root and script | `CanvasLayer`, `effect_layer.gd`; part of the scene of `Shell` |
+| Root and script | `CanvasLayer`, `effect_layer.tscn` and `effect_layer.gd`; an instance in the scene of `Shell`, so that it can be tested alone |
 | Nodes | `EffectRect`: `ColorRect`, colour `Color(0, 0, 0, 0)`, `mouse_filter` *Ignore*, material with `shared/shaders/screen_effects.gdshader` |
 | Dependencies | `setup(settings: Settings)`, called by `Shell` |
 | Emits | Nothing |
