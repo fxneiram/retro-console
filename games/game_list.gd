@@ -7,4 +7,5 @@ const DEFINITION_PATHS: Array[String] = [
 	"res://games/reflex_grid/definition.tres",
 	"res://games/memory_grid/definition.tres",
 	"res://games/pixel_runner/definition.tres",
+	"res://games/number_merge/definition.tres",
 ]

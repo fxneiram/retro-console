@@ -25,6 +25,7 @@ AMBER = (0xFF, 0xC2, 0x4B)
 INK = (0x0B, 0x0E, 0x1A)
 DANGER = (0xFF, 0xB3, 0xA9)
 CYAN = (0x5C, 0xE1, 0xE6)
+TEXT = (0xF4, 0xF1, 0xE4)
 
 
 def encode_png(width: int, height: int, colour_type: int, pixel) -> bytes:
@@ -183,7 +184,28 @@ def pixel_runner() -> list:
     return cells
 
 
-ICONS = {"reflex_grid": reflex_grid, "memory_grid": memory_grid, "pixel_runner": pixel_runner}
+def number_merge() -> list:
+    """A large square outline in the centre, joined by lines to four small squares."""
+    cells = [[SURFACE] * GRID for _ in range(GRID)]
+    for x in range(30 - 1, 30 + 1):
+        for y in range(6, 54):
+            cells[y][x] = LINE
+            cells[x][y] = LINE
+    outline(cells, 20, 20, 20, 2, AMBER)
+    for y in range(22, 38):
+        for x in range(22, 38):
+            cells[y][x] = SURFACE
+    for cx, cy in ((30, 8), (52, 30), (30, 52), (8, 30)):
+        square(cells, cx, cy, 8, TEXT)
+    return cells
+
+
+ICONS = {
+    "reflex_grid": reflex_grid,
+    "memory_grid": memory_grid,
+    "pixel_runner": pixel_runner,
+    "number_merge": number_merge,
+}
 
 
 def main() -> int:
