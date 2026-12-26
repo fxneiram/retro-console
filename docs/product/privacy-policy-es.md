@@ -2,7 +2,7 @@
 
 - **Issue:** #38
 - **Contents required by:** [privacy](privacy-and-compliance.md#privacy-policy)
-- **Status:** draft, **not published and not reviewed by a lawyer**. It becomes valid only when the owner fills in the fields in brackets (Q-011) and publishes it.
+- **Status:** **published** on 2026-12-26 at https://faxavi-games.github.io/privacidad/ (repository `faxavi-games/faxavi-games.github.io`), with the date 25 December 2026. Not reviewed by a lawyer. A change here must be published there with a new date
 
 Before publishing: compare it with the [data inventory](privacy-and-compliance.md#data-inventory) of the shipped version, remove every bracket, and publish the text as an ordinary public web page, not a PDF. If Q-009 is answered with personalized ads, section 3 changes. If advertising is not active in a version, the text still describes the versions that have it.
 
@@ -10,7 +10,7 @@ Before publishing: compare it with the [data inventory](privacy-and-compliance.m
 
 # Política de privacidad de Faxavi Retro Experience
 
-Última modificación: [FECHA]
+Última modificación: 25 de diciembre de 2026
 
 ## 1. Quién es responsable
 
@@ -80,7 +80,7 @@ Publicaremos los cambios en esta misma página con una nueva fecha. Si un cambio
 | Required content | Section |
 | --- | --- |
 | 1 Label, app, publisher, date | Title and 1 |
-| 2 Identity, address, contact | 1, **empty until Q-011** |
+| 2 Identity, address, contact | 1 |
 | 3 Inventory; Google's policy | 2, 3 |
 | 4 Not personalized | 3 |
 | 5 Encryption, other countries | 3 |
