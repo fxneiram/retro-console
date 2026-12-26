@@ -5,4 +5,5 @@ extends RefCounted
 
 const DEFINITION_PATHS: Array[String] = [
 	"res://games/reflex_grid/definition.tres",
+	"res://games/memory_grid/definition.tres",
 ]

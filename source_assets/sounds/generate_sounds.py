@@ -143,6 +143,7 @@ def music(spec, game):
 # Sounds of one game, in games/<id>/sounds/ (docs/games/*.md, section Sound).
 GAME_CUES = {
     "reflex_grid": {"empty": ("pulse", [(262, 50)])},
+    "memory_grid": {"flip": ("pulse", [(523, 30)])},
 }
 
 

@@ -47,3 +47,10 @@ REFLEX_GRID_LIVES,Vidas
 REFLEX_GRID_REACTION,Reacción media
 REFLEX_GRID_ACCURACY,Precisión
 REFLEX_GRID_BEST_STREAK,Mejor racha
+MEMORY_GRID_GENRE,Memoria
+MEMORY_GRID_GOAL,Encuentra las parejas de símbolos antes de quedarte sin intentos.
+MEMORY_GRID_CONTROLS,Toca dos cartas para verlas; si son distintas, pierdes un intento.
+MEMORY_GRID_TRIES,Intentos
+MEMORY_GRID_BOARDS,Tableros completos
+MEMORY_GRID_ACCURACY,Precisión
+MEMORY_GRID_BEST_STREAK,Mejor racha

@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Draws the game icons of docs/design/visual-system.md#game-icons-and-art.
+"""Draws the game icons and game art of docs/design/visual-system.md#game-icons-and-art.
 
 Each icon is 480 x 480 px, opaque, on `surface`, drawn from cells of 8 px (a grid of
 60 x 60) in at most three tokens, without text. Written to games/<id>/icon.png.
+Game art: the symbols of Memory Grid, games/memory_grid/symbols.png, white on
+transparent, one pixel per cell (docs/games/memory-grid.md#symbols).
 
 Only the Python standard library is used, so the output is the same on any
 computer. Run from the repository root:
@@ -24,22 +26,25 @@ INK = (0x0B, 0x0E, 0x1A)
 DANGER = (0xFF, 0xB3, 0xA9)
 
 
-def write_png(path: Path, cells: list) -> None:
-    size = GRID * CELL_PX
+def encode_png(width: int, height: int, colour_type: int, pixel) -> bytes:
     rows = bytearray()
-    for y in range(size):
+    for y in range(height):
         rows.append(0)
-        for x in range(size):
-            rows.extend(cells[y // CELL_PX][x // CELL_PX])
+        for x in range(width):
+            rows.extend(pixel(x, y))
 
     def chunk(kind: bytes, data: bytes) -> bytes:
         body = kind + data
         return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body))
 
-    header = struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0)
+    header = struct.pack(">IIBBBBB", width, height, 8, colour_type, 0, 0, 0)
     data = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header)
-    data += chunk(b"IDAT", zlib.compress(bytes(rows), 9)) + chunk(b"IEND", b"")
-    path.write_bytes(data)
+    return data + chunk(b"IDAT", zlib.compress(bytes(rows), 9)) + chunk(b"IEND", b"")
+
+
+def write_png(path: Path, cells: list) -> None:
+    size = GRID * CELL_PX
+    path.write_bytes(encode_png(size, size, 2, lambda x, y: cells[y // CELL_PX][x // CELL_PX]))
 
 
 def square(cells: list, cx: int, cy: int, side: int, colour: tuple) -> None:
@@ -84,13 +89,85 @@ def reflex_grid() -> list:
     return cells
 
 
-ICONS = {"reflex_grid": reflex_grid}
+# The 12 families of Memory Grid, 10 x 10 cells each.
+FAMILIES = [
+    ["##########"] * 10,
+    ["....##....", "...####...", "..######..", ".########.", "##########",
+     "##########", ".########.", "..######..", "...####...", "....##...."],
+    ["##########", "##########", "...####...", "...####...", "...####...",
+     "...####...", "...####...", "##########", "##########", "##########"],
+    ["###....###", "###....###", "###....###", "##########", "##########",
+     "##########", "##########", "###....###", "###....###", "###....###"],
+    ["....##....", "...####...", "..######..", "##########", ".########.",
+     ".########.", ".########.", ".########.", ".##....##.", ".##....##."],
+    ["####......", "####......", "####......", "########..", "########..",
+     "..########", "..########", "......####", "......####", "......####"],
+    ["#..#..#..#", "#..#..#..#", "#..#..#..#", "##########", "##########",
+     "##########", "##########", "..........", "..........", ".........."],
+    ["...####...", "...####...", "...####...", "...####...", "...####...",
+     "...####...", "##########", ".########.", "..######..", "....##...."],
+    ["##........", "#######...", "##########", "##########", "##########",
+     "#######...", "#######...", "##........", "##........", "##........"],
+    [".......###", ".......###", ".......###", "..########", "..########",
+     "..########", "..########", ".......###", ".......###", ".......###"],
+    ["##########", "##########", ".########.", ".########.", "..######..",
+     "..######..", "...####...", "....##....", "..######..", "..######.."],
+    ["##.####.##", "#........#", "..........", "#..####..#", "#..####..#",
+     "#..####..#", "#..####..#", "..........", "#........#", "##.####.##"],
+]
+
+
+def symbol_cell(symbol: int, x: int, y: int) -> bool:
+    """Cell x, y of a symbol; the second of a family has a hole in rows and columns 3 to 6."""
+    if symbol % 2 == 1 and 3 <= x <= 6 and 3 <= y <= 6:
+        return False
+    return FAMILIES[symbol // 2][y][x] == "#"
+
+
+def symbols_pixel(x: int, y: int) -> tuple:
+    symbol = 2 * (x // 10) + y // 10
+    return (255, 255, 255, 255) if symbol_cell(symbol, x % 10, y % 10) else (0, 0, 0, 0)
+
+
+def outline(cells: list, x0: int, y0: int, side: int, line: int, colour: tuple) -> None:
+    for y in range(y0, y0 + side):
+        for x in range(x0, x0 + side):
+            border = x < x0 + line or y < y0 + line or x >= x0 + side - line or y >= y0 + side - line
+            if border:
+                cells[y][x] = colour
+
+
+def memory_grid() -> list:
+    """Four cards, two by two: two closed with an outline, two open with the diamond."""
+    cells = [[SURFACE] * GRID for _ in range(GRID)]
+    for index, (x0, y0) in enumerate(((6, 6), (32, 6), (6, 32), (32, 32))):
+        if index in (0, 3):
+            outline(cells, x0, y0, 22, 1, LINE)
+        else:
+            for y in range(20):
+                for x in range(20):
+                    if symbol_cell(2, x // 2, y // 2):
+                        cells[y0 + 1 + y][x0 + 1 + x] = AMBER
+    return cells
+
+
+ICONS = {"reflex_grid": reflex_grid, "memory_grid": memory_grid}
 
 
 def main() -> int:
     root = Path(__file__).resolve().parents[2]
     for game, draw in ICONS.items():
         write_png(root / "games" / game / "icon.png", draw())
+    for a in range(len(FAMILIES)):
+        for b in range(a + 1, len(FAMILIES)):
+            differ = sum(symbol_cell(2 * a, x, y) != symbol_cell(2 * b, x, y)
+                         for x in range(10) for y in range(10))
+            assert differ >= 22, (a, b, differ)
+        holes = sum(symbol_cell(2 * a, x, y) != symbol_cell(2 * a + 1, x, y)
+                    for x in range(10) for y in range(10))
+        assert holes == 16, (a, holes)
+    symbols = root / "games" / "memory_grid" / "symbols.png"
+    symbols.write_bytes(encode_png(120, 20, 6, symbols_pixel))
     return 0
 
 

@@ -27,3 +27,6 @@ shared/sounds/warning.wav,Sound warning,generate_sounds.py,generated,source_asse
 shared/theme/dashed_outline.png,Dashed outline of disabled buttons,generate_images.py,generated,source_assets/images/generate_images.py,Python 3.13,own,,,2026-12-26 Claude
 games/reflex_grid/icon.png,Reflex Grid icon,generate_game_icons.py,generated,source_assets/images/generate_game_icons.py,Python 3.13,own,,,2026-12-26 Claude
 games/reflex_grid/sounds/empty.wav,Sound empty of Reflex Grid,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
+games/memory_grid/icon.png,Memory Grid icon,generate_game_icons.py,generated,source_assets/images/generate_game_icons.py,Python 3.13,own,,,2026-12-26 Claude
+games/memory_grid/symbols.png,Memory Grid symbols,generate_game_icons.py,generated,source_assets/images/generate_game_icons.py,Python 3.13,own,,,2026-12-26 Claude
+games/memory_grid/sounds/flip.wav,Sound flip of Memory Grid,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
