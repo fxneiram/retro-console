@@ -285,7 +285,7 @@ All are level C in `tests/checks/`. The precondition is the complete project, wi
 | TC-CHK-15 | Read `export_presets.cfg` | The values of both [tables](../android/configuration.md#environments); `live_ads` only in `store`; `version/code` equal in all; `version/name` empty; no password or key path |
 | TC-CHK-16 | Read `services/ads/ad_units.gd` | The test unit is Google's; the [consent test values](../services/advertising.md#consent-test-values) are off and empty |
 | TC-CHK-17 | Load every script of the project's own folders | No engine error; `can_instantiate()` is true, or `is_abstract()` is. The import does not report such faults ([evidence](../development/workflow.md#evidence)) |
-| TC-CHK-18 | Calculate the hash of each third-party folder in `addons/` | Equal to `addons/VERSIONS.md` |
+| TC-CHK-18 | Outside GUT, step 1b of the [checks](../development/workflow.md#checks): calculate the hash of each third-party folder in `addons/` | Equal to `addons/VERSIONS.md` |
 | TC-CHK-19 | Outside GUT, [step 6 of the checks](../development/workflow.md#checks): list the files of the exported project data | No `tests/`, `addons/gut/`, `addons/app_export/`, `docs/`, `ci/` or `source_assets/`; `shell/credits/credits.txt`; the definition and the scene of every line of `GameList` |
 | TC-CHK-20 | Compare `source_assets/register.csv` with every image, font, sound and music file outside `addons/` and `tests/`, except originals in `source_assets/` that are not store graphics | One line for each file and one file for each line; every rule of the [columns](../product/store-and-ip.md#asset-register) holds; `credits.txt` has every `notice` |
 

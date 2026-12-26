@@ -1,0 +1,54 @@
+# Builds and examines the release_check APK with ci/package.sh
+# (docs/development/workflow.md#package). Signs with a key made for this run.
+name: package
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+  pull_request:
+    branches: [develop]
+    paths:
+      - "export_presets.cfg"
+      - "project.godot"
+      - "addons/**"
+      - "ci/package.sh"
+      - "ci/examine_package.py"
+      - "ci/package_list.py"
+      - "ci/versions.env"
+      - ".github/workflows/package.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: package-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      RETRO_CI_CACHE: /home/runner/.cache/retro-ci
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.RETRO_CI_CACHE }}
+          key: retro-package-${{ hashFiles('ci/versions.env', 'ci/gdtoolkit-requirements.txt') }}
+      - name: Package
+        run: |
+          echo "Runner image: $ImageOS $ImageVersion"
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          ci/package.sh release_check
+      - name: Keep the package
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-check
+          path: |
+            build/package/
+            build/ci/package-import.log
+          retention-days: 14
+          if-no-files-found: ignore

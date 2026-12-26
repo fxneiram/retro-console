@@ -33,3 +33,8 @@ games/memory_grid/sounds/flip.wav,Sound flip of Memory Grid,generate_sounds.py,g
 games/pixel_runner/icon.png,Pixel Runner icon,generate_game_icons.py,generated,source_assets/images/generate_game_icons.py,Python 3.13,own,,,2026-12-26 Claude
 games/pixel_runner/sounds/drop.wav,Sound drop of Pixel Runner,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
 games/pixel_runner/sounds/jump.wav,Sound jump of Pixel Runner,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
+shared/icons/app/launcher_192.png,Launcher icon,generate_mark.py,generated,source_assets/images/generate_mark.py,Python 3.13,own,,,2026-12-26 Claude
+shared/icons/app/launcher_foreground_432.png,Adaptive launcher foreground,generate_mark.py,generated,source_assets/images/generate_mark.py,Python 3.13,own,,,2026-12-26 Claude
+shared/icons/app/launcher_background_432.png,Adaptive launcher background,generate_mark.py,generated,source_assets/images/generate_mark.py,Python 3.13,own,,,2026-12-26 Claude
+shared/icons/app/launcher_monochrome_432.png,Adaptive launcher monochrome,generate_mark.py,generated,source_assets/images/generate_mark.py,Python 3.13,own,,,2026-12-26 Claude
+shared/icons/app/boot_splash.png,Boot splash mark,generate_mark.py,generated,source_assets/images/generate_mark.py,Python 3.13,own,,,2026-12-26 Claude
