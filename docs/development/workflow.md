@@ -18,6 +18,8 @@ One owner and one coding agent need three things: the same tools everywhere, a c
 | `ci/check.sh` | [Steps 1 to 6](#checks) |
 | `ci/framework_check.sh` | FW-01, FW-03, FW-05, FW-06 and FW-08: the framework checks that need their own run of the engine; `check.sh` calls it after step 3 |
 | `ci/lib.sh`, `ci/addons_hash.sh` | Shared paths and the test command; the hash of a folder of third-party code |
+| `ci/package_list.py` | TC-CHK-19: reads the file list of exported project data; also used for RV-03 |
+| `ci/examine_package.py` | RV-01 to RV-04 of one APK or bundle, read from `aapt2` or `bundletool`; expected values from `export_presets.cfg` and [permissions](../android/permissions.md#allowed) |
 | `ci/gdtoolkit-requirements.txt` | gdtoolkit and its dependencies with hashes, for `pip --require-hashes` |
 | `ci/package.sh <preset>` | [Exports and examines](#package) one package |
 | `ci/gdlintrc` | Linter settings. gdlint reads the file of its working directory, so `check.sh` runs it in `ci/` |
@@ -114,6 +116,7 @@ A single exception uses `@warning_ignore` with a comment that gives the reason. 
 | # | Step | Fails if |
 | --- | --- | --- |
 | 1 | `gdformat --check` and `gdlint` on all `.gd` outside `addons/`, and on `addons/app_export/` | A file would change, or a problem is found |
+| 1b | TC-CHK-18: `ci/addons_hash.sh` for each folder of `addons/VERSIONS.md` | A hash differs |
 | 2 | `godot --headless --import`, **twice** | The second run prints an error. The first may complain about translations that it is about to create ([observed](../architecture/project-structure.md#verified-facts-2026-12-22-godot-47)). The exit code alone proves nothing |
 | 3 | All tests, prefix `test_`, `--fixed-fps 60` | See below |
 | 4 | Replays at other rates, prefix `rate_`, with `--fixed-fps 30` and again with `7` | See below |
@@ -141,7 +144,7 @@ At 8 minutes for a run (H) that is 250 runs in a month, about 8 a day. No paymen
 
 | | |
 | --- | --- |
-| **Runs on** | A start by hand, and each tag `v*` |
+| **Runs on** | A start by hand, each tag `v*`, and each pull request to `develop` that changes the presets, `project.godot`, `addons/`, the package scripts, `versions.env` or this workflow: otherwise a fault of the packaging would first show after it entered `develop` |
 | **Hard limit** | 45 minutes (H) |
 | **Secrets** | None. It signs with a key made for this run and thrown away |
 

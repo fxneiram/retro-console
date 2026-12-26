@@ -4,6 +4,36 @@
 
 config_version=5
 
+[admob]
+
+; All settings of the ad plugin, written out so that the plugin finds them and does not
+; rewrite this file. Sample application IDs of Google until the owner has an account
+; (docs/android/configuration.md#common-values). No mediation.
+general/android/enabled=true
+general/android/app_id="ca-app-pub-3940256099942544~3347511713"
+general/android/enable_r8_optimization=false
+general/android/disable_initialization_optimization=false
+general/android/disable_ad_loading_optimization=false
+general/ios/enabled=true
+general/ios/app_id="ca-app-pub-3940256099942544~1458002511"
+mediation/applovin=false
+mediation/bidmachine=false
+mediation/chartboost=false
+mediation/dtexchange=false
+mediation/imobile=false
+mediation/inmobi=false
+mediation/ironsource=false
+mediation/line=false
+mediation/maio=false
+mediation/meta=false
+mediation/mintegral=false
+mediation/moloco=false
+mediation/mytarget=false
+mediation/pangle=false
+mediation/pubmatic=false
+mediation/unity_ads=false
+mediation/vungle=false
+
 [application]
 
 config/name="Faxavi Retro Experience"
@@ -11,6 +41,7 @@ run/main_scene="res://app/app.tscn"
 config/version="0.1.0"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/quit_on_go_back=false
+boot_splash/image="res://shared/icons/app/boot_splash.png"
 boot_splash/bg_color=Color(0.0431373, 0.054902, 0.101961, 1)
 
 [debug]
@@ -73,6 +104,10 @@ window/energy_saving/keep_screen_on=false
 
 locale/translations=PackedStringArray("res://texts/texts.es.translation")
 locale/fallback="es"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/admob/plugin.cfg", "res://addons/app_export/plugin.cfg")
 
 [input_devices]
 

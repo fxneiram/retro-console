@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Downloads the tools of versions.env into the cache, compares checksums and
 # prints versions (docs/development/workflow.md). Run once, and after each
-# change of versions.env. Use --templates to add the Android export templates.
+# change of versions.env. Use --templates to add the Android export templates
+# and bundletool, which ci/package.sh needs.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source ci/lib.sh
@@ -33,6 +34,16 @@ if $with_templates; then
 		unzip -q -o "$godot_dir/templates.tpz" -d "$godot_dir/templates"
 		cp -r "$godot_dir/templates/templates/." "$templates/"
 	fi
+	if [[ ! -f "$BUNDLETOOL" ]] || ! echo "$BUNDLETOOL_SHA256  $BUNDLETOOL" | sha256sum --check --status; then
+		mkdir -p "$(dirname "$BUNDLETOOL")"
+		curl --fail --location --silent --show-error --output "$BUNDLETOOL" "$BUNDLETOOL_URL"
+	fi
+	echo "$BUNDLETOOL_SHA256  $BUNDLETOOL" | sha256sum --check --status || {
+		echo "Checksum of $BUNDLETOOL differs from versions.env" >&2
+		rm -f "$BUNDLETOOL"
+		exit 1
+	}
+	echo "bundletool $BUNDLETOOL_VERSION"
 fi
 
 venv="$CACHE_DIR/gdtoolkit-$GDTOOLKIT_VERSION"

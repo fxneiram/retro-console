@@ -6,7 +6,7 @@
 - **Requirements:** FR-NAV-004, FR-ADS-007, NFR-COMPAT-001 to NFR-COMPAT-003, NFR-SEC-001
 - **Used by:** #3 (experiment), #19 (sound), [workflow](../development/workflow.md) (automation), [release process](release-process.md) (signing, versions, release), #38 (icons)
 
-This document fixes the export presets and the behaviour that the app expects from Android. Permissions are in [permissions](permissions.md). No preset or project of the app exists yet; the main values were tried in the [compatibility experiment](compatibility-experiment.md). **(H)** marks a project hypothesis.
+This document fixes the export presets and the behaviour that the app expects from Android. Permissions are in [permissions](permissions.md). The presets are in `export_presets.cfg` since #59, and TC-CHK-15 compares them with the tables below; the main values were tried in the [compatibility experiment](compatibility-experiment.md). **(H)** marks a project hypothesis.
 
 ## Environments
 
@@ -72,10 +72,12 @@ Project settings that belong to the platform:
 | `display/window/energy_saving/keep_screen_on` | false ([lifecycle](../architecture/game-lifecycle.md#keeping-the-screen-on)) |
 | `input_devices/pointing/emulate_mouse_from_touch`, `emulate_touch_from_mouse` | true, true ([input](../architecture/contracts.md#rules-for-nodes)) |
 | `application/config/quit_on_go_back` | false |
-| `application/run/main_scene.device_tests` | The menu of the test app |
+| `application/run/main_scene.device_tests` | The menu of the test app; set by #60 together with the menu, because a setting must not name a missing scene |
 | AdMob, Android, *Enabled* and *App Id* (set by the plugin's page) | See below |
 
 **AdMob application ID.** The plugin offers one value for the project and none for each preset. Until the owner has an account it is the sample ID that Google publishes for tests. Afterwards it is the ID of the real app in every build, because the consent messages belong to it. This cannot show live ads: only the ad **unit** decides that, and `App` [selects it](../services/advertising.md#which-provider-and-which-identifier).
+
+The plugin, enabled in `project.godot` together with `addons/app_export/`, registers its settings at each start of the editor and saves `project.godot` if one is missing, which rewrites the file. **All its settings are therefore written out in the `[admob]` section**, with mediation off. It also writes `addons/admob/csharp/.gdignore` in a project without C#; that file is committed ([third-party code](../../addons/VERSIONS.md)).
 
 ## The Gradle project
 

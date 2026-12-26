@@ -6,10 +6,12 @@ android/
 # Secrets never enter the repository (docs/android/release-process.md)
 *.keystore
 *.jks
+*.pepk
+*.p12
 export_credentials.cfg
 
 # Local outputs of ci/
 /build/
 
-# Python caches of the asset generators
+# Python caches of the asset generators and the ci/ scripts
 __pycache__/

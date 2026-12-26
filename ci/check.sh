@@ -20,6 +20,21 @@ if ((${#scripts[@]})); then
 	(cd ci && "$GDLINT" "${scripts[@]/#./..}") || fail "1 gdlint"
 fi
 
+# 1b. TC-CHK-18: the hash of each third-party folder equals addons/VERSIONS.md.
+step "1b third-party hashes"
+while IFS='|' read -r folder recorded; do
+	actual="$(ci/addons_hash.sh "$folder")"
+	if [[ "$actual" == "$recorded" ]]; then
+		echo "$folder $actual"
+	else
+		echo "$folder: $actual, recorded $recorded"
+		fail "1b hash of $folder"
+	fi
+done < <(sed -nE 's/^\| `(addons\/[^`]+)\/` \|.*\| `([0-9a-f]{64})` \|$/\1|\2/p' addons/VERSIONS.md)
+if [[ -z "$(sed -nE 's/^\| `(addons\/[^`]+)\/` \|.*/\1/p' addons/VERSIONS.md)" ]]; then
+	fail "1b no folder in addons/VERSIONS.md"
+fi
+
 # 2. Import twice; the second run must print no error. The exit code proves nothing.
 step "2 import"
 timeout "$ENGINE_TIMEOUT" "$GODOT" --headless --path . --import >"$OUT_DIR/import1.log" 2>&1
@@ -59,8 +74,14 @@ tests "5 real" real_
 # 6. Export the project data with release_check and read its list (TC-CHK-19).
 step "6 package list"
 if [[ -f export_presets.cfg ]]; then
-	timeout "$ENGINE_TIMEOUT" "$GODOT" --headless --path . --export-pack release_check \
-		"$OUT_DIR/release_check.zip" >"$OUT_DIR/export.log" 2>&1 || fail "6 export"
+	rm -f "$OUT_DIR/release_check.zip"
+	if timeout "$ENGINE_TIMEOUT" "$GODOT" --headless --path . --export-pack release_check \
+		"$OUT_DIR/release_check.zip" >"$OUT_DIR/export.log" 2>&1 && [[ -f "$OUT_DIR/release_check.zip" ]]; then
+		python3 -I ci/package_list.py "$OUT_DIR/release_check.zip" || fail "6 package list"
+	else
+		tail -n 20 "$OUT_DIR/export.log"
+		fail "6 export"
+	fi
 else
 	echo "No export_presets.cfg yet (#59)."
 fi

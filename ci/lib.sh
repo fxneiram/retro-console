@@ -7,6 +7,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/versions.env"
 GODOT="$CACHE_DIR/godot-$GODOT_VERSION/Godot_v${GODOT_VERSION}_linux.x86_64"
 GDFORMAT="$CACHE_DIR/gdtoolkit-$GDTOOLKIT_VERSION/bin/gdformat"
 GDLINT="$CACHE_DIR/gdtoolkit-$GDTOOLKIT_VERSION/bin/gdlint"
+BUNDLETOOL="$CACHE_DIR/bundletool-$BUNDLETOOL_VERSION/bundletool.jar"
 OUT_DIR="${RETRO_CI_OUT:-build/ci}"
 ENGINE_TIMEOUT="${RETRO_CI_ENGINE_TIMEOUT:-600}"
 
