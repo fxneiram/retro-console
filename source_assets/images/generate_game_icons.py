@@ -200,7 +200,32 @@ def number_merge() -> list:
     return cells
 
 
+def neon_dodge() -> list:
+    """The circle with its core; shards from three sides point at it; the arena edge."""
+    cells = [[SURFACE] * GRID for _ in range(GRID)]
+    outline(cells, 4, 4, 52, 1, LINE)
+    for y in range(GRID):
+        for x in range(GRID):
+            if (x - 29.5) ** 2 + (y - 29.5) ** 2 <= 7.5 ** 2:
+                cells[y][x] = CYAN
+    square(cells, 30, 30, 4, INK)
+    # Shards: boxes of 6 cells with a tooth towards the circle, from the top, right, left.
+    for (cx, cy, dx, dy) in ((30, 11, 0, 1), (48, 30, -1, 0), (12, 30, 1, 0)):
+        for y in range(cy - 3, cy + 3):
+            for x in range(cx - 3, cx + 3):
+                if x in (cx - 3, cx + 2) or y in (cy - 3, cy + 2):
+                    cells[y][x] = DANGER
+        for i in range(3):
+            for j in range(-2 + i, 2 - i):
+                if dy:
+                    cells[cy + 3 + i][cx + j] = DANGER
+                else:
+                    cells[cy + j][cx + dx * (3 + i) - (1 if dx < 0 else 0)] = DANGER
+    return cells
+
+
 ICONS = {
+    "neon_dodge": neon_dodge,
     "reflex_grid": reflex_grid,
     "memory_grid": memory_grid,
     "pixel_runner": pixel_runner,

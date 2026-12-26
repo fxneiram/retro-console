@@ -40,3 +40,4 @@ shared/icons/app/launcher_monochrome_432.png,Adaptive launcher monochrome,genera
 shared/icons/app/boot_splash.png,Boot splash mark,generate_mark.py,generated,source_assets/images/generate_mark.py,Python 3.13,own,,,2026-12-26 Claude
 games/number_merge/icon.png,Number Merge icon,generate_game_icons.py,generated,source_assets/images/generate_game_icons.py,Python 3.13,own,,,2026-12-26 Claude
 games/number_merge/sounds/seven.wav,Sound seven of Number Merge,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
+games/neon_dodge/icon.png,Neon Dodge icon,generate_game_icons.py,generated,source_assets/images/generate_game_icons.py,Python 3.13,own,,,2026-12-26 Claude

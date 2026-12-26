@@ -67,3 +67,10 @@ NUMBER_MERGE_CONTROLS,Toca un número de borde grueso: atrae a los iguales que v
 NUMBER_MERGE_SEVENS,Sietes
 NUMBER_MERGE_MOVES,Jugadas
 NUMBER_MERGE_CHAIN,Cadena más larga
+NEON_DODGE_GENRE,Esquiva
+NEON_DODGE_GOAL,Resiste con 3 vidas en la arena y recoge los discos.
+NEON_DODGE_CONTROLS,Arrastra el dedo para mover el círculo; solo su centro puede ser golpeado.
+NEON_DODGE_LIVES,Vidas
+NEON_DODGE_TIME,Tiempo
+NEON_DODGE_DISCS,Discos
+NEON_DODGE_BEST_STREAK,Mejor racha
