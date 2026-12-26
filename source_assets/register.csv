@@ -1,4 +1,16 @@
 path,title,author,origin,source,tool,license,notice,sha256,checked
+shared/fonts/share_tech_mono.ttf,Interface font,Carrois Type Design,licensed,https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/sharetechmono/ShareTechMono-Regular.ttf,,OFL-1.1,Share Tech Mono,9ceab1f87414829af259c0f537573ae03ef7dd3147c0b27a36a1a0beb6732677,2026-12-26 Claude
+shared/icons/close.png,Close symbol,generate_images.py,generated,source_assets/images/generate_images.py,Python 3.13,own,,,2026-12-26 Claude
+shared/icons/last_played.png,Last played symbol,generate_images.py,generated,source_assets/images/generate_images.py,Python 3.13,own,,,2026-12-26 Claude
+shared/icons/library.png,Library symbol,generate_images.py,generated,source_assets/images/generate_images.py,Python 3.13,own,,,2026-12-26 Claude
+shared/icons/new_record.png,New record symbol,generate_images.py,generated,source_assets/images/generate_images.py,Python 3.13,own,,,2026-12-26 Claude
+shared/icons/next.png,Next symbol,generate_images.py,generated,source_assets/images/generate_images.py,Python 3.13,own,,,2026-12-26 Claude
+shared/icons/pause.png,Pause symbol,generate_images.py,generated,source_assets/images/generate_images.py,Python 3.13,own,,,2026-12-26 Claude
+shared/icons/previous.png,Previous symbol,generate_images.py,generated,source_assets/images/generate_images.py,Python 3.13,own,,,2026-12-26 Claude
+shared/icons/settings.png,Settings symbol,generate_images.py,generated,source_assets/images/generate_images.py,Python 3.13,own,,,2026-12-26 Claude
+shared/icons/warning.png,Warning symbol,generate_images.py,generated,source_assets/images/generate_images.py,Python 3.13,own,,,2026-12-26 Claude
+shared/music/game_theme.ogg,Music game_theme,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
+shared/music/library_theme.ogg,Music library_theme,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
 shared/sounds/bad.wav,Sound bad,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
 shared/sounds/count_step.wav,Sound count_step,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
 shared/sounds/good.wav,Sound good,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
@@ -12,5 +24,4 @@ shared/sounds/ui_error.wav,Sound ui_error,generate_sounds.py,generated,source_as
 shared/sounds/ui_press.wav,Sound ui_press,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
 shared/sounds/ui_step.wav,Sound ui_step,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
 shared/sounds/warning.wav,Sound warning,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
-shared/music/game_theme.ogg,Music game_theme,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
-shared/music/library_theme.ogg,Music library_theme,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
+shared/theme/dashed_outline.png,Dashed outline of disabled buttons,generate_images.py,generated,source_assets/images/generate_images.py,Python 3.13,own,,,2026-12-26 Claude

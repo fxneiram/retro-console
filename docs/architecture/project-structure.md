@@ -25,7 +25,7 @@ res://
 ├── export_presets.cfg          no secrets; values in android/configuration.md
 ├── .gitignore  .gitattributes
 ├── app/                        app.tscn, app.gd
-├── shell/                      shell.tscn, shell.gd, game_loader.gd, effect_layer.gd
+├── shell/                      shell.tscn, shell.gd, game_loader.gd, effect_layer.*
 │   ├── library/                library_screen.*, library_entry.*
 │   ├── settings/               settings_screen.*, setting_selector.*
 │   ├── credits/                credits_screen.*, credits.txt
