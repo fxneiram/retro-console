@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://shell/shell.gd" id="1_s"]
+[ext_resource type="Script" path="res://shell/game_loader.gd" id="2_s"]
+[ext_resource type="Script" path="res://ui/safe_column.gd" id="3_s"]
+[ext_resource type="PackedScene" path="res://shell/effect_layer.tscn" id="4_s"]
+[ext_resource type="Theme" path="res://shared/theme/console_theme.tres" id="5_s"]
+
+[node name="Shell" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("5_s")
+script = ExtResource("1_s")
+
+[node name="GameLoader" type="Node" parent="."]
+script = ExtResource("2_s")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.043137256, 0.05490196, 0.101960786, 1)
+
+[node name="ScreenColumn" type="Control" parent="."]
+mouse_filter = 2
+script = ExtResource("3_s")
+
+[node name="ModalBlocker" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.043137256, 0.05490196, 0.101960786, 0.8)
+
+[node name="ModalColumn" type="Control" parent="."]
+mouse_filter = 2
+script = ExtResource("3_s")
+
+[node name="EffectLayer" parent="." instance=ExtResource("4_s")]

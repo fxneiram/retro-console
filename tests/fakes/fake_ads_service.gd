@@ -1,7 +1,7 @@
 class_name FakeAdsService
 extends AdsService
-## AdsService for the session table only (docs/testing/strategy.md#fakes-and-helpers):
-## the test sets both answers and emits ad_finished itself.
+## AdsService for the session and shell tests (docs/testing/strategy.md#fakes-and-helpers):
+## the test sets the answers and emits the signals itself.
 
 var allow_after_run := false
 var show_succeeds := true
@@ -16,3 +16,25 @@ func run_finished() -> bool:
 func show_ad() -> bool:
 	calls.append(&"show_ad")
 	return show_succeeds
+
+
+## Shell's side of the consent form and the privacy options.
+var form_ready := false
+var privacy_entry := true
+
+
+func is_consent_form_ready() -> bool:
+	return form_ready
+
+
+func present_consent_form() -> void:
+	calls.append(&"present_consent_form")
+	form_ready = false
+
+
+func privacy_options_required() -> bool:
+	return privacy_entry
+
+
+func open_privacy_options() -> void:
+	calls.append(&"open_privacy_options")
