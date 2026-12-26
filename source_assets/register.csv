@@ -1,0 +1,16 @@
+path,title,author,origin,source,tool,license,notice,sha256,checked
+shared/sounds/bad.wav,Sound bad,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
+shared/sounds/count_step.wav,Sound count_step,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
+shared/sounds/good.wav,Sound good,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
+shared/sounds/level_up.wav,Sound level_up,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
+shared/sounds/new_record.wav,Sound new_record,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
+shared/sounds/run_over.wav,Sound run_over,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
+shared/sounds/run_pause.wav,Sound run_pause,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
+shared/sounds/run_start.wav,Sound run_start,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
+shared/sounds/ui_back.wav,Sound ui_back,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
+shared/sounds/ui_error.wav,Sound ui_error,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
+shared/sounds/ui_press.wav,Sound ui_press,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
+shared/sounds/ui_step.wav,Sound ui_step,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
+shared/sounds/warning.wav,Sound warning,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
+shared/music/game_theme.ogg,Music game_theme,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
+shared/music/library_theme.ogg,Music library_theme,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
