@@ -1,6 +1,6 @@
 extends GutTest
 ## Source checks of the start-up (docs/testing/test-cases.md#source-checks):
-## TC-CHK-03, TC-CHK-05 and TC-CHK-17.
+## TC-CHK-03, TC-CHK-05, TC-CHK-09 and TC-CHK-17.
 
 const OWN_FOLDERS: Array[String] = [
 	"res://app",
@@ -8,6 +8,7 @@ const OWN_FOLDERS: Array[String] = [
 	"res://games",
 	"res://services",
 	"res://session",
+	"res://shared",
 	"res://shell",
 	"res://ui"
 ]
@@ -60,3 +61,31 @@ func test_every_script_loads() -> void:
 		assert_not_null(script, path)
 		if script != null:
 			assert_true(script.can_instantiate() or script.is_abstract(), path)
+
+
+# TC-CHK-09: the names of the ad plugin appear only in the AdMob provider (NFR-MAINT-002).
+func test_ad_plugin_names_only_in_the_admob_provider() -> void:
+	var names := _ad_plugin_names()
+	assert_gt(names.size(), 20, "class names read from the plugin")
+	var pattern := RegEx.create_from_string("\\b(%s)\\b" % "|".join(names))
+	var raw: Array[String] = ["PoingGodotAdMob", "addons/admob", "com.google.android.libraries.ads"]
+	var found: Array[String] = []
+	for folder in OWN_FOLDERS:
+		for extension: String in ["gd", "tscn", "tres"]:
+			for path in _files(folder, extension):
+				var text := FileAccess.get_file_as_string(path)
+				var hit := pattern.search(text) != null
+				for token in raw:
+					hit = hit or text.contains(token)
+				if hit:
+					found.append(path)
+	assert_eq(found, ["res://services/ads/ad_mob_provider.gd"])
+
+
+func _ad_plugin_names() -> Array[String]:
+	var names: Array[String] = []
+	var declaration := RegEx.create_from_string("(?m)^class_name\\s+(\\w+)")
+	for path in _files("res://addons/admob/gdscript/src", "gd"):
+		for found in declaration.search_all(FileAccess.get_file_as_string(path)):
+			names.append(found.get_string(1))
+	return names

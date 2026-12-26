@@ -280,6 +280,10 @@ The names were run with plugin 5.1.0 on the reference device on 2026-12-25 ([exp
 
 The consent page of the plugin mentions only `OBTAINED` as the value that permits ads. ADR-0002 also accepts `NOT_REQUIRED`, following Google's definition.
 
+- **Construction.** `AdMobProvider.new(unit, debug_build)`. `App.choose_provider(android, debug_build, live_ads)` is the pure form of step 7: the mock without the feature `android`, otherwise this provider with the unit of `AdUnits.select`.
+- **Nothing to contact.** If one of the plugin's native singletons is missing (every build except Android), or the unit is empty, the provider calls nothing of the plugin: every operation answers with its failure signal (rule 5), `consent_status` is `UNKNOWN` and `privacy_options_required` is true. `AdsService` then stays in WAITING, as without a network. *Added by #58: the specification said only that an empty unit contacts nothing.*
+- **Read-back text (provisional until DV-16).** The SDK's values are read with the getters `getAgeRestrictedTreatment`, `getMaxAdContentRating` and `getTagForUnderAgeOfConsent` of `getRequestConfiguration()`, and compared by their text: `TEEN` and `G`; for the older tag, `true` in any case or `1`. #3 saw the values but did not record the getter names. A wrong name reads as empty text, which leads to step 4: no ad is requested.
+
 #### Applying the request configuration
 
 **Observed** ([experiment](../android/compatibility-experiment.md#request-configuration)): the plugin's `initialize` starts the SDK with an empty configuration. One that was set before is lost **without an error**. The plugin has no setting for the age treatment, but the SDK has, and the engine's `JavaClassWrapper` reaches it.
