@@ -89,6 +89,6 @@ About 110 values are marked **(H)** in 26 documents: frequency of ads, waits and
 | Godot 4.7.2 has no screen reader on Android | — | M | Accepted by the owner (Q-008); stated in the store description |
 | Very good players may have runs of 10 minutes or more in Number Merge and Neon Dodge | M | L | Accepted; the screen stays on only while playing |
 | Neon Dodge can trap a player far from the guide late in a run (5 to 8 % of random places in the model) | M | L | Accepted as difficulty; revisited after the closed test |
-| A run of Memory Grid or Number Merge without a press never ends and keeps the screen on | M | M | Accepted in the game documents; review finding R-10 proposes a pause after 120 s without a touch |
+| A run of Memory Grid or Number Merge without a press kept the screen on | — | — | Corrected (R-10): the session pauses after 120 s (H) without a touch |
 | Nobody has heard the generated sounds | H | L | DV-22; files can be replaced (Q-012) |
 | Touch behaviour was observed with simulated touches only | M | M | DV cases on the phone |

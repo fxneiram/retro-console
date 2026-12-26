@@ -15,7 +15,7 @@ Each row links one requirement to the five items of section 11 of the [charter](
 
 ## Checks
 
-Run on 2026-12-25 against commit `b271d63`:
+Run on 2026-12-26 against commit `e92431c`:
 
 | Check | Result |
 | --- | --- |
@@ -23,7 +23,7 @@ Run on 2026-12-25 against commit `b271d63`:
 | Requirement without issue, document, component, criterion or test | **None** |
 | Test named in the matrix but not defined | **None** |
 | Test defined but used by no requirement (orphan) | **None**, apart from FW-01 to FW-09 by design |
-| Duplicate test IDs | **None** among 302 IDs |
+| Duplicate test IDs | **None** among 303 IDs |
 | Document that serves no requirement | **None**. Rules, progress and index documents are excluded by design |
 | Internal links and anchors in `docs/` | **All resolve** |
 
@@ -110,7 +110,7 @@ Run on 2026-12-25 against commit `b271d63`:
 | FR-LIFE-002 | H | #4, #16 | [game-lifecycle](../architecture/game-lifecycle.md), [configuration](../android/configuration.md), [user-flows](../product/user-flows.md), [ADR-0004-scene-architecture](../adr/ADR-0004-scene-architecture.md) | App, Shell | [criterion](../product/requirements.md#life-application-lifecycle) · Device | TC-LIF-02 | DV-10, DV-20 |
 | FR-LIFE-003 | H | #4, #5 | [user-flows](../product/user-flows.md), [configuration](../android/configuration.md) | App | [criterion](../product/requirements.md#life-application-lifecycle) · Device | TC-LIF-03 | DV-11, DV-20 |
 | FR-LIFE-004 | H | #4, #5 | [user-flows](../product/user-flows.md), [permissions](../android/permissions.md), [privacy-and-compliance](../product/privacy-and-compliance.md), [ADR-0012-android-build](../adr/ADR-0012-android-build.md) | App, Settings | [criterion](../product/requirements.md#life-application-lifecycle) · Device | **None** | DV-12 |
-| FR-LIFE-005 | M | #4, #16 | [game-lifecycle](../architecture/game-lifecycle.md), [user-flows](../product/user-flows.md), [architecture-review](architecture-review.md) | GameSession | [criterion](../product/requirements.md#life-application-lifecycle) · Device | TC-SES-17 | DV-13 |
+| FR-LIFE-005 | M | #4, #16 | [game-lifecycle](../architecture/game-lifecycle.md), [user-flows](../product/user-flows.md), [architecture-review](architecture-review.md) | GameSession | [criterion](../product/requirements.md#life-application-lifecycle) · Device | TC-SES-17, TC-SES-18 | DV-13 |
 
 ## LOC: language
 

@@ -11,7 +11,7 @@ Each requirement is accepted when **all** tests of its row have passed on the sa
 - A requirement without an automatic test is marked **None**. These are visual, legal or device properties; the reasons are in [test cases](test-cases.md#what-cannot-be-tested-automatically).
 - A changed requirement or a new case changes this table in the same commit.
 
-**Checked by a script on 2026-12-23:** 82 requirements, of which 39 are critical, each with at least one test; 302 test IDs, all unique, each with precondition, action and expected result; every ID named here exists, and every test except FW is used at least once.
+**Checked by a script on 2026-12-26:** 82 requirements, of which 39 are critical, each with at least one test; 303 test IDs, all unique, each with precondition, action and expected result; every ID named here exists, and every test except FW is used at least once.
 
 ## Critical requirements
 
@@ -82,7 +82,7 @@ Each requirement is accepted when **all** tests of its row have passed on the sa
 | FR-LIFE-002 | Returning to a live process restores the same screen. | High | TC-LIF-02 | DV-10, DV-20 |
 | FR-LIFE-003 | After process death the app starts in the library. | High | TC-LIF-03 | DV-11, DV-20 |
 | FR-LIFE-004 | First launch needs no setup. | High | **None** | DV-12 |
-| FR-LIFE-005 | The screen stays on while the user plays. | Medium | TC-SES-17 | DV-13 |
+| FR-LIFE-005 | The screen stays on while the user plays. | Medium | TC-SES-17, TC-SES-18 | DV-13 |
 | FR-LOC-001 | The interface is available in Spanish, and no user-visible text is written in code, scenes or resources. | High | TC-LOC-01, TC-LOC-04, CT-16 | None |
 | FR-LOC-002 | The initial language follows the device among the active languages. | High | TC-LOC-02 | None |
 | FR-LOC-003 | The user can override the language when there is a choice. | High | TC-LOC-03, TC-SET-01 | None |

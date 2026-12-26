@@ -94,6 +94,7 @@ IDs are permanent, as for requirements. New cases take the next number.
 | TC-SES-15 | S | Debug build, each real game | [Leak check](../architecture/game-lifecycle.md#leak-check): 20 cycles | All its limits |
 | TC-SES-16 | S | Debug build, fake game | Leak check for each of the *other exits* | All its limits |
 | TC-SES-17 | U | None | `GameSession.keeps_screen_on` with each state | True only for `PLAYING` and `COUNTDOWN` |
+| TC-SES-18 | S | Fake game in PLAYING | 7199 physics ticks without input; then one more. Repeat with a screen touch at tick 7000 | PLAYING after 7199 and PAUSED after 7200, with `keeps_screen_on` false; with the touch, still PLAYING at tick 7200 and PAUSED at tick 14200. The fake game received the touch |
 
 ## Records
 

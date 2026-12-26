@@ -41,7 +41,7 @@ Snapshot rewritten at the end of every run. History is in #1.
 - [Data models](../architecture/data-models.md): typed objects between components, one owner for each piece of state, one `GameError` type
 - [Game lifecycle](../architecture/game-lifecycle.md): `App` reacts only to `FOCUS_OUT`, `FOCUS_IN` and Back; Back in the library moves the app to the background; one recorder per error category; leak check with pass criteria
 - [Project structure](../architecture/project-structure.md): folders by feature with a table of allowed dependencies; one text file for all languages. **The MVP is in Spanish only**, ready for more, with no text in code ([languages](../architecture/project-structure.md#languages))
-- [Test cases](../testing/test-cases.md) and [acceptance matrix](../testing/acceptance-matrix.md): 302 test IDs; each of the 82 requirements has at least one; six have only manual tests
+- [Test cases](../testing/test-cases.md) and [acceptance matrix](../testing/acceptance-matrix.md): 303 test IDs; each of the 82 requirements has at least one; six have only manual tests
 - [Workflow](../development/workflow.md): one permanent branch, pull requests with squash, all checks as scripts in `ci/` that GitHub Actions only calls; no secret and no `store` build on GitHub; engine warnings are errors; gdtoolkit 4.8.0
 - [Release process](../android/release-process.md): Google holds the app signing key, the owner alone the upload key; one upload = one commit, name, code and tag; the closed test uses a bundle with test ads; one check on an Android 7 emulator (DV-24)
 - [Store and names](../product/store-and-ip.md): Spanish listing texts, image sizes, bitmap of the mark, one line in `source_assets/register.csv` for each asset (TC-CHK-20), credits built from `credits.txt` and the engine; the highest ad rating is `G`. The [privacy policy](../product/privacy-policy-es.md) is a draft with empty fields
@@ -52,7 +52,7 @@ Snapshot rewritten at the end of every run. History is in #1.
 
 ## Main risks
 
-Consolidated with likelihood, impact and checks in [assumptions and risks](assumptions-and-risks.md). Review finding R-10 (a run without a press keeps the screen on) is proposed to the owner in the `[GATE]` issue.
+Consolidated with likelihood, impact and checks in [assumptions and risks](assumptions-and-risks.md). Review finding R-10 (a run without a press kept the screen on) was approved by the owner on 2026-12-26 and corrected: idle pause after 120 s.
 
 - **Laws on minors in apps** (Brazil's Law 15.211/2025, Texas, California from January 2027) may demand a local representative or the use of age signals. Legal questions LQ-1 to LQ-6 are open.
 - Plugin 5.1.0 does not expose the age treatment `TEEN`; it is set directly in the SDK by class names that an update may change. If neither it nor the stricter older tag can be confirmed, no ad is requested.
@@ -75,7 +75,7 @@ Consolidated with likelihood, impact and checks in [assumptions and risks](assum
 - Android 7 (API 24) cannot be tested on the available phone; whether an emulator draws the app is untried (DV-24).
 - One new game instance per run costs an instantiation at *Play again*; target 50 ms or less, unmeasured (DV-03).
 - Muting during a call banner relies on `AudioManager.getMode()`, which works while ringing; during a conversation it is unproved (DV-09). Nobody has heard the sounds (DV-22).
-- The numbers of all five games come from simulations with invented players. Very good players may have runs of 10 minutes or more in Number Merge and Neon Dodge. A run of Memory Grid or Number Merge without a press never ends and keeps the screen on.
+- The numbers of all five games come from simulations with invented players. Very good players may have runs of 10 minutes or more in Number Merge and Neon Dodge. A run of Memory Grid or Number Merge without a press has no end of its own; the idle pause stops it after 120 s.
 - Neon Dodge: late in a run, a player far from the discs can be caught without a way out (5 to 8 % of random places in the model). Four of the five game names are already used on Google Play; *Pixel Runner* also in the same genre (Q-013).
 - The only test device is a Galaxy S21 FE, so low-end performance stays unvalidated.
 - A new personal Google Play account adds at least 14 days of closed testing with 12 testers before production; about 3 to 4 weeks in total.

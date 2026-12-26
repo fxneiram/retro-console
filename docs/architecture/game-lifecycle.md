@@ -98,6 +98,7 @@ The state table refers to these. Each runs without waiting. If a **latch** happe
 | `AdsService.ad_finished` | ignore | ignore | ignore | ignore | ignore | ignore | **show result** | ignore | ignore |
 | Run-over card elapsed | n/a | illegal | illegal | illegal | illegal | `show_ad()`: true → AD; false → **show result** | illegal | illegal | ignore |
 | Return timer elapsed | n/a | n/a | n/a | n/a | n/a | n/a | **show result** | n/a | n/a |
+| Idle limit elapsed | n/a | **freeze** → PAUSED | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 
 Notes:
 
@@ -220,6 +221,8 @@ The project setting `display/window/energy_saving/keep_screen_on` is false. `Gam
 
 The decision is one pure static function, `GameSession.keeps_screen_on(state: State) -> bool`, so that it can be tested: without a display the engine accepts the call, does nothing, and `screen_is_kept_on()` stays false. The effect is seen on the device (DV-13).
 
+**Idle pause.** A run of Memory Grid or Number Merge waits for the player without limit, so a phone left on a table would keep its screen on. `GameSession` therefore counts `idle_ticks` in its `_physics_process` while it is in PLAYING, and resets the count to 0 on **go** and on every touch or mouse event that its `_input` receives. `_input` only reads the event: it never marks it as handled, so the game still receives it through `_gui_input`. When the count reaches `IDLE_LIMIT_TICKS` = 7200, which is 120 s (H), the event *Idle limit elapsed* does **freeze** → PAUSED, which releases the screen. The rule applies to all five games; in the other three a run without a touch ends sooner by itself. The pause screen gives no extra message (review finding R-10 of #40).
+
 ### Back
 
 The user-visible outcome of every state is in [user flows](../product/user-flows.md#android-back). This table says who produces it. `quit_on_go_back` is false.
@@ -317,6 +320,7 @@ Validation of #16:
 | `FOCUS_OUT` twice, then `FOCUS_IN` twice, sent to `App`: one call of each kind | Scene | FR-LIFE-001 |
 | `FOCUS_OUT` in every state of the app gives the result of the user flows | Scene | FR-LIFE-001, FR-LIFE-002 |
 | `keeps_screen_on` for every session state; the effect on the device | Unit, Device | FR-LIFE-005 |
+| Idle pause: 7199 ticks without a touch stay in PLAYING, 7200 pause; a touch resets the count | Scene | FR-LIFE-005 |
 | Back in every row of the *Back* table | Scene, Device | FR-NAV-002 |
 | Back in the library, return: the library accepts a tap and no dialog or ad appears | Device | FR-NAV-004 |
 | Each error category produces its message and at most one record | Scene | FR-ERR-001, FR-GAME-010 |

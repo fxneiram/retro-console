@@ -193,7 +193,7 @@ The number of draws depends on the empty cells, and so on the player. The same s
 - **Pause [13].** No step runs. `on_pause` calls `GameTouch.forget()`. A wave continues after the countdown of 2 s. Seeing the board meanwhile gives nothing, because there is no time limit.
 - **Restart [14].** A new instance with a new seed. Nothing is kept.
 - **End.** The full board stays for 30 ticks with every number still, then `finished`. With reduced motion the picture is the same.
-- **A run without a press never ends,** as in [Memory Grid](memory-grid.md#pause-restart-and-end). Accepted for the MVP (H).
+- **A run without a press has no end of its own;** the session pauses it after 120 s, as in [Memory Grid](memory-grid.md#pause-restart-and-end).
 
 ## Presentation
 

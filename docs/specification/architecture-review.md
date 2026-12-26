@@ -11,13 +11,13 @@ The reviewer's question was not "does every document exist" but "would a coding 
 
 ## Result
 
-**No critical or high finding is open.** Four medium and four low findings remain. Each has a correction that is applied in this review, assigned to a named device or development check, or, for R-10, proposed to the owner because it changes a documented decision. The design is one engineering system: the layers have no cycle, each decision has one owner, and every requirement reaches a test (traceability matrix).
+**No critical or high finding is open.** Of four medium findings, two are corrected and two are assigned to named device checks; four low findings are accepted. R-10 was corrected on 2026-12-26 after the owner approved it, because it reversed a documented decision. The design is one engineering system: the layers have no cycle, each decision has one owner, and every requirement reaches a test (traceability matrix).
 
 | Severity | Found | Corrected | Assigned to a check | Proposed to the owner | Accepted |
 | --- | --- | --- | --- | --- | --- |
 | Critical | 0 | | | | |
 | High | 2 | 2, by the #3 changes of 2026-12-25 (R-01, R-02) | | | |
-| Medium | 4 | 1 in this review (R-05) | 2 (R-03, R-04) | 1 (R-10) | |
+| Medium | 4 | 2 (R-05 in this review; R-10 after the owner's approval) | 2 (R-03, R-04) | | |
 | Low | 4 | | | | 4 (R-06 to R-09) |
 
 ## Checks against section 12
@@ -49,9 +49,9 @@ The reviewer's question was not "does every document exist" but "would a coding 
 | R-04 | Medium | The leak check, threaded loading and the time of *Play again* were never measured on Android | A leak or a slow load would show only on the phone | DV-02, DV-03 and the leak check on the reference phone with a debug APK, once per release | Assigned: DV-02, DV-03 |
 | R-05 | Medium | The permission removals were tried with ads and the consent update, but [permissions](../android/permissions.md#removed) said that the form was not opened in that variant | A removed permission could break the consent form only | Every preset carries the removals, so DV-16 opens the form and the privacy options in such a build, and DV-19 reads the crash log afterwards. Stated in permissions | **Corrected** in this review |
 | R-06 | Low | `GameSession` owns states, pause, screen keep-on, record timing and ad timing | The largest script; changes concentrate there | Accepted: one owner per open game is the point of ADR-0004. Its pure parts (`keeps_screen_on`, `AdPolicy`) are tested alone; it knows no game rule and no ad rule | Accepted |
-| R-07 | Low | 302 test IDs and 82 requirements for five small games | Writing the tests costs time | Accepted: most are one-line scene or unit checks, and they replace decisions that a coding agent would otherwise invent. The [regression set](../testing/test-cases.md#regression-set) limits what runs before each release | Accepted |
+| R-07 | Low | 303 test IDs and 82 requirements for five small games | Writing the tests costs time | Accepted: most are one-line scene or unit checks, and they replace decisions that a coding agent would otherwise invent. The [regression set](../testing/test-cases.md#regression-set) limits what runs before each release | Accepted |
 | R-08 | Low | Five export presets | More configuration to keep in step | Accepted: each differs in one property that matters (ID, signature, ad unit, format); `release_check` exists so that testers never see live ads ([environments](../android/configuration.md#environments)) | Accepted |
-| R-10 | Medium | A run of Memory Grid or Number Merge without a press never ends, and the screen stays on while the session is in PLAYING. Both game documents accepted this for the MVP | A phone left on the table in one of these games keeps its screen on until the battery is empty | **Proposed:** `GameSession` resets an idle counter on every touch it sees in PLAYING and, after 120 s (H) without one, does **freeze** → PAUSED, which releases the screen. It needs one row in the state table, a clause in FR-LIFE-005 and one scene test. Not applied, because it reverses a documented decision | Proposed in the [GATE] issue |
+| R-10 | Medium | A run of Memory Grid or Number Merge without a press never ends, and the screen stays on while the session is in PLAYING. Both game documents had accepted this for the MVP | A phone left on the table in one of these games keeps its screen on until the battery is empty | `GameSession` counts ticks without a touch in PLAYING and, after 120 s (H), does **freeze** → PAUSED, which releases the screen ([idle pause](../architecture/game-lifecycle.md#keeping-the-screen-on), FR-LIFE-005, TC-SES-18) | **Corrected** on 2026-12-26, after the owner's approval |
 | R-09 | Low | If `ad_closed` is lost after the session left AD by itself, `AdsService` stays in SHOWING | No more ads in that process; never a blocked screen | Accepted as specified: the error is towards fewer ads, and the experiment saw `ad_closed` arrive even when the app was reopened from its icon ([application lifecycle](../services/advertising.md#application-lifecycle)) | Accepted |
 
 R-01 and R-02 were found by the experiment, not by reading. They show why the remaining *expected* Android behaviours are kept as device checks rather than facts: Back on Android 16 and `moveTaskToBack` (DV-06, DV-07), the audio mode during a conversation (DV-09), and the look and speed of the screen effects (DV-04, DV-21).

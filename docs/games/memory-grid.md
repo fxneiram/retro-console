@@ -168,7 +168,7 @@ At most 12 families are needed (level 3 uses 10, level 4 uses 11, later 10 to 8)
 - **Pause [13].** No step runs. `on_pause` calls `GameTouch.forget()`. The pause screen is opaque. During the countdown of 2 s the board is visible as it was, so a miss can be seen for 2 s longer. That is accepted: the player sees again two cards that were visible anyway, and nothing else becomes known.
 - **Restart [14].** A new instance with a new seed. Nothing is kept.
 - **End.** The last two cards stay open with their mark for 30 ticks, then `finished`. The other cards are not shown.
-- **A run without a press never ends.** The screen then stays on, as in every state of [play](../architecture/game-lifecycle.md#keeping-the-screen-on). Accepted for the MVP (H).
+- **A run without a press has no end of its own.** After 120 s without a touch the session pauses it, and the screen can turn off ([idle pause](../architecture/game-lifecycle.md#keeping-the-screen-on)).
 
 ## Presentation
 

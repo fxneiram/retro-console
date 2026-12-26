@@ -239,6 +239,7 @@ Exactly one component may change each item. "Read by" lists everyone else who se
 | `pending_error` | `GameError` or null | null | **latch**, **conclude** |
 | `record_view` | `RecordView` or null | null | **conclude**, **show result** |
 | `has_foreground` | `bool` | true | Foreground events |
+| `idle_ticks` | `int` | 0 | Each physics tick in PLAYING; 0 on **go** and on each touch. At 7200, *Idle limit elapsed* ([idle pause](game-lifecycle.md#keeping-the-screen-on)) |
 
 Exactly one of `pending_result` and `pending_error` is set in `ENDING`; `pending_error` is null in every other state. `pending_result` is kept, together with `record_view`, through `RUN_OVER` and `AD`; both are null afterwards.
 

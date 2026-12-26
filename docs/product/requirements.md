@@ -101,7 +101,7 @@
 | FR-LIFE-002 | High | Returning to a live process restores the same screen. | Each screen is unchanged after 1 minute in the background, if Android kept the process. | Device | #16 |
 | FR-LIFE-003 | High | After process death the app starts in the library. | Records and settings are intact and the interrupted run is lost without an error message. | Device | #5 |
 | FR-LIFE-004 | High | First launch needs no setup. | The library is usable without an account, tutorial or permission prompt. Only a consent form that the provider requires may come first. | Device | #5 |
-| FR-LIFE-005 | Medium | The screen stays on while the user plays. | With a 15 s system timeout, the screen does not turn off during active play or the countdown; on every other screen it does. | Device | #16 |
+| FR-LIFE-005 | Medium | The screen stays on while the user plays. | With a 15 s system timeout, the screen does not turn off during active play or the countdown; on every other screen it does. After 120 s (H) without a touch during play, the run pauses and the screen may turn off. | Device | #16 |
 
 ### LOC: language
 
