@@ -84,7 +84,10 @@ def apk_manifest(apk: str, report: list) -> Manifest:
     report += ["## aapt2 dump permissions", permissions]
     manifest = Manifest()
     manifest.package = _find(r"package: name='([^']+)'", badging)
-    manifest.min_sdk = _find(r"sdkVersion:'(\d+)'", badging)
+    # aapt2 writes sdkVersion or minSdkVersion, depending on its version; the manifest decides.
+    manifest.min_sdk = _attribute(tree, "minSdkVersion") or _find(
+        r"\b(?:min)?[sS]dkVersion:'(\d+)'", badging
+    )
     manifest.target_sdk = _find(r"targetSdkVersion:'(\d+)'", badging)
     manifest.debuggable = "application-debuggable" in badging
     manifest.category = _attribute(tree, "appCategory")
@@ -200,6 +203,7 @@ def main() -> int:
     if size > SIZE_AIM:
         lines.append("        note: above the aim of 80 MB")
     lines.append("        permissions: " + ", ".join(sorted(manifest.permissions)))
+    lines.append(f"        minimum {manifest.min_sdk}, target {manifest.target_sdk}")
     print("\n".join(lines))
     with open(report_path, "a", encoding="utf-8") as report_file:
         report_file.write("\n".join(["## Examination"] + lines + [""] + report) + "\n")
