@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://games/neon_dodge/neon_dodge.gd" id="1_nd"]
+[ext_resource type="Script" path="res://games/neon_dodge/neon_dodge_arena.gd" id="2_nd"]
+
+[node name="NeonDodge" type="Control"]
+custom_minimum_size = Vector2(672, 960)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 672.0
+offset_bottom = 960.0
+script = ExtResource("1_nd")
+
+[node name="Arena" type="Control" parent="."]
+clip_contents = true
+layout_mode = 0
+offset_left = 48.0
+offset_top = 48.0
+offset_right = 624.0
+offset_bottom = 912.0
+mouse_filter = 2
+script = ExtResource("2_nd")
