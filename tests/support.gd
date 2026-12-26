@@ -2,6 +2,8 @@ class_name TestSupport
 extends RefCounted
 ## Helpers shared by the tests (docs/testing/strategy.md#fakes-and-helpers).
 
+static var _directories := 0
+
 
 ## Waits for frames until [param condition] holds or [param timeout_ms] of the
 ## system clock have passed. Returns whether the condition held.
@@ -12,6 +14,27 @@ static func wait_real(tree: SceneTree, condition: Callable, timeout_ms: int) -> 
 			return false
 		await tree.process_frame
 	return true
+
+
+## A new, empty directory under user://tests/ for one test.
+static func new_directory() -> String:
+	_directories += 1
+	var path := "user://tests/dir_%d_%d" % [Time.get_ticks_usec(), _directories]
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path))
+	return path
+
+
+## Writes [param text] to [param name] in [param directory].
+static func write_file(directory: String, name: String, text: String) -> void:
+	var file := FileAccess.open(directory.path_join(name), FileAccess.WRITE)
+	file.store_string(text)
+	file.close()
+
+
+## The text of [param name] in [param directory], or "" if it does not exist.
+static func read_file(directory: String, name: String) -> String:
+	var path := directory.path_join(name)
+	return FileAccess.get_file_as_string(path) if FileAccess.file_exists(path) else ""
 
 
 ## Presses and lifts one finger at [param position], in window coordinates.
