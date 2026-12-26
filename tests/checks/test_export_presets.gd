@@ -191,6 +191,10 @@ func test_the_launcher_files_exist() -> void:
 	var splash: String = ProjectSettings.get_setting("application/boot_splash/image", "")
 	assert_eq(splash, "res://shared/icons/app/boot_splash.png")
 	assert_true(ResourceLoader.exists(splash), "the boot splash exists")
+	assert_true(
+		ProjectSettings.get_setting("rendering/textures/vram_compression/import_etc2_astc", false),
+		"the engine exports to Android only with ETC2 and ASTC"
+	)
 
 
 func test_the_export_plugin_removes_the_documented_permissions() -> void:

@@ -67,6 +67,7 @@ Project settings that belong to the platform:
 | --- | --- |
 | `rendering/renderer/rendering_method`, `rendering_method.mobile` | `gl_compatibility` ([ADR-0013](../adr/ADR-0013-screen-effects-and-renderer.md)) |
 | `rendering/viewport/hdr_2d` | false |
+| `rendering/textures/vram_compression/import_etc2_astc` | true. The engine refuses an Android export without it (observed in #59); the 2D images are imported lossless and do not use it |
 | `application/boot_splash/image`, `application/boot_splash/bg_color` | The [splash file](../product/store-and-ip.md#the-mark), `#0B0E1A` |
 | `display/window/handheld/orientation` | Portrait (1) |
 | `display/window/energy_saving/keep_screen_on` | false ([lifecycle](../architecture/game-lifecycle.md#keeping-the-screen-on)) |

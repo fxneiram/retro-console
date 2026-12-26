@@ -126,3 +126,4 @@ common/physics_interpolation=false
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 viewport/hdr_2d=false
+textures/vram_compression/import_etc2_astc=true
