@@ -237,6 +237,7 @@ Used on the desktop and in all automated tests. It shows nothing on the screen.
 
 | Property | Type | Default |
 | --- | --- | --- |
+| `status` | `ConsentStatus`: the status before this process's update, as the previous session left it; also read when the update fails | `UNKNOWN` |
 | `status_after_update`, `status_after_form`, `status_after_privacy` | `ConsentStatus` | `NOT_REQUIRED`, `OBTAINED`, `OBTAINED` |
 | `privacy_entry` | `bool` | true |
 | `outcomes` | `Dictionary[StringName, Outcome]`, from an operation to its outcome | empty: every operation succeeds |
