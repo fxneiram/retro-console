@@ -8,6 +8,10 @@ var show_succeeds := true
 var calls: Array[StringName] = []
 
 
+func begin() -> void:
+	calls.append(&"begin")
+
+
 func run_finished() -> bool:
 	calls.append(&"run_finished")
 	return allow_after_run

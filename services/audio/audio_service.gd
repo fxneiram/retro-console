@@ -77,9 +77,10 @@ func setup(settings: Settings, call_active: Callable = Callable()) -> void:
 	_call_timer.name = "CallCheck"
 	_call_timer.wait_time = CALL_CHECK_SECONDS
 	_call_timer.timeout.connect(_check_call)
+	# Starts when the timer enters the tree, so setup also works before App adds the
+	# service (step 6 of the initialization order).
+	_call_timer.autostart = _call_active.is_valid()
 	add_child(_call_timer)
-	if _call_active.is_valid():
-		_call_timer.start()
 
 
 ## A cue of the console.
