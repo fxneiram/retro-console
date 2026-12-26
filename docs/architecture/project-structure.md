@@ -179,7 +179,7 @@ class_name Languages
 const ACTIVE: Array[StringName] = [&"es"]      # the first is used when none matches
 ```
 
-- **Choosing.** `App` compares the language part of `OS.get_locale()` with the list, so `es_MX` gives `es`. Without a match, the first entry applies.
+- **Choosing.** `App` compares the language part of `OS.get_locale()` with the list, so `es_MX` gives `es`. Without a match, the first entry applies. The rule is the pure function `Languages.resolve(locale, choice, active)`, which a stored choice that is active overrides; `Languages.AUTO` is the stored value *auto* that `Settings` uses.
 - **One reader.** Only `App` reads the constant and passes it to `Settings` when it creates it. `Settings.languages` gives the list to `App` and `SettingsScreen`. A test creates `Settings` with another list and supplies it as one of the [services](component-responsibilities.md#services-supplied-by-a-test).
 - **Names of languages** are texts as well: `UI_LANG_ES` is "Español" in every column.
 
