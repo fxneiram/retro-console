@@ -21,7 +21,8 @@ const PATTERNS: Array[String] = [
 	"\\bcreate_timer\\b",
 	"\\bpaused\\b",
 	"\\bprocess_mode\\b",
-	"\\bEngine\\s*\\.",
+	# The interpolation fraction is allowed for drawing between steps (common rules).
+	"\\bEngine\\s*\\.(?!get_physics_interpolation_fraction\\b)",
 	"\\bProjectSettings\\b",
 	"\\bDisplayServer\\b",
 	"\\bTime\\s*\\.",
