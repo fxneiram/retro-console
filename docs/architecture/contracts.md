@@ -227,6 +227,9 @@ The full signatures are in the linked documents. These are the minimum semantics
 
 One suite receives each `GameDefinition` as a parameter and runs all tests without exceptions (FR-GAME-008). The instance is added to a `PAUSABLE` parent of 672 × 960, and an engine error fails the test by itself ([testing strategy](../testing/strategy.md#controlled-conditions)). *Driver*: each game's specification supplies a scripted input sequence, with a tick for each input, that ends a run with a given seed.
 
+- **Where.** `tests/contract/test_game_contract.gd` receives every line of `GameList` and two fake contract games in `tests/fakes/` (a *drag* and a *press* variant of one small game), which prove the suite before a real game exists. The driver of a game is `tests/games/<id>/driver.gd`; it extends `GameDriver` (`tests/games/game_driver.gd`), states the gesture and release option of the game's `GameTouch`, and gives the touches of each tick, recorded or computed from the snapshot of the previous tick.
+- **Observing actions.** The suite sees only signals and `debug_snapshot()`. CT-11 and CT-20 therefore compare the snapshot of every tick with a reference run that sends touches giving the expected actions: for CT-11 the same touch lifted before the tick at which the other run was frozen; for CT-20 no second finger, or, in a *press* game, a tap alone at the same tick and place. A *press* game uses the gesture PRESS without `report_release`.
+
 | ID | Precondition | Action | Expected |
 | --- | --- | --- | --- |
 | CT-01 | Game scene loaded | Instantiate | The root is a `MiniGame` and its size is 672 × 960 |

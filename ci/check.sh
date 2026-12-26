@@ -50,8 +50,9 @@ tests "3 tests" test_ --fixed-fps 60
 step "3b framework checks"
 ci/framework_check.sh || fail "3b framework checks"
 step "4 replays at other rates"
-tests "4 rate 30" rate_ --fixed-fps 30
-tests "4 rate 7" rate_ --fixed-fps 7
+# The engine consumes --fixed-fps, so the tests read the rate from FIXED_FPS.
+FIXED_FPS=30 tests "4 rate 30" rate_ --fixed-fps 30
+FIXED_FPS=7 tests "4 rate 7" rate_ --fixed-fps 7
 step "5 tests in real time"
 tests "5 real" real_
 

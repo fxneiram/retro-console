@@ -40,7 +40,7 @@ res://
 │   └── ads/                    ads_service.gd, ad_policy.gd, ad_provider.gd, ad_units.gd,
 │   │                           mock_ad_provider.gd, ad_mob_provider.gd
 ├── contract/                   mini_game.gd, game_context.gd, game_touch.gd, game_result.gd,
-│                               result_detail.gd, game_error.gd, game_definition.gd
+│                               result_detail.gd, game_error.gd, game_definition.gd, game_time.gd
 ├── ui/                         screen.gd, safe_column.gd, reusable controls
 ├── shared/                     read-only assets
 │   ├── theme/  fonts/  icons/  shaders/  sounds/  music/
@@ -52,7 +52,8 @@ res://
 ├── tests/                      only in the test app (#33)
 │   ├── gut_config.json, pre_run.gd, post_run.gd, support.gd
 │   ├── unit/  scene/  contract/  checks/  fakes/  device/
-│   └── games/<game_id>/        tests, driver.gd and replays.json of each game
+│   └── games/                  game_driver.gd, the base of every driver
+│       └── <game_id>/          tests, driver.gd and replays.json of each game
 ├── ci/                         .gdignore; versions and check scripts, see development/workflow.md
 ├── .github/workflows/          calls ci/
 ├── source_assets/              .gdignore; editable originals of images and sounds, store/, register.csv
