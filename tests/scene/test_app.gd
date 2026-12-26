@@ -159,3 +159,33 @@ func test_restart_after_removal_during_a_run() -> void:
 	assert_eq((entry.get_node(^"Row/Record/BestValue") as Label).text, "5")
 	assert_eq(second.settings.music_level, 3)
 	assert_null(AppRig.modal(again))
+
+
+## A tap in window pixels on the centre of [param control].
+func _tap(control: Control) -> void:
+	var centre := control.get_global_rect().get_center()
+	TestSupport.tap(control.get_viewport().get_final_transform() * centre)
+
+
+# App is ALWAYS, so the screens of a paused session are drawn and take taps
+# (docs/architecture/scene-architecture.md). Added after the phone showed a blank
+# screen in Ready (#52 follow-up): real taps open a game and press Play.
+func test_paused_session_screens_are_visible_and_take_taps() -> void:
+	var app: App = await _start(AppRig.fake_services())
+	assert_eq(app.process_mode, Node.PROCESS_MODE_ALWAYS)
+	assert_true(await _wait_for(func() -> bool: return (AppRig.top(app) as Screen).accepts_input))
+	_tap((AppRig.top(app) as LibraryScreen).entries()[0])
+	assert_true(await _wait_for(func() -> bool: return AppRig.top(app) is GameSession))
+	var session := AppRig.top(app) as GameSession
+	await _frames(30)
+	assert_true(get_tree().paused, "Ready keeps the tree paused")
+	var screen: ReadyScreen = null
+	for child in session.get_node(^"SessionScreen").get_children():
+		if child is ReadyScreen:
+			screen = child
+	assert_not_null(screen)
+	assert_eq(screen.modulate.a, 1.0, "the entrance motion has ended")
+	assert_true(screen.can_process())
+	_tap(screen.get_node(^"Actions/PlayButton"))
+	await _frames(2)
+	assert_ne(session.state, GameSession.State.READY, "a tap on Play starts the run")
