@@ -43,7 +43,7 @@ func snapshot() -> Dictionary                  # everything that affects rules o
 | Ticks to milliseconds, for display | `(ticks × 1000 + 30) / 60` |
 | Tick counted as number 0 | The first tick after `start()` |
 
-Specifications write a duration in ticks with the milliseconds in parentheses: *30 ticks (500 ms)*.
+Specifications write a duration in ticks with the milliseconds in parentheses: *30 ticks (500 ms)*. Both conversions are `GameTime.ticks_from_ms` and `GameTime.ms_from_ticks` in `contract/game_time.gd`, which every game may use (TC-RUL-06).
 
 `Timer` nodes, tweens, `_process` and `delta` are for decoration only.
 

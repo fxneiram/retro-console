@@ -105,9 +105,10 @@ Each game has `tests/games/<id>/replays.json` with at least three entries:
 | `score` | integer | Expected score |
 | `hash` | text | SHA-256 over `var_to_bytes(snapshot())` after every tick, in order |
 
-- At least one entry reaches the end of a run, and one reaches the highest difficulty.
+- At least one entry reaches the end of a run, and one reaches the highest difficulty. An entry ends at the latest with the tick after which the rules are over, because the scene calls `step` no more.
+- **Runner.** `tests/contract/test_replays.gd` reads the file of every game of `GameList` and of the fake contract games, by the paths of [contract tests](../architecture/contracts.md#contract-tests). `ReplayRunner` runs an entry on the rules alone. In the scene, `ReplayTouches` turns the recorded actions back into touches that the game's `GameTouch` turns into exactly those actions, which a test checks for every entry; the three pauses fall on ticks before which no finger is down, because a pause forgets a held finger on purpose.
 - A changed hash is a changed rule. The file is replaced only in the commit that changes the rule on purpose, and the message says why.
-- The replay at other frame rates is a second run of the scene replays only, with `--fixed-fps 30` (2 ticks per frame) and `--fixed-fps 7` (8 or more). The test asserts the number of ticks that a frame really had. Its files begin with `rate_` and run with `-gprefix=rate_`, so the normal run leaves them out.
+- The replay at other frame rates is a second run of the scene replays only, with `--fixed-fps 30` (2 ticks per frame) and `--fixed-fps 7` (8 or more). The test asserts the number of ticks that a frame really had. Its files begin with `rate_` and run with `-gprefix=rate_`, so the normal run leaves them out. The engine consumes `--fixed-fps`, so `ci/check.sh` passes the same rate in the environment variable `FIXED_FPS`. *Observed in #50:* with `--fixed-fps 7` frames have 8 or 9 ticks, so that option does not apply the limit of 8.
 - The test *500 ms frame runs 8 ticks* runs without `--fixed-fps`, because that option may change the limit. It blocks one frame with `OS.delay_msec(500)`. Its file begins with `real_`.
 
 ## What cannot be tested without a display
