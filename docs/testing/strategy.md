@@ -167,6 +167,8 @@ The limit of 16.7 ms falls inside the bucket `17ms` or below. A missed frame app
 
 Measured by the timings scene with `Time.get_ticks_usec()`, from the simulated tap to `RenderingServer.frame_post_draw` of the first frame that shows the target. A debug build is measured first; its times are normally longer. Only if a limit is exceeded, the same preset is exported as a release build and that value decides.
 
+*Set in #60:* the timings scene (`tests/device/timings.tscn`, runner `DeviceTimings`) opens a Shell with the real games and fake audio, ads and diagnostics, so no ad comes between a run and its result; a run is ended as its game would end it, with score 0. *Play again* and *Library* are timed from *Result*. A step is timed on the rules alone, over the steps of the game's replays, which include one that reaches the highest difficulty, repeated from the first entry until 10,000 are timed. The report is shown and written to `user://timings.txt`.
+
 | Action | Repetitions | Limit | If exceeded |
 | --- | --- | --- | --- |
 | Library to *Ready* | 20 for each game | 1,000 ms (H), NFR-PERF-003 | Reduce the assets of the game |

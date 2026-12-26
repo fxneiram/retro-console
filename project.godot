@@ -38,6 +38,7 @@ mediation/vungle=false
 
 config/name="Faxavi Retro Experience"
 run/main_scene="res://app/app.tscn"
+run/main_scene.device_tests="res://tests/device/device_menu.tscn"
 config/version="0.1.0"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/quit_on_go_back=false

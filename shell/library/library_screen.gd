@@ -24,7 +24,7 @@ func setup(games: Array[GameDefinition], records: Records, last_played: StringNa
 
 func _ready() -> void:
 	assert(_configured, "LibraryScreen needs setup() before add_child")
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_top_bar())
 	if _games.is_empty():

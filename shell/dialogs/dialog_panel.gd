@@ -22,7 +22,7 @@ func setup(message: String, confirm_key: StringName, cancel_key: StringName = &"
 
 func _ready() -> void:
 	assert(not _confirm_key.is_empty(), "DialogPanel needs setup() before add_child")
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var panel := PanelContainer.new()
 	panel.name = "Panel"

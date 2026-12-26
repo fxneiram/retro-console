@@ -73,7 +73,7 @@ Project settings that belong to the platform:
 | `display/window/energy_saving/keep_screen_on` | false ([lifecycle](../architecture/game-lifecycle.md#keeping-the-screen-on)) |
 | `input_devices/pointing/emulate_mouse_from_touch`, `emulate_touch_from_mouse` | true, true ([input](../architecture/contracts.md#rules-for-nodes)) |
 | `application/config/quit_on_go_back` | false |
-| `application/run/main_scene.device_tests` | The menu of the test app; set by #60 together with the menu, because a setting must not name a missing scene |
+| `application/run/main_scene.device_tests` | `res://tests/device/device_menu.tscn`, the menu of the test app; set by #60 together with the menu, because a setting must not name a missing scene |
 | AdMob, Android, *Enabled* and *App Id* (set by the plugin's page) | See below |
 
 **AdMob application ID.** The plugin offers one value for the project and none for each preset. Until the owner has an account it is the sample ID that Google publishes for tests. Afterwards it is the ID of the real app in every build, because the consent messages belong to it. This cannot show live ads: only the ad **unit** decides that, and `App` [selects it](../services/advertising.md#which-provider-and-which-identifier).

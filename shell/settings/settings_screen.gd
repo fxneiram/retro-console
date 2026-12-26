@@ -26,7 +26,7 @@ func setup(settings: Settings, show_privacy_options: bool) -> void:
 
 func _ready() -> void:
 	assert(_configured, "SettingsScreen needs setup() before add_child")
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(ShellLayout.top_bar(&"UI_SETTINGS", "res://shared/icons/close.png", _on_close))
 	var items := ShellLayout.scrolling_list(self)
