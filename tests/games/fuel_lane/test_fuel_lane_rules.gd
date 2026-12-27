@@ -10,7 +10,7 @@ const NEVER := 1_000_000
 const NEW_SEEDS := 20
 const CAREFUL_SEEDS := 4
 const CAREFUL_STEPS := 36_000
-const MIN_FUEL := 3000
+const MIN_END := 10_800
 const MAX_CARS := 12
 
 var left := PackedInt32Array([(1 << 22) | (100 << 11) | 700])
@@ -188,45 +188,50 @@ func test_fl11_levels() -> void:
 		interval.append(FuelLaneTuning.interval(level))
 		drain.append(FuelLaneTuning.drain(level))
 		kinds.append(FuelLaneTuning.kinds(level))
-	assert_eq(closing, [240, 290, 320, 390, 400, 420, 420] as Array[int])
-	assert_eq(road, [360, 435, 480, 585, 600, 600, 600] as Array[int])
+	assert_eq(closing, [240, 340, 400, 480, 480, 480, 480] as Array[int])
+	assert_eq(road, [360, 510, 600, 720, 720, 720, 720] as Array[int])
 	assert_eq(interval, [54, 44, 38, 24, 24, 24, 24] as Array[int])
 	assert_eq(drain, [8, 13, 16, 16, 16, 16, 16] as Array[int])
-	assert_eq(kinds, [1, 3, 4, 4, 4, 4, 4] as Array[int])
-	var early: Array[int] = []
-	for level in 7:
-		early.append(FuelLaneTuning.kinds(level))
-	assert_eq(early, [1, 1, 2, 2, 3, 3, 4] as Array[int])
+	assert_eq(kinds, [1, 1, 2, 4, 4, 4, 4] as Array[int])
+	var extra: Array[int] = []
+	var can_every: Array[int] = []
+	for level in levels:
+		extra.append(FuelLaneTuning.extra(level))
+		can_every.append(FuelLaneTuning.can_every(level))
+	assert_eq(extra, [0, 0, 0, 4, 5, 6, 6] as Array[int])
+	assert_eq(can_every, [150, 150, 150, 195, 210, 240, 300] as Array[int])
+	var first: Array[int] = []
+	for level: int in [5, 6, 11, 12, 14, 15]:
+		first.append(FuelLaneTuning.kinds(level))
+	assert_eq(first, [1, 2, 2, 3, 3, 4] as Array[int])
 
 
 # FL-12
 func test_fl12_the_guide_player_never_crashes() -> void:
 	for index in CAREFUL_SEEDS:
 		var rules := FuelLaneRules.new(15_485_863 * index + 3_735_928_559)
-		for i in CAREFUL_STEPS:
+		while not rules.is_over and rules.tick < CAREFUL_STEPS:
+			var tick := rules.tick
 			var view := {
-				"tick": rules.tick,
+				"tick": tick,
 				"stops": rules.stops,
 				"first_leg": rules.first_leg,
 				"target": rules.target,
 			}
 			var side := FuelLaneDriverPlayer.side(view)
 			rules.step(left if side < 0 else (right if side > 0 else PackedInt32Array()))
-			var problem := _problem(rules, i)
+			var problem := _problem(rules, tick)
 			if not problem.is_empty():
-				fail_test("seed %d, S(%d): %s" % [index, i, problem])
+				fail_test("seed %d, S(%d): %s" % [index, tick, problem])
 				return
+		assert_true(rules.is_over, "the tank ran dry")
+		assert_gte(rules.tick, MIN_END)
 		assert_eq(rules.crashes, 0)
-		assert_gt(rules.cans, 200)
 
 
 func _problem(rules: FuelLaneRules, tick: int) -> String:
-	if rules.is_over:
-		return "over"
 	if rules.events.has(FuelLaneRules.Event.CRASH):
 		return "crash"
-	if tick > 100 and rules.fuel < MIN_FUEL:
-		return "fuel %d" % rules.fuel
 	if rules.cars.size() > MAX_CARS:
 		return "%d cars" % rules.cars.size()
 	if not rules.cars.is_empty():

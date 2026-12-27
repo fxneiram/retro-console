@@ -29,6 +29,7 @@ var _rules: FuelLaneRules
 var _reduced := false
 var _previous_x := 0
 var _previous_tick := 0
+var _previous_distance := 0
 var _fraction := 1.0
 ## Places of collected cans: x and y in units, and ticks left.
 var _collected: Array[Vector3] = []
@@ -46,6 +47,7 @@ func show_rules(rules: FuelLaneRules, reduced_motion: bool) -> void:
 func keep_previous() -> void:
 	_previous_x = _rules.x
 	_previous_tick = _rules.tick
+	_previous_distance = _rules.distance
 
 
 func advance(reduced_motion: bool, stopped: bool) -> void:
@@ -89,9 +91,8 @@ func _draw() -> void:
 	var line := _colour(&"line")
 	draw_rect(Rect2(LEFT_EDGE - EDGE / 2.0, 0, EDGE, size.y), line)
 	draw_rect(Rect2(RIGHT_EDGE, 0, EDGE, size.y), line)
-	var moment := lerpf(_previous_tick, _rules.tick, _fraction)
 	if shows_lane_marks():
-		var travelled := moment * FuelLaneTuning.road_speed(0) / SUB
+		var travelled := lerpf(_previous_distance, _rules.distance, _fraction) / SUB
 		for lane in range(1, FuelLaneTuning.LANES):
 			var x := (FuelLaneTuning.ROAD_LEFT + FuelLaneTuning.LANE_WIDTH * lane) / SUB
 			var y := fmod(travelled, DASH_EVERY) - DASH_EVERY
