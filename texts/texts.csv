@@ -74,3 +74,8 @@ NEON_DODGE_LIVES,Vidas
 NEON_DODGE_TIME,Tiempo
 NEON_DODGE_DISCS,Discos
 NEON_DODGE_BEST_STREAK,Mejor racha
+KITE_GATES_GENRE,Vuelo
+KITE_GATES_GOAL,Pasa la cometa por todas las compuertas que puedas sin tocar nada.
+KITE_GATES_CONTROLS,Toca para elevar la cometa; si no tocas, cae.
+KITE_GATES_TIME,Tiempo de vuelo
+KITE_GATES_FLAPS,Toques

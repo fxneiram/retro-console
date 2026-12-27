@@ -9,4 +9,5 @@ const DEFINITION_PATHS: Array[String] = [
 	"res://games/pixel_runner/definition.tres",
 	"res://games/number_merge/definition.tres",
 	"res://games/neon_dodge/definition.tres",
+	"res://games/kite_gates/definition.tres",
 ]

@@ -224,7 +224,34 @@ def neon_dodge() -> list:
     return cells
 
 
+def kite_gates() -> list:
+    """The kite with its cross between the two blocks of a gate; ceiling and ground."""
+    cells = [[SURFACE] * GRID for _ in range(GRID)]
+    for x in range(GRID):
+        cells[6][x] = LINE
+        cells[53][x] = LINE
+    # Gate blocks on the right, with the gap between rows 22 and 38.
+    for (y0, y1) in ((7, 22), (38, 53)):
+        for y in range(y0, y1):
+            for x in range(36, 48):
+                if x in (36, 47) or y in (y0, y1 - 1):
+                    cells[y][x] = DANGER
+    # Kite: a diamond 14 wide and 16 high around (20, 30), with a dark cross.
+    for y in range(GRID):
+        for x in range(GRID):
+            if abs(x - 20) / 7.0 + abs(y - 30) / 8.0 <= 1.0:
+                cells[y][x] = CYAN
+    for y in range(24, 37):
+        cells[y][20] = INK
+    for x in range(15, 26):
+        cells[30][x] = INK
+    for i, (x, y) in enumerate(((16, 40), (13, 43), (10, 46))):
+        square(cells, x, y, 2, TEXT)
+    return cells
+
+
 ICONS = {
+    "kite_gates": kite_gates,
     "neon_dodge": neon_dodge,
     "reflex_grid": reflex_grid,
     "memory_grid": memory_grid,
