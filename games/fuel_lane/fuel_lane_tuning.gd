@@ -39,6 +39,11 @@ const FIRST_CAR := 60
 const BREAK_AFTER_CRASH := 60
 const FIRST_CAN := 75
 const CAN_EVERY := 150
+## The level at which the speed stops rising; fuel and cars grow harder after it.
+const TOP_LEVEL := 12
+const LATEST_CAN_EVERY := 300
+const CAN_EVERY_STEP := 15
+const MAX_EXTRA := 6
 const BONUS_EVERY := 600
 const LEG := 90
 const MOVE := 8
@@ -51,9 +56,10 @@ const CAN_POINTS := 25
 const BONUS_POINTS := 50
 const METRE := 60 * SUB
 
-## Each kind of car joins two levels after the one before: cruiser at 0, switcher at
-## 2, braker at 4, weaver at 6.
-const LEVELS_PER_KIND := 2
+## The first level of the switcher, braker and weaver; the cruiser is there from 0.
+const SWITCHER_FROM := 6
+const BRAKER_FROM := 12
+const WEAVER_FROM := 15
 
 
 static func level(tick: int) -> int:
@@ -61,11 +67,11 @@ static func level(tick: int) -> int:
 
 
 static func closing(level_now: int) -> int:
-	return mini(240 + 10 * level_now, 420)
+	return mini(240 + 20 * level_now, 480)
 
 
 static func road_speed(level_now: int) -> int:
-	return mini(360 + 15 * level_now, 600)
+	return mini(360 + 30 * level_now, 720)
 
 
 static func interval(level_now: int) -> int:
@@ -77,7 +83,25 @@ static func drain(level_now: int) -> int:
 
 
 static func kinds(level_now: int) -> int:
-	return mini(level_now / LEVELS_PER_KIND + 1, 4)
+	if level_now >= WEAVER_FROM:
+		return 4
+	if level_now >= BRAKER_FROM:
+		return 3
+	if level_now >= SWITCHER_FROM:
+		return 2
+	return 1
+
+
+## Extra draws that give a car with character, from the level after the top speed.
+static func extra(level_now: int) -> int:
+	return clampi(level_now - TOP_LEVEL + 1, 0, MAX_EXTRA)
+
+
+## Steps between two ordinary cans: CAN_EVERY up to the top speed, then longer.
+static func can_every(level_now: int) -> int:
+	if level_now <= TOP_LEVEL:
+		return CAN_EVERY
+	return mini(CAN_EVERY + CAN_EVERY_STEP * (level_now - TOP_LEVEL), LATEST_CAN_EVERY)
 
 
 ## The centre of [param lane] in subunits.

@@ -296,14 +296,17 @@ func _upkeep(level_now: int) -> void:
 		next_car = tick + FuelLaneTuning.interval(level_now)
 	if tick == next_can:
 		_make_can(level_now, false)
-		next_can = tick + FuelLaneTuning.CAN_EVERY
+		next_can = tick + FuelLaneTuning.can_every(level_now)
 	if tick % FuelLaneTuning.BONUS_EVERY == FuelLaneTuning.BONUS_EVERY / 2:
 		_make_can(level_now, true)
 
 
 func _make_car(level_now: int) -> void:
 	var closing := FuelLaneTuning.closing(level_now)
-	var kind := _rng.randi_range(0, FuelLaneTuning.kinds(level_now) - 1)
+	var kinds := FuelLaneTuning.kinds(level_now)
+	var kind := _rng.randi_range(0, kinds + FuelLaneTuning.extra(level_now) - 1)
+	if kind >= kinds:
+		kind = 1 + (kind - kinds) % (kinds - 1)
 	var choices := permitted_choices(kind, closing)
 	if choices.is_empty():
 		kind = Kind.CRUISER

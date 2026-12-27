@@ -38,9 +38,9 @@ All other objects move down the screen at the **closing speed** `closing(L)` of 
 | Kind | From level | Hit area | Behaviour |
 | --- | --- | --- | --- |
 | **Cruiser** | 0 | 48 × 80 u | Stays in its lane |
-| **Switcher** | 2 | 48 × 80 u | Shows its turn signal from the start; when its centre reaches y = 320 u it moves 5 u per step to the neighbour lane on the signalled side (24 steps) |
-| **Braker** | 4 | 48 × 80 u | Shows its brake lights from y = 120 u; from y = 240 u it closes 180 u/s faster |
-| **Weaver** | 6 | 48 × 80 u | Moves between its lane and a neighbour: in every period of 60 steps of its age it is on one side, alternating, moving 5 u per step |
+| **Switcher** | 6 | 48 × 80 u | Shows its turn signal from the start; when its centre reaches y = 320 u it moves 5 u per step to the neighbour lane on the signalled side (24 steps) |
+| **Braker** | 12 | 48 × 80 u | Shows its brake lights from y = 120 u; from y = 240 u it closes 180 u/s faster |
+| **Weaver** | 15 | 48 × 80 u | Moves between its lane and a neighbour: in every period of 60 steps of its age it is on one side, alternating, moving 5 u per step |
 | **Can** | 0 | 40 × 40 u | Collected on touch |
 | **Bonus can** | 0 | 40 × 40 u | Collected on touch; more points |
 
@@ -57,7 +57,7 @@ As in [Neon Dodge](neon-dodge.md#the-guide-why-there-is-always-a-way), the rules
 - **Fair by construction:** a player who follows the guide, pressing at the beginning of each of its moves, is never hit and collects every ordinary can.
 - **The way is shown:** the cans lie on the guide. Who follows them follows the guide.
 - **There is always a permitted lane:** the guide occupies at most two lanes at once, and only while it moves. A cruiser in either of the farthest lanes is always permitted; see [random generation](#random-generation) for the case when the drawn kind has no permitted lane.
-- **Fuel is enough:** at the highest drain, 16 units a step, an ordinary can every 150 steps brings 3,000 against 2,400 used.
+- **Fuel runs out late, sooner for the careful:** up to level 14 the ordinary cans bring more fuel than the drain uses; after it they come further apart and no longer do (see [difficulty](#difficulty)). The guide still keeps every car avoidable; what ends a careful run is the tank, and the bonus cans away from the guide buy time.
 
 ### Order of a step
 
@@ -68,7 +68,7 @@ As in [Neon Dodge](neon-dodge.md#the-guide-why-there-is-always-a-way), the rules
 3. **Crash** check against all cars; if one is hit, the crash happens.
 4. **Cans:** collected, or removed when they have left.
 5. **End:** if the fuel is 0 or less, the run is over: stop.
-6. **Upkeep:** remove cars that have left; plan the guide's stops; make a car if `tick` = `next_car`; make a can if `tick` = `next_can`; make a bonus can when `tick mod 600` = 300.
+6. **Upkeep:** remove cars that have left; plan the guide's stops; make a car if `tick` = `next_car`; make a can if `tick` = `next_can`, then `next_can` = `tick` + `can_every(L)`; make a bonus can when `tick mod 600` = 300.
 7. **Score;** `tick` + 1.
 
 The first car is made in step 60, the first can in step 75.
@@ -126,32 +126,41 @@ The status shows `FUEL_LANE_FUEL` with the fuel as a whole percentage, `fuel × 
 
 ## Difficulty
 
-**[8]** `L = tick / 600`: one level each 10 s. An object keeps the values of the level at which it was made.
+**[8]** `L = tick / 600`: one level each 10 s. An object keeps the values of the level at which it was made. Owner decision after the device test, 2026-12-27 (#96): the run has **three phases**.
+
+1. **Speed, levels 0 to 12 (2 min).** The speed starts as before and rises a little every 10 s, until the road moves twice as fast. Fuel is plentiful. Only cruisers at first; switchers from level 6 (1 min).
+2. **Character and scarcity, from level 12.** The speed stays at its top. Brakers join at level 12, weavers at 15, and cars with character become more frequent. Ordinary cans come further apart.
+3. **Not enough fuel, from about level 15.** The ordinary cans no longer cover the drain. A player who only follows the guide runs dry after about 3 min 10 s; the bonus cans, away from the guide, are the way to last longer.
 
 | Name | Unit | Level 0 | Rule | Limit | Reached at |
 | --- | --- | --- | --- | --- | --- |
-| `closing` | u/s | 240 | `min(240 + 10 × L, 420)` | 420 | 18 |
-| `road_speed` | u/s | 360 | `min(360 + 15 × L, 600)` | 600 | 16 |
+| `closing` | u/s | 240 | `min(240 + 20 × L, 480)` | 480 | 12 |
+| `road_speed` | u/s | 360 | `min(360 + 30 × L, 720)` | 720 | 12 |
 | `interval` | steps | 54 (900 ms) | `max(54 − 2 × L, 24)` | 24 (400 ms) | 15 |
 | `drain` | units per step | 8 | `8 + min(L, 8)` | 16 | 8 |
-| `kinds` | count | 1 | Kinds with *from level* ≤ L: 1, 1, 2, 2, 3, 3, 4 | 4 | 6 |
+| `kinds` | count | 1 | Kinds with *from level* ≤ L: 1 below 6, 2 below 12, 3 below 15, then 4 | 4 | 15 |
+| `extra` | draws | 0 | `clamp(L − 11, 0, 6)`: draws that always give a car with character | 6 | 17 |
+| `can_every` | steps | 150 (2.5 s) | 150 up to level 12, then `min(150 + 15 × (L − 12), 300)` | 300 (5 s) | 22 |
 
-| Level | Begins at | Closing | Interval | Drain | Full tank lasts | Kinds |
-| --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 s | 240 | 54 | 8 | 15 s | 1 |
-| 5 | 50 s | 290 | 44 | 13 | 9.2 s | 3 |
-| 10 | 100 s | 340 | 34 | 16 | 7.5 s | 4 |
-| 18 and later | 180 s | 420 | 24 | 16 | 7.5 s | 4 |
+| Level | Begins at | Closing | Road | Interval | Drain | Can every | Kinds | Cruisers among cars |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0 s | 240 | 360 | 54 | 8 | 150 | 1 | All |
+| 6 | 60 s | 360 | 540 | 42 | 14 | 150 | 2 | 1 in 2 |
+| 12 | 120 s | 480 | 720 | 30 | 16 | 150 | 3 | 1 in 4 |
+| 15 | 150 s | 480 | 720 | 24 | 16 | 195 | 4 | 1 in 8 |
+| 17 | 170 s | 480 | 720 | 24 | 16 | 225 | 4 | 1 in 10 |
+| 22 and later | 220 s | 480 | 720 | 24 | 16 | 300 | 4 | 1 in 10 |
 
-- **Shortest time to react,** at the limit: a car is in sight for 1.9 s before it reaches the player's car; a switcher's move begins 0.95 s before, with its signal shown from the start; a braker shows its lights 1.1 s before and speeds up 0.8 s before. A lane change takes 133 ms.
-- Constants without a level, in `fuel_lane_tuning.gd` with the tables above: `FUEL_MAX` 7,200, `CAN_FUEL` 3,000, `CRASH_FUEL` 2,400, `FIRST_CAR` 60, `BREAK_AFTER_CRASH` 60, `FIRST_CAN` 75, `CAN_EVERY` 150, `BONUS_EVERY` 600, `LEG` 90, `MOVE` 8, `MARGIN` 24, `PLAN_AHEAD` 600, `END_TICKS` 30, and the values of [the car](#the-players-car) and [the objects](#objects-on-the-road).
+- **Fuel balance:** an ordinary can brings 3,000 units. Up to level 14 they bring more than the drain uses: at level 12, 20 units a step against 16. At level 15, 15.4 against 16, and at the limit 10. A bonus can adds 5 units a step on average.
+- **Shortest time to react,** at the limit: a car is in sight for 1.6 s before it reaches the player's car; a switcher's move begins 0.83 s before, with its signal shown from the start; a braker shows its lights 0.98 s before and speeds up 0.73 s before. A lane change takes 133 ms.
+- Constants without a level, in `fuel_lane_tuning.gd` with the tables above: `FUEL_MAX` 7,200, `CAN_FUEL` 3,000, `CRASH_FUEL` 2,400, `FIRST_CAR` 60, `BREAK_AFTER_CRASH` 60, `FIRST_CAN` 75, `CAN_EVERY` 150, `TOP_LEVEL` 12, `CAN_EVERY_STEP` 15, `LATEST_CAN_EVERY` 300, `MAX_EXTRA` 6, `BONUS_EVERY` 600, `LEG` 90, `MOVE` 8, `MARGIN` 24, `PLAN_AHEAD` 600, `END_TICKS` 30, and the values of [the car](#the-players-car) and [the objects](#objects-on-the-road).
 
 ## Random generation
 
 **[9]** Three kinds of draws share the one generator, in this order within a step:
 
 1. **Stops,** in `_init` and every upkeep: while (index of the last planned stop + 1) × 90 < `tick` + 600, draw one more among the same lane and its neighbours, in rising order. Stop 0 is lane 1.
-2. **Car,** when due: kind `randi_range(0, kinds(L) − 1)`; then one index into its permitted choices, listed by lane, then side (left before right). A cruiser or braker has one choice per lane; a switcher or weaver one per side that exists. If the drawn kind has no permitted choice, the car becomes a cruiser and the index is drawn among the permitted lanes of a cruiser.
+2. **Car,** when due: `k = randi_range(0, kinds(L) + extra(L) − 1)`; if `k ≥ kinds(L)` the kind is `1 + (k − kinds(L)) mod (kinds(L) − 1)`, a kind other than the cruiser, otherwise `k`; then one index into its permitted choices, listed by lane, then side (left before right). A cruiser or braker has one choice per lane; a switcher or weaver one per side that exists. If the drawn kind has no permitted choice, the car becomes a cruiser and the index is drawn among the permitted lanes of a cruiser.
 3. **Bonus can,** when due: one index into the lanes whose centre is at least 120 u from the guide when it arrives. An ordinary can needs no draw: it goes into the lane nearest to the guide at its arrival.
 
 The arrival of a can is the first step in which its centre is at or below 800 u. The guide never depends on the player; the cars do not either. The same seed and the same presses give the same run.
@@ -189,13 +198,13 @@ The arrival of a can is the first step in which its centre is at or below 800 u.
 | Event | Full | Reduced motion |
 | --- | --- | --- |
 | Movement of cars and road | Drawn between the last two steps ([interpolation](common-rules.md#pause-slow-frames-and-other-rates)) | Same; it belongs to the rules |
-| Lane marks | Move with the road | Not drawn |
+| Lane marks | Move with the distance driven | Not drawn |
 | Can collected | A plus of 40 u at its place that fades out over 12 ticks | It stays for 12 ticks, then a cut |
 | Crash | The cars disappear at once; the cross stays for 30 ticks | Same |
 
 No particles, no shake, no blinking: warnings are steady.
 
-**Flashing [NFR-ACC-005], worst case.** Warnings never blink. Lane marks pass a place 6.25 times a second at the limit, but they are thin and cover less than 2 % of the playfield, and they are not drawn with reduced motion. Cars are outlines, not filled.
+**Flashing [NFR-ACC-005], worst case.** Warnings never blink. Lane marks move with the distance driven, so the rising speed is seen; they pass a place 7.5 times a second at the limit, but they are thin and cover less than 2 % of the playfield, and they are not drawn with reduced motion. Cars are outlines, not filled.
 
 **Sound [17]**
 
@@ -289,8 +298,8 @@ FuelLane               Control, 672 × 960, extends MiniGame; owns rules and Gam
 | FL-08 | A braker in lane 1 | No press | Its centre is at 240 u in S(75) and moves 7 u per step after it; crash in S(144) |
 | FL-09 | A weaver in lane 1 with side right | Read its positions for 200 steps | In lane 1 up to S(59); 5 u to the right in S(60); in lane 2 from S(83) to S(119); 5 u back in S(120); in lane 1 again from S(143) |
 | FL-10 | A can in lane 1, made in S(0) with closing 240, fuel 3,000 | No press | Collected in S(201): fuel 3,000 − 202 × 8 + 3,000 = 4,384; 25 points more than without it |
-| FL-11 | Values at levels 0, 5, 8, 15, 16, 18, 1,018 | Read the functions | Closing 240, 290, 320, 390, 400, 420, 420; road 360, 435, 480, 585, 600, 600, 600; interval 54, 44, 38, 24, 24, 24, 24; drain 8, 13, 16, 16, 16, 16, 16 |
-| FL-12 | 200 seeds, the [driver's player](#driver) | 36,000 steps | No crash; fuel never below 3,000 after the first 100 steps; every car outside the guide's area; at most 12 cars |
+| FL-11 | Values at levels 0, 5, 8, 15, 16, 18, 1,018 | Read the functions | Closing 240, 340, 400, 480, 480, 480, 480; road 360, 510, 600, 720, 720, 720, 720; interval 54, 44, 38, 24, 24, 24, 24; drain 8, 13, 16, 16, 16, 16, 16; kinds 1, 1, 2, 4, 4, 4, 4; extra 0, 0, 0, 4, 5, 6, 6; can every 150, 150, 150, 195, 210, 240, 300 |
+| FL-12 | 200 seeds, the [driver's player](#driver) | Until the end | No crash; every car outside the guide's area; at most 12 cars; the run ends by an empty tank, not before S(10,800) (3 min) |
 | FL-13 | One crash left: fuel 2,000, a cruiser in lane 1 | No press | Over in S(196), the step of the crash; `tick` stays 196 |
 | FL-14 | 1,204 m of distance, 29 cans and 2 bonus cans, 2 crashes | Build the details | `1204 m`, `31`, `2` |
 | FL-15 | The scene, with the driver | Run to the end | `finished` 30 ticks after `is_over`, once |
@@ -311,7 +320,7 @@ Driving up a road and avoiding slower cars, with fuel to collect, is a general i
 
 **Calculated, 2026-12-26,** by a throwaway program outside the repository that follows these rules, with another random generator than Godot.
 
-- **Fairness:** the driver's player, without its limit, drove 100 seeds for 36,000 steps (10 minutes) without a crash or an empty tank, and every car had at least one permitted choice. In 40 of these runs its fuel never fell below 4,640 units (64 %) after the first 100 steps, and at most 8 cars were present at once.
+- **Fairness,** with the three phases of #96: the driver's player, without its limit, drove 40 seeds without a crash until its tank was empty, after 11,501 or 11,502 steps (3 min 12 s); every car had at least two permitted choices.
 - **No press:** median 15 s, at most 48 s in 200 runs.
 
 **To decide with real players:** the drain at the limit, the length of a lane change, whether the warnings are read in time, and how often the bonus can tempts. A change before release is free ([rule](common-rules.md#difficulty)), with FL-12 run again.
