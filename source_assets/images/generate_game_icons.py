@@ -282,7 +282,37 @@ def fuel_lane() -> list:
     return cells
 
 
+def double_slide() -> list:
+    """A 2 x 2 corner of the board: two outlined tiles side by side with an arrow from
+    one to the other, and a filled tile below."""
+    cells = [[SURFACE] * GRID for _ in range(GRID)]
+    for (x0, y0) in ((8, 8), (34, 8)):
+        for y in range(y0, y0 + 18):
+            for x in range(x0, x0 + 18):
+                if x in (x0, x0 + 1, x0 + 16, x0 + 17) or y in (y0, y0 + 1, y0 + 16, y0 + 17):
+                    cells[y][x] = CYAN
+    # Arrow from the left tile towards the right one.
+    for x in range(18, 33):
+        cells[16][x] = LINE
+        cells[17][x] = LINE
+    for i in range(5):
+        for dy in (0, 1):
+            cells[16 - i + dy][32 - i] = LINE
+            cells[17 + i - dy][32 - i] = LINE
+    # A filled tile below the right one.
+    for y in range(34, 52):
+        for x in range(34, 52):
+            cells[y][x] = GOOD
+    # Empty cells as thin outlines.
+    for y in range(34, 52):
+        for x in range(8, 26):
+            if x in (8, 25) or y in (34, 51):
+                cells[y][x] = LINE
+    return cells
+
+
 ICONS = {
+    "double_slide": double_slide,
     "fuel_lane": fuel_lane,
     "kite_gates": kite_gates,
     "neon_dodge": neon_dodge,

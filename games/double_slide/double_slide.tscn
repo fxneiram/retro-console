@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://games/double_slide/double_slide.gd" id="1_ds"]
+[ext_resource type="Script" path="res://games/double_slide/double_slide_board.gd" id="2_ds"]
+
+[node name="DoubleSlide" type="Control"]
+custom_minimum_size = Vector2(672, 960)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 672.0
+offset_bottom = 960.0
+script = ExtResource("1_ds")
+
+[node name="Board" type="Control" parent="."]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_ds")

@@ -9,6 +9,7 @@ const LIBRARY_ORDER: Array[StringName] = [
 	&"neon_dodge",
 	&"kite_gates",
 	&"fuel_lane",
+	&"double_slide",
 ]
 const SCENE := "res://tests/checks/fixtures/scene_fixture.tscn"
 const TEXTS := "res://texts/texts.csv"

@@ -45,3 +45,6 @@ games/kite_gates/icon.png,Kite Gates icon,generate_game_icons.py,generated,sourc
 games/kite_gates/sounds/flap.wav,Sound flap of Kite Gates,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
 games/fuel_lane/icon.png,Fuel Lane icon,generate_game_icons.py,generated,source_assets/images/generate_game_icons.py,Python 3.13,own,,,2026-12-26 Claude
 games/fuel_lane/sounds/steer.wav,Sound steer of Fuel Lane,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
+games/double_slide/icon.png,Double Slide icon,generate_game_icons.py,generated,source_assets/images/generate_game_icons.py,Python 3.13,own,,,2026-12-26 Claude
+games/double_slide/sounds/slide.wav,Sound slide of Double Slide,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
+games/double_slide/sounds/merge.wav,Sound merge of Double Slide,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
