@@ -86,3 +86,8 @@ FUEL_LANE_FUEL,Combustible
 FUEL_LANE_DISTANCE,Distancia
 FUEL_LANE_CANS,Bidones
 FUEL_LANE_CRASHES,Choques
+DOUBLE_SLIDE_GENRE,Rompecabezas
+DOUBLE_SLIDE_GOAL,Junta fichas iguales para doblar su valor hasta que el tablero se llene.
+DOUBLE_SLIDE_CONTROLS,Desliza en cualquier dirección: todas las fichas se mueven a la vez.
+DOUBLE_SLIDE_BEST,Ficha mayor
+DOUBLE_SLIDE_MOVES,Movimientos

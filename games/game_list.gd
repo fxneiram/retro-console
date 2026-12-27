@@ -11,4 +11,5 @@ const DEFINITION_PATHS: Array[String] = [
 	"res://games/neon_dodge/definition.tres",
 	"res://games/kite_gates/definition.tres",
 	"res://games/fuel_lane/definition.tres",
+	"res://games/double_slide/definition.tres",
 ]

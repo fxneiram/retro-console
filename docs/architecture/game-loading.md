@@ -24,7 +24,7 @@ func find(id: StringName) -> GameDefinition           # null if unknown
 func rejected() -> Array[GameError]                   # code registry_entry, one per excluded entry
 ```
 
-The library order is Reflex Grid, Memory Grid, Pixel Runner, Number Merge, Neon Dodge, Kite Gates, Fuel Lane (the last two added by the owner on 2026-12-26, #83).
+The library order is Reflex Grid, Memory Grid, Pixel Runner, Number Merge, Neon Dodge, Kite Gates, Fuel Lane, Double Slide (the last three added by the owner on 2026-12-26, #83).
 
 `load_definitions` treats every path in turn:
 
