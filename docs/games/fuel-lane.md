@@ -118,7 +118,7 @@ A crash takes no points; the fuel is the price.
 
 | Key | Value | Rule |
 | --- | --- | --- |
-| `FUEL_LANE_DISTANCE` | `1,204 m` | `metres`, with the thousands separator of the text |
+| `FUEL_LANE_DISTANCE` | `1204 m` | `metres` and `m`, without a separator, as [data models](../architecture/data-models.md#gameresult-and-resultdetail-refcounted) ask |
 | `FUEL_LANE_CANS` | `31` | Cans of both kinds |
 | `FUEL_LANE_CRASHES` | `2` | Crashes |
 
@@ -177,12 +177,12 @@ The arrival of a can is the first step in which its centre is at or below 800 u.
 | Turn signal | A filled triangle of 16 u on the signalled side of a switcher, steady | `amber` |
 | Brake lights | Two squares of 12 u at the top corners of a braker | `amber` |
 | Weaver | Two small chevrons on its roof pointing to both sides | `amber` |
-| Can | Square of 40 u with a handle of 16 × 8 u on top | `good`, `ink` |
-| Bonus can | The same with a plus of 16 u inside | `good`, `ink` |
+| Can | A drum seen from above: a circle of 40 u with a plus of 20 u inside, the shape of [collected things](../design/visual-system.md) | `good`, `ink` |
+| Bonus can | The same with a ring of 4 u at a distance of 6 u around it | `good`, `ink` |
 | Crash | A diagonal cross of 72 u with lines of 8 u over the player's car | `danger` |
 
 - Every drawing of a car is larger than its hit area, so contact is never counted where nothing is seen to touch.
-- **Without colour [NFR-ACC-004]:** in greyscale the player's car is solid, other cars are empty boxes, warnings are solid marks on them, cans are solid squares with a handle. The meaning of a warning lies in its shape and place: triangle on a side, squares at the top, chevrons on the roof.
+- **Without colour [NFR-ACC-004]:** in greyscale the player's car is solid, other cars are empty boxes, warnings are solid marks on them, cans are solid circles with a plus, the bonus can with a ring. The meaning of a warning lies in its shape and place: triangle on a side, squares at the top, chevrons on the roof.
 
 **Animations [16]**
 
@@ -240,7 +240,7 @@ FuelLane               Control, 672 × 960, extends MiniGame; owns rules and Gam
 | `id`, `title` | `fuel_lane`, Fuel Lane |
 | `scene_path` | `res://games/fuel_lane/fuel_lane.tscn` |
 | `sound_cues` | `steer`, `good`, `bad`, `warning` |
-| `icon` | Road edges and a dashed lane line in `line`; the player's car in `cyan`; a can in `good` ahead of it; a car in `danger` in the other lane |
+| `icon` | Road edges and a dashed lane line in `line`; the player's car in `cyan`; a can, a circle in `good`, ahead of it; a car in `danger` in the other lane |
 
 | Key | Spanish (MVP) | English |
 | --- | --- | --- |
@@ -281,18 +281,18 @@ FuelLane               Control, 672 × 960, extends MiniGame; owns rules and Gam
 | --- | --- | --- | --- |
 | FL-01 | New rules, 200 seeds | Read them | Lane 1, fuel 7,200, no car; after 61 steps one car of kind cruiser, made in S(60); after 76 steps one can |
 | FL-02 | No cars, no cans | Press right in S(0) | x = 291, 306, 321 … 396 u after S(0) to S(7); target 2 |
-| FL-03 | As FL-02 | Press left in S(0) and S(1) | Target 0; x reaches 156 u after S(15) |
-| FL-04 | No cars, no cans | No press | Fuel 7,200 − 8 × 600 after S(599); over in S(866) |
+| FL-03 | As FL-02 | Press right in S(0) and S(1) | Target 3; x reaches 516 u after S(15) |
+| FL-04 | No cars, no cans, also none made | No press | Fuel 7,200 − 8 × 600 after S(599); over in S(866) |
 | FL-05 | A cruiser in lane 1 | No press | Crash in S(196): fuel 7,200 − 197 × 8 − 2,400, no car, `next_car` 256 |
 | FL-06 | A cruiser in lane 1 | Press right in S(150) | No crash |
-| FL-07 | A switcher in lane 2 signalling left | No press | It begins to move in the step in which its centre reaches 320 u; it is centred on lane 1 24 steps later; crash in lane 1 |
-| FL-08 | A braker in lane 1 | No press | Its closing speed is 420 from the step in which its centre reaches 240 u; crash earlier than FL-05 |
-| FL-09 | A weaver in lane 1 with side right | Read its positions for 200 steps | In lane 1 for its first 60 steps of age, then moving to lane 2, then back after 120 |
-| FL-10 | A can in lane 1, made in S(0) with closing 240, fuel 1,000 | No press | Collected when it touches: fuel + 3,000 at that step; score + 25 |
+| FL-07 | A switcher in lane 2 signalling left | No press | Still in lane 2 in S(94); 5 u to the left in S(95), the step in which its centre reaches 320 u; centred on lane 1 in S(118); crash in S(196) |
+| FL-08 | A braker in lane 1 | No press | Its centre is at 240 u in S(75) and moves 7 u per step after it; crash in S(144) |
+| FL-09 | A weaver in lane 1 with side right | Read its positions for 200 steps | In lane 1 up to S(59); 5 u to the right in S(60); in lane 2 from S(83) to S(119); 5 u back in S(120); in lane 1 again from S(143) |
+| FL-10 | A can in lane 1, made in S(0) with closing 240, fuel 3,000 | No press | Collected in S(201): fuel 3,000 − 202 × 8 + 3,000 = 4,384; 25 points more than without it |
 | FL-11 | Values at levels 0, 5, 8, 15, 16, 18, 1,018 | Read the functions | Closing 240, 290, 320, 390, 400, 420, 420; road 360, 435, 480, 585, 600, 600, 600; interval 54, 44, 38, 24, 24, 24, 24; drain 8, 13, 16, 16, 16, 16, 16 |
 | FL-12 | 200 seeds, the [driver's player](#driver) | 36,000 steps | No crash; fuel never below 3,000 after the first 100 steps; every car outside the guide's area; at most 12 cars |
-| FL-13 | One crash left: fuel 2,000, a cruiser in lane 1 | No press | Over in the step of the crash |
-| FL-14 | 72,240 u of distance, 31 cans, 2 crashes | Build the details | `1,204 m`, `31`, `2` |
+| FL-13 | One crash left: fuel 2,000, a cruiser in lane 1 | No press | Over in S(196), the step of the crash; `tick` stays 196 |
+| FL-14 | 1,204 m of distance, 29 cans and 2 bonus cans, 2 crashes | Build the details | `1204 m`, `31`, `2` |
 | FL-15 | The scene, with the driver | Run to the end | `finished` 30 ticks after `is_over`, once |
 | FL-16 | The scene, reduced motion on and off | Same seed and driver | Equal snapshots; no lane marks with reduced motion |
 | FL-17 | The scene, during a lane change | Pause for 300 frames, resume | The same snapshots as without the pause |

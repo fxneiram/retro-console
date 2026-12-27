@@ -43,3 +43,5 @@ games/number_merge/sounds/seven.wav,Sound seven of Number Merge,generate_sounds.
 games/neon_dodge/icon.png,Neon Dodge icon,generate_game_icons.py,generated,source_assets/images/generate_game_icons.py,Python 3.13,own,,,2026-12-26 Claude
 games/kite_gates/icon.png,Kite Gates icon,generate_game_icons.py,generated,source_assets/images/generate_game_icons.py,Python 3.13,own,,,2026-12-26 Claude
 games/kite_gates/sounds/flap.wav,Sound flap of Kite Gates,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
+games/fuel_lane/icon.png,Fuel Lane icon,generate_game_icons.py,generated,source_assets/images/generate_game_icons.py,Python 3.13,own,,,2026-12-26 Claude
+games/fuel_lane/sounds/steer.wav,Sound steer of Fuel Lane,generate_sounds.py,generated,source_assets/sounds/generate_sounds.py,Python 3 and ffmpeg libvorbis,own,,,2026-12-26 Claude
