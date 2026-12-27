@@ -26,6 +26,7 @@ INK = (0x0B, 0x0E, 0x1A)
 DANGER = (0xFF, 0xB3, 0xA9)
 CYAN = (0x5C, 0xE1, 0xE6)
 TEXT = (0xF4, 0xF1, 0xE4)
+GOOD = (0x8B, 0xE7, 0x9A)
 
 
 def encode_png(width: int, height: int, colour_type: int, pixel) -> bytes:
@@ -250,7 +251,39 @@ def kite_gates() -> list:
     return cells
 
 
+def fuel_lane() -> list:
+    """Road edges and a dashed lane line; the player's car, a can ahead of it and a car
+    in the other lane."""
+    cells = [[SURFACE] * GRID for _ in range(GRID)]
+    for y in range(GRID):
+        cells[y][8] = LINE
+        cells[y][51] = LINE
+        if y % 8 < 4:
+            cells[y][30] = LINE
+    # The player's car: a solid box 10 x 16 around (20, 44) with a dark windscreen.
+    for y in range(36, 52):
+        for x in range(15, 25):
+            cells[y][x] = CYAN
+    for x in range(17, 23):
+        cells[39][x] = INK
+    # A can ahead of it: a circle of 8 cells with a dark plus.
+    for y in range(GRID):
+        for x in range(GRID):
+            if (x - 19.5) ** 2 + (y - 21.5) ** 2 <= 4.5 ** 2:
+                cells[y][x] = GOOD
+    for i in range(17, 23):
+        cells[21][i] = INK
+        cells[i - 17 + 19][19] = INK
+    # A car in the other lane: an outlined box 10 x 16 around (40, 16).
+    for y in range(8, 24):
+        for x in range(35, 45):
+            if x in (35, 36, 43, 44) or y in (8, 9, 22, 23):
+                cells[y][x] = DANGER
+    return cells
+
+
 ICONS = {
+    "fuel_lane": fuel_lane,
     "kite_gates": kite_gates,
     "neon_dodge": neon_dodge,
     "reflex_grid": reflex_grid,

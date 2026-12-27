@@ -150,6 +150,7 @@ GAME_CUES = {
     },
     "number_merge": {"seven": ("pulse", [(784, 60), (1047, 60), (1319, 120)])},
     "kite_gates": {"flap": ("pulse", [(659, 25)])},
+    "fuel_lane": {"steer": ("pulse", [(392, 20)])},
 }
 
 

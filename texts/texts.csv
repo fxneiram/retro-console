@@ -79,3 +79,10 @@ KITE_GATES_GOAL,Pasa la cometa por todas las compuertas que puedas sin tocar nad
 KITE_GATES_CONTROLS,Toca para elevar la cometa; si no tocas, cae.
 KITE_GATES_TIME,Tiempo de vuelo
 KITE_GATES_FLAPS,Toques
+FUEL_LANE_GENRE,Carrera
+FUEL_LANE_GOAL,Llega lo más lejos posible antes de quedarte sin combustible.
+FUEL_LANE_CONTROLS,Toca a la izquierda o a la derecha para cambiar de carril y recoge los bidones.
+FUEL_LANE_FUEL,Combustible
+FUEL_LANE_DISTANCE,Distancia
+FUEL_LANE_CANS,Bidones
+FUEL_LANE_CRASHES,Choques
