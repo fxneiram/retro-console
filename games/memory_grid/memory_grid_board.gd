@@ -10,7 +10,7 @@ const PLUS := 24.0
 const PLUS_ARM := 8.0
 const MATCH_TICKS := 24
 const MATCH_HOLD := 12
-const SYMBOL_CELLS := 10
+const SYMBOL_CELLS := 16
 
 ## symbols.png, set in the scene: a game loads nothing from code (CT-18, TC-CHK-06).
 @export var symbols: Texture2D

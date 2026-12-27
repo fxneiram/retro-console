@@ -5,18 +5,19 @@ extends RefCounted
 const MIN_SHOW := 20
 const BREAK_TICKS := 60
 const BONUS_PER_TRY := 50
-const FAMILIES := 12
+## Recognizable symbols, all different; a board uses some of them once each as a pair.
+const SYMBOLS := 24
 const GAP := 16
 const END_TICKS := 30
 
 ## Boards by level, the last for level 4 and later: columns, rows, card side, x0, y0,
-## symbol cell (the symbol is 10 × 10 cells).
+## symbol cell (the symbol is 16 × 16 cells).
 const BOARDS: Array[Array] = [
-	[3, 4, 208, 8, 40, 16],
-	[4, 4, 144, 24, 168, 8],
-	[4, 5, 144, 24, 88, 8],
-	[4, 6, 144, 24, 8, 8],
-	[5, 6, 112, 24, 104, 8],
+	[3, 4, 208, 8, 40, 10],
+	[4, 4, 144, 24, 168, 5],
+	[4, 5, 144, 24, 88, 5],
+	[4, 6, 144, 24, 8, 5],
+	[5, 6, 112, 24, 104, 5],
 ]
 const COLUMNS := 0
 const ROWS := 1
@@ -30,8 +31,6 @@ const TRIES_MIN := 10
 const SHOW_START := 90
 const SHOW_STEP := 10
 const SHOW_MIN := 40
-const TWINS_FROM := 3
-const TWINS_MAX := 7
 
 ## Points of a match at the streak after it: 100 + 25 × min(streak − 1, 4).
 const MATCH_BASE := 100
@@ -58,12 +57,6 @@ static func tries(level: int) -> int:
 
 static func show_ticks(level: int) -> int:
 	return maxi(SHOW_START - SHOW_STEP * level, SHOW_MIN)
-
-
-static func twins(level: int) -> int:
-	if level < TWINS_FROM:
-		return 0
-	return mini(2 * (level - 2), TWINS_MAX)
 
 
 static func points(streak: int) -> int:
