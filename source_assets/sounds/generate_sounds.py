@@ -149,6 +149,7 @@ GAME_CUES = {
         "drop": ("pulse", [(440, 30), (294, 30)]),
     },
     "number_merge": {"seven": ("pulse", [(784, 60), (1047, 60), (1319, 120)])},
+    "kite_gates": {"flap": ("pulse", [(659, 25)])},
 }
 
 

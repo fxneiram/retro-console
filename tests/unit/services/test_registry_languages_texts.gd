@@ -2,7 +2,13 @@ extends GutTest
 ## TC-LIB-01, TC-LIB-05, TC-LOC-01, TC-LOC-05, TC-RUL-07 and the choice of language.
 
 const LIBRARY_ORDER: Array[StringName] = [
-	&"reflex_grid", &"memory_grid", &"pixel_runner", &"number_merge", &"neon_dodge"
+	&"reflex_grid",
+	&"memory_grid",
+	&"pixel_runner",
+	&"number_merge",
+	&"neon_dodge",
+	&"kite_gates",
+	&"fuel_lane",
 ]
 const SCENE := "res://tests/checks/fixtures/scene_fixture.tscn"
 const TEXTS := "res://texts/texts.csv"
