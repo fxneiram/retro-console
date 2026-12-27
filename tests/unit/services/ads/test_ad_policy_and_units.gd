@@ -1,10 +1,10 @@
 extends GutTest
-## TC-ADS-01 and TC-ADS-18 (docs/testing/test-cases.md#advertising).
+## TC-ADS-01, TC-ADS-19 and TC-ADS-18 (docs/testing/test-cases.md#advertising).
 
 const D := AdPolicy.Decision
 
 
-# TC-ADS-01: each row of the decision values, twice.
+# TC-ADS-01: each row of the decision values, twice; TC-ADS-19: with a time of play.
 func test_decision_values() -> void:
 	var rows := [
 		[false, 0, false, 0, false, D.NO_PERMISSION],
@@ -19,6 +19,18 @@ func test_decision_values() -> void:
 		[true, 2, true, 180_000, false, D.NOT_READY],
 		[true, 2, true, 180_000, true, D.ALLOW],
 	]
+	# The same table with a time of play: three minutes count as enough runs.
+	var played_rows := [
+		[true, 1, false, 180_000, true, 179_999, D.TOO_FEW_RUNS],
+		[true, 1, false, 180_000, true, 180_000, D.ALLOW],
+		[true, 0, true, 180_000, true, 180_000, D.ALLOW],
+		[true, 1, true, 179_999, true, 600_000, D.TOO_SOON],
+		[true, 1, false, 180_000, false, 600_000, D.NOT_READY],
+		[false, 1, false, 180_000, true, 600_000, D.NO_PERMISSION],
+	]
+	for row: Array in played_rows:
+		var decision := AdPolicy.decide(row[0], row[1], row[2], row[3], row[4], row[5])
+		assert_eq(decision, row[6], str(row))
 	for row: Array in rows:
 		for attempt in 2:
 			var decision := AdPolicy.decide(row[0], row[1], row[2], row[3], row[4])

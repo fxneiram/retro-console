@@ -32,6 +32,8 @@ var pending_error: GameError
 var record_view: RecordView
 var has_foreground := true
 var idle_ticks := 0
+## Ticks of PLAYING in the current run; pauses and the countdown do not count.
+var played_ticks := 0
 
 var _definition: GameDefinition
 var _scene: PackedScene
@@ -110,6 +112,7 @@ func _process(_delta: float) -> void:
 func _physics_process(_delta: float) -> void:
 	if state != State.PLAYING:
 		return
+	played_ticks += 1
 	idle_ticks += 1
 	if idle_ticks >= IDLE_LIMIT_TICKS:
 		_freeze()
@@ -184,6 +187,7 @@ func _prepare() -> void:
 	_remove_game()
 	run_started = false
 	last_score = 0
+	played_ticks = 0
 	_hud.clear()
 	var node := _scene.instantiate()
 	if not node is MiniGame:
@@ -291,7 +295,8 @@ func _conclude() -> void:
 		record_view = _services.records.submit(_definition.id, pending_result.score)
 		_services.diagnostics.run_ended(_definition.id, Diagnostics.RunOutcome.FINISHED)
 		_services.audio.play_cue(&"run_over")
-		var ad_allowed := _services.ads.run_finished()
+		var played_msec := played_ticks * 1000 / Engine.physics_ticks_per_second
+		var ad_allowed := _services.ads.run_finished(played_msec)
 		if ad_allowed and has_foreground:
 			_run_over.begin(not _services.settings.reduced_motion())
 			_play_view.visible = true

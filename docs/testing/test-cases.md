@@ -181,6 +181,7 @@ IDs are permanent, as for requirements. New cases take the next number.
 | TC-ADS-16 | S | Status `REQUIRED`; the form is loaded while a game is open | Play, finish, return to the library; close the form without an answer; play and return again | It opens only over the library; it does not open a second time |
 | TC-ADS-17 | S | The privacy form succeeds; in a second run it fails | *Settings*, *Privacy options* | The earlier ad is released before the next load; the second run shows ES-09 |
 | TC-ADS-18 | U | The four combinations of debug build and `live_ads` | The function that selects the ad unit | The live one only for *not debug* with `live_ads`; if it is empty, no provider is contacted |
+| TC-ADS-19 | U, S | Ads permitted, an ad loaded, 180 s passed | Finished runs with a time of play | Three minutes of play in the runs since the last ad, or since the start, count as enough runs: one run of 3 min allows an ad, 2 min 59.999 s does not; the time starts again after an ad. The session passes the PLAYING time of each run |
 
 ### Decision values
 

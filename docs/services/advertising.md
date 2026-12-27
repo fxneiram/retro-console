@@ -57,8 +57,8 @@ flowchart LR
 | # | Condition | Decision |
 | --- | --- | --- |
 | 1 | Ads are not permitted by consent | `NO_PERMISSION` |
-| 2 | No ad shown yet in this process, and fewer than **3** (H) finished runs | `TOO_FEW_RUNS` |
-| 3 | An ad was shown before, and fewer than **2** (H) finished runs since | `TOO_FEW_RUNS` |
+| 2 | No ad shown yet in this process, fewer than **3** (H) finished runs, and less than **3 minutes** (H) of play in them | `TOO_FEW_RUNS` |
+| 3 | An ad was shown before, fewer than **2** (H) finished runs since, and less than **3 minutes** (H) of play in them | `TOO_FEW_RUNS` |
 | 4 | Less than **180 s** (H) since the last ad ended or, without one, since `setup` | `TOO_SOON` |
 | 5 | No loaded ad, or it is 55 minutes old or older | `NOT_READY` |
 | 6 | None of the above | `ALLOW` |
@@ -69,10 +69,11 @@ class_name AdPolicy
 enum Decision { ALLOW, NO_PERMISSION, TOO_FEW_RUNS, TOO_SOON, NOT_READY }
 
 static func decide(permitted: bool, finished_runs: int, any_ad_shown: bool,
-		msec_since: int, ready: bool) -> Decision
+		msec_since: int, ready: bool, played_msec: int = 0) -> Decision
 ```
 
 - **Finished run** means one with a valid result. Restarted, abandoned and failed runs do not count. The run that has just ended counts.
+- **Time of play** is the sum of the PLAYING ticks of those finished runs, without pauses and countdowns, that `GameSession` passes with `run_finished`. Owner decision, 2026-12-27 (#100): a good player can stay in one run of Double Slide or Kite Gates for many minutes, and such a run should count like several short ones. Each game thus finds its own rhythm without a setting of its own: short games reach the number of runs, long ones the time. Rows 1 and 4 to 6 still hold, so no ad comes sooner than 180 s after the last, and only after a finished run.
 - **"Shown"** means that `show_ad` returned true, even if the ad then failed to open. A failure therefore also starts the wait. This errs on the side of fewer ads.
 - **First session.** Every process starts as if it were the first. The history is not stored: the initial wait is as long as the wait between ads and needs more runs, so closing and reopening the app can never bring an ad sooner.
 - The limits are constants in `AdPolicy`. Frequency caps in the AdMob console may be added as a second limit; the app does not depend on them.
@@ -112,7 +113,7 @@ func open_privacy_options() -> void
 | Member | Called or heard by | Meaning |
 | --- | --- | --- |
 | `begin` | `App`, step 9 of the [start](../architecture/component-responsibilities.md#initialization-order) | Contacts the provider for the first time. A second call does nothing |
-| `run_finished` | `GameSession`, once for each valid result | Counts the run, takes the decision, then does the **upkeep** below. True only for `ALLOW` |
+| `run_finished(played_msec)` | `GameSession`, once for each valid result, with its time of play | Counts the run and its time, takes the decision, then does the **upkeep** below. True only for `ALLOW` |
 | `show_ad` | `GameSession`, when the card ends | Decides again. True: the ad was requested and exactly one `ad_finished` follows, never inside the call. False: nothing happens and no signal follows |
 | `ad_finished` | `GameSession` | The ad closed, did not open or exceeded its limit. The session does the same in each case |
 | `consent_form_ready`, `is_consent_form_ready` | `Shell` | A form waits to be shown |

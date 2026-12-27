@@ -40,6 +40,8 @@ var _initialized := false
 var _runs := 0
 var _any_ad_shown := false
 var _last_ad_msec := 0
+## Time of play of the finished runs counted in _runs.
+var _played_msec := 0
 var _loaded_at := 0
 var _attempted := false
 var _last_attempt_msec := 0
@@ -77,9 +79,11 @@ func begin() -> void:
 	_update_consent()
 
 
-## Counts one valid result, takes the decision, then does the upkeep. True only for ALLOW.
-func run_finished() -> bool:
+## Counts one valid result and its time of play, takes the decision, then does the
+## upkeep. True only for ALLOW.
+func run_finished(played_msec: int = 0) -> bool:
 	_runs += 1
+	_played_msec += maxi(played_msec, 0)
 	var allowed := _decide() == AdPolicy.Decision.ALLOW
 	_upkeep()
 	return allowed
@@ -120,7 +124,9 @@ func open_privacy_options() -> void:
 
 func _decide() -> AdPolicy.Decision:
 	var has_ad := _state == State.READY and AdPolicy.is_fresh(_ad_age())
-	return AdPolicy.decide(_permitted(), _runs, _any_ad_shown, _now() - _last_ad_msec, has_ad)
+	return AdPolicy.decide(
+		_permitted(), _runs, _any_ad_shown, _now() - _last_ad_msec, has_ad, _played_msec
+	)
 
 
 func _permitted() -> bool:
@@ -167,6 +173,7 @@ func _end() -> void:
 	_open_limit.stop()
 	_last_ad_msec = _now()
 	_runs = 0
+	_played_msec = 0
 
 
 func _upkeep() -> void:

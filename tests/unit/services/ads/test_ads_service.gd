@@ -203,6 +203,23 @@ func test_show_ad_never_emits_inside_the_call() -> void:
 	assert_eq(_signals, [] as Array[StringName])
 
 
+# TC-ADS-19: one long run is enough; the time of play starts again after an ad.
+func test_long_play_counts_like_several_runs() -> void:
+	var made := _in_state(S.READY)
+	var ads: AdsService = made[0]
+	var provider: ScriptedAdProvider = made[1]
+	_clock.advance(AdPolicy.MIN_WAIT_MSEC)
+	assert_false(ads.run_finished(AdPolicy.LONG_PLAY_MSEC - 1), "a run just short of it")
+	assert_true(ads.run_finished(1), "the second run brings the sum to three minutes")
+	assert_true(ads.show_ad())
+	provider.ad_opened.emit()
+	provider.ad_closed.emit()
+	_clock.advance(AdPolicy.MIN_WAIT_MSEC)
+	provider.ad_loaded.emit()
+	assert_false(ads.run_finished(AdPolicy.LONG_PLAY_MSEC - 1), "counted from the last ad")
+	assert_true(ads.run_finished(AdPolicy.LONG_PLAY_MSEC), "a long run alone")
+
+
 func test_open_limit_ends_the_ad_after_one_second() -> void:
 	var made := _in_state(S.SHOWING)
 	var ads: AdsService = made[0]
