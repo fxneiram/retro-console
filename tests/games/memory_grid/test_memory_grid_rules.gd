@@ -67,14 +67,8 @@ func _check_board(rules: MemoryGridRules, label: String) -> void:
 	assert_eq(counts.size(), n, "%s: symbols" % label)
 	for symbol: int in counts:
 		assert_eq(counts[symbol], 2, "%s: symbol %d twice" % [label, symbol])
-	var families := {}
 	for symbol: int in counts:
-		families[symbol / 2] = families.get(symbol / 2, 0) + 1
-	var both := 0
-	for family: int in families:
-		if families[family] == 2:
-			both += 1
-	assert_eq(both, MemoryGridTuning.twins(rules.level), "%s: twins" % label)
+		assert_between(symbol, 0, MemoryGridTuning.SYMBOLS - 1, "%s: known symbol" % label)
 
 
 # MG-01
@@ -212,9 +206,6 @@ func test_mg09_difficulty_table() -> void:
 	var show := {0: 90, 4: 50, 5: 40, 1005: 40}
 	for level: int in show:
 		assert_eq(MemoryGridTuning.show_ticks(level), show[level], "view at %d" % level)
-	var twins := {2: 0, 3: 2, 5: 6, 6: 7, 1006: 7}
-	for level: int in twins:
-		assert_eq(MemoryGridTuning.twins(level), twins[level], "twins at %d" % level)
 	var pairs := {0: 6, 1: 8, 2: 10, 3: 12, 4: 15, 1004: 15}
 	for level: int in pairs:
 		assert_eq(MemoryGridTuning.pairs(level), pairs[level], "pairs at %d" % level)
@@ -266,21 +257,12 @@ func test_mg11_card_at() -> void:
 
 
 # MG-12
-func test_mg12_twins_are_different() -> void:
+func test_mg12_happy_and_sad_face_are_different() -> void:
 	var rules := MemoryGridRules.new(SEEDS[2])
-	rules.level = 3
-	rules._deal()
-	var plain := rules.cards.find(rules.cards[0] - rules.cards[0] % 2)
-	var holed := rules.cards.find(rules.cards[0] - rules.cards[0] % 2 + 1)
-	if plain < 0 or holed < 0:
-		for card in rules.cards.size():
-			var symbol := rules.cards[card]
-			if symbol % 2 == 0 and rules.cards.has(symbol + 1):
-				plain = card
-				holed = rules.cards.find(symbol + 1)
-				break
-	rules.step(press(rules, [plain, holed]))
-	assert_eq(rules.tries, MemoryGridTuning.tries(3) - 1)
+	rules.cards[0] = 0
+	rules.cards[1] = 1
+	rules.step(press(rules, [0, 1]))
+	assert_eq(rules.tries, MemoryGridTuning.tries(0) - 1)
 	assert_eq(rules.phase, MemoryGridRules.Phase.COMPARE)
 
 

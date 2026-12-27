@@ -190,26 +190,17 @@ func _add(points: int) -> void:
 	score = mini(score + points, GameResult.MAX_SCORE)
 
 
-## Three groups of draws, only here (docs/games/memory-grid.md#random-generation).
+## Two groups of draws, only here (docs/games/memory-grid.md#random-generation).
 func _deal() -> void:
 	var count := MemoryGridTuning.pairs(level)
-	var twin_count := MemoryGridTuning.twins(level)
-	var families := PackedInt32Array()
-	for family in MemoryGridTuning.FAMILIES:
-		families.append(family)
-	_shuffle(families)
 	var symbols := PackedInt32Array()
-	for index in count - twin_count:
-		var family := families[index]
-		if index < twin_count:
-			symbols.append(2 * family)
-			symbols.append(2 * family + 1)
-		else:
-			symbols.append(2 * family + _rng.randi_range(0, 1))
+	for symbol in MemoryGridTuning.SYMBOLS:
+		symbols.append(symbol)
+	_shuffle(symbols)
 	cards = PackedInt32Array()
-	for symbol in symbols:
-		cards.append(symbol)
-		cards.append(symbol)
+	for index in count:
+		cards.append(symbols[index])
+		cards.append(symbols[index])
 	_shuffle(cards)
 	card_states = PackedInt32Array()
 	card_states.resize(cards.size())
