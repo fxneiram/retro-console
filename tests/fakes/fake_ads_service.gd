@@ -12,8 +12,13 @@ func begin() -> void:
 	calls.append(&"begin")
 
 
-func run_finished() -> bool:
+## The time of play given with each finished run.
+var played: Array[int] = []
+
+
+func run_finished(played_msec: int = 0) -> bool:
 	calls.append(&"run_finished")
+	played.append(played_msec)
 	return allow_after_run
 
 

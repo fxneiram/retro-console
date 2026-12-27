@@ -27,7 +27,7 @@ About 110 values are marked **(H)** in 26 documents: frequency of ads, waits and
 
 | Hypothesis | Where | Checked by |
 | --- | --- | --- |
-| Ads after 3 finished runs, then every 2, at least 180 s apart | [Policy](../services/advertising.md#policy) | Closed test; AdMob reports |
+| Ads after 3 finished runs or 3 min of play, then every 2 runs or 3 min of play, at least 180 s apart | [Policy](../services/advertising.md#policy) | Closed test; AdMob reports |
 | Game difficulty and run lengths from simulated players | Each [game specification](../games/common-rules.md) | Closed test; owner play |
 | Frame budget and screen effects affordable on the reference phone | [Visual system](../design/visual-system.md#screen-effects) | DV-04, DV-21 |
 | Download under the size target | [Requirements](../product/requirements.md) NFR-SIZE-001 | RV-01 at each release |

@@ -286,6 +286,17 @@ func test_invalid_results_fail_the_session() -> void:
 		await _frames(1)
 
 
+# TC-ADS-19, the session's part: the time of play of the run goes with run_finished.
+func test_time_of_play_goes_to_ads() -> void:
+	await _playing()
+	await wait_physics_frames(90)
+	var ticks := _rig.session.played_ticks
+	assert_gt(ticks, 60, "PLAYING ticks were counted")
+	FakeGame.latest().finish(3)
+	await _frames(1)
+	assert_eq(_rig.ads.played, [ticks * 1000 / Engine.physics_ticks_per_second] as Array[int])
+
+
 # TC-SES-10
 func test_result_guard_then_play_again() -> void:
 	await _playing()
